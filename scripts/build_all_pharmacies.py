@@ -1,5 +1,4 @@
 import concurrent.futures
-import hashlib
 import io
 import json
 import math
@@ -80,8 +79,8 @@ def infer_district(lat: float | None, lon: float | None, raw_district: str = "",
     for key, val in [
         ("στροβολ", "Λευκωσία"), ("εγκωμ", "Λευκωσία"), ("λακαταμ", "Λευκωσία"), ("αγλαντζ", "Λευκωσία"), ("δαλ", "Λευκωσία"),
         ("μεσα γειτον", "Λεμεσός"), ("γερμασογ", "Λεμεσός"), ("πολεμιδ", "Λεμεσός"), ("αγιος αθανασ", "Λεμεσός"), ("υψων", "Λεμεσός"),
-        ("αραδιππ", "Λάρνακα"), ("οροκλιν", "Λάρνακα"), ("λιβαδ", "Λάρνακα"), ("αθηαιν", "Λάρνακα"),
-        ("γεροσκηπ", "Πάφος"), ("χρυσοχ", "Πάφος"), ("χλωρακ", "Πάφος"), ("πεγει", "Πάφος"),
+        ("αραδιππ", "Λάρνακα"), ("οροκλιν", "Λάρνακα"), ("λιβαδ", "Λάρνακα"), ("αθηαιν", "Λάρνακα"), ("λευκαρ", "Λάρνακα"),
+        ("γεροσκηπ", "Πάφος"), ("χρυσοχ", "Πάφος"), ("χλωρακ", "Πάφος"), ("πεγει", "Πάφος"), ("πολις", "Πάφος"),
         ("παραλιμν", "Αμμόχωστος"), ("σωτηρ", "Αμμόχωστος"), ("φρεναρ", "Αμμόχωστος"), ("δερυν", "Αμμόχωστος"), ("αγια ναπ", "Αμμόχωστος"),
     ]:
         if key in m_norm:
@@ -195,50 +194,109 @@ def parse_spreadsheet_bytes(raw: bytes, url: str) -> list[list[str]]:
     return parse_html_table_rows(raw)
 
 
-def extract_pharmacies_from_rows(rows: list[list[str]], fallback_district: str = "") -> list[dict]:
+def normalize_phone(raw: str) -> str:
+    m = re.search(r"(?:\+?357\s*)?(?:2\d|9\d|7\d)[\s\-]?\d{5,6}", raw or "")
+    if not m:
+        return ""
+    digits = re.sub(r"\D", "", m.group(0))
+    if digits.startswith("357") and len(digits) == 11:
+        return "+" + digits
+    if len(digits) == 8:
+        return "+357" + digits
+    return ""
+
+
+def detect_column_map(rows: list[list[str]]) -> dict[str, int]:
+    col_map: dict[str, int] = {}
+    for r in rows[:15]:
+        for idx, cell in enumerate(r):
+            cn = norm_text(cell)
+            if "επαρχια" in cn and "district" not in col_map:
+                col_map["district"] = idx
+            elif ("φαρμακει" in cn or "ονομα" in cn or "φαρμακοποι" in cn) and "name" not in col_map:
+                col_map["name"] = idx
+            elif ("διευθυνσ" in cn or "οδος" in cn) and "address" not in col_map:
+                col_map["address"] = idx
+            elif ("κοινοτητα" in cn or "δημος" in cn or "περιοχ" in cn) and "muni" not in col_map:
+                col_map["muni"] = idx
+            elif ("τηλεφων" in cn or "tel" in cn) and "phone" not in col_map:
+                col_map["phone"] = idx
+        if len(col_map) >= 3:
+            break
+    return col_map
+
+
+def extract_pharmacies_from_rows(rows: list[list[str]], fallback_district: str = "", is_private_list: bool = False) -> list[dict]:
     found: list[dict] = []
+    col_map = detect_column_map(rows)
+
     for r in rows:
-        non_empty = [c for c in r if c and c != "0"]
+        non_empty = [c for c in r if c and c.strip() and c.strip() != "0"]
         if len(non_empty) < 2:
             continue
+
         joined_norm = norm_text(" ".join(non_empty))
-        if any(kw in joined_norm for kw in ["επαρχια", "ονοματεπωνυμο", "διευθυνση", "τηλεφωνο", "δημος", "κοινοτητα", "ημερομηνια"]):
+        if any(kw in joined_norm for kw in ["επαρχια", "ονοματεπωνυμο", "διευθυνση", "τηλεφωνο", "δημος", "κοινοτητα", "ημερομηνια", "καταλογος ιδιωτικων"]):
             continue
 
         phone_match = ""
-        for cell in non_empty:
-            m = re.search(r"(?:\+?357\s*)?(?:2\d|9\d|7\d)[\s\-]?\d{5,6}", cell)
-            if m:
-                phone_match = re.sub(r"\s+", "", m.group(0))
-                if not phone_match.startswith("+357"):
-                    phone_match = "+357" + phone_match
-                break
+        if "phone" in col_map and col_map["phone"] < len(r):
+            phone_match = normalize_phone(r[col_map["phone"]])
+        if not phone_match:
+            for cell in non_empty:
+                p = normalize_phone(cell)
+                if p:
+                    phone_match = p
+                    break
 
-        district = infer_district(None, None, fallback_district or non_empty[0], " ".join(non_empty))
-        name = non_empty[1] if len(non_empty) > 1 and not re.match(r"^\d{4}-\d{2}-\d{2}$", non_empty[1]) else non_empty[0]
+        raw_dist = r[col_map["district"]] if "district" in col_map and col_map["district"] < len(r) else non_empty[0]
+        district = infer_district(None, None, fallback_district or raw_dist, " ".join(non_empty))
+
+        if "name" in col_map and col_map["name"] < len(r) and r[col_map["name"]].strip():
+            name = r[col_map["name"]].strip()
+        else:
+            name = non_empty[1] if len(non_empty) > 1 and not re.match(r"^\d{4}-\d{2}-\d{2}$", non_empty[1]) else non_empty[0]
+
         address = ""
         muni = ""
-        for cell in non_empty[2:]:
-            if cell == phone_match or re.search(r"(?:\+?357\s*)?(?:2\d|9\d|7\d)[\s\-]?\d{5,6}", cell):
-                continue
-            if not address:
-                address = cell
-            elif not muni:
-                muni = cell
+        if "address" in col_map and col_map["address"] < len(r):
+            address = r[col_map["address"]].strip()
+        if "muni" in col_map and col_map["muni"] < len(r):
+            muni = r[col_map["muni"]].strip()
 
-        if name and len(name.strip()) >= 2:
-            found.append({
-                "name": name.strip(),
-                "address": address.strip(),
-                "address_extra": "",
-                "municipality": muni.strip(),
-                "district": district,
-                "pharmacy_phone": phone_match,
-                "home_phone": "",
-                "lat": None,
-                "lng": None,
-                "source": "gov_cy"
-            })
+        if not address or not muni:
+            for cell in non_empty:
+                c_clean = cell.strip()
+                if c_clean == name or c_clean == raw_dist or normalize_phone(c_clean):
+                    continue
+                if re.match(r"^\d{1,2}[/-]\d{1,2}[/-]\d{2,4}$|^\d{4}-\d{2}-\d{2}$", c_clean):
+                    continue
+                if not address:
+                    address = c_clean
+                elif not muni:
+                    muni = c_clean
+
+        name_clean = re.sub(r"\s+", " ", name).strip()
+        if len(name_clean) < 2 or re.match(r"^\d+$", name_clean):
+            continue
+
+        if not norm_text(name_clean).startswith("φαρμακει"):
+            display_name = f"Φαρμακείο {name_clean}"
+        else:
+            display_name = name_clean
+
+        found.append({
+            "name": display_name,
+            "address": re.sub(r"\s+", " ", address).strip(),
+            "address_extra": "",
+            "municipality": re.sub(r"\s+", " ", muni).strip(),
+            "district": district,
+            "pharmacy_phone": phone_match,
+            "home_phone": "",
+            "lat": None,
+            "lng": None,
+            "source": "gov_private" if is_private_list else "gov_oncall_list"
+        })
     return found
 
 
@@ -260,11 +318,12 @@ def fetch_gov_spreadsheets() -> list[dict]:
     print(f"[info] Found {len(unique_urls)} spreadsheet links on gov.cy")
     for url in unique_urls:
         decoded_name = urllib.parse.unquote(url).split("/")[-1]
-        hint_district = infer_district(None, None, decoded_name, "")
+        is_private = ("ιδιωτικ" in norm_text(decoded_name)) or ("private" in norm_text(decoded_name))
+        hint_district = "" if is_private else infer_district(None, None, decoded_name, "")
         try:
             raw = fetch_bytes(url)
             rows = parse_spreadsheet_bytes(raw, url)
-            extracted = extract_pharmacies_from_rows(rows, fallback_district=hint_district)
+            extracted = extract_pharmacies_from_rows(rows, fallback_district=hint_district, is_private_list=is_private)
             print(f"[info] {decoded_name} -> {len(extracted)} rows (raw rows: {len(rows)})")
             items.extend(extracted)
         except Exception as exc:
@@ -301,60 +360,39 @@ def query_photon(query_str: str):
     if len(coords) >= 2:
         lon, lat = float(coords[0]), float(coords[1])
         if is_in_cyprus(lat, lon):
-            return {"lat": lat, "lng": lon}
+            return {"lat": round(lat, 6), "lng": round(lon, 6)}
     return None
-
-
-def query_nominatim(query_str: str):
-    url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode({
-        "q": query_str,
-        "format": "json",
-        "limit": 1,
-        "countrycodes": "cy",
-        "email": "pharmcy-app@example.org"
-    })
-    results = fetch_json(url, timeout=15)
-    if results:
-        lat, lon = float(results[0]["lat"]), float(results[0]["lon"])
-        if is_in_cyprus(lat, lon):
-            return {"lat": lat, "lng": lon}
-    return None
-
-
-def deterministic_fallback_coords(key: str, district: str) -> dict:
-    base_lat, base_lon = DISTRICT_CENTERS.get(district, (35.1667, 33.3667))
-    digest = hashlib.md5(key.encode("utf-8")).hexdigest()
-    # Deterministic spread (~0.5 to 4 km) within district so pins don't overlap on a single point
-    angle = (int(digest[:8], 16) % 3600) / 3600.0 * 2.0 * math.pi
-    radius_deg = 0.004 + ((int(digest[8:16], 16) % 1000) / 1000.0) * 0.032
-    return {
-        "lat": round(base_lat + math.sin(angle) * radius_deg, 6),
-        "lng": round(base_lon + math.cos(angle) * radius_deg, 6),
-    }
 
 
 def geocode_all(items: list[dict]) -> list[dict]:
     cache = load_cache()
-    missing_queries: dict[str, tuple[str, str]] = {}
+    queries_to_run: dict[str, str] = {}
 
     for item in items:
         if item.get("lat") is not None and item.get("lng") is not None:
             continue
         district = item.get("district") or "Λευκωσία"
-        query_str = f"{item.get('address', '')}, {item.get('municipality', '')}, {district}, Cyprus".strip(" ,")
-        key = norm_text(query_str) or norm_text(f"{item.get('name', '')}, {district}, Cyprus")
-        if key and key not in cache:
-            missing_queries[key] = (query_str, district)
+        addr = (item.get("address") or "").strip()
+        muni = (item.get("municipality") or "").strip()
 
-    print(f"[info] Geocoding {len(missing_queries)} uncached queries via Photon...")
-    if missing_queries:
+        full_q = f"{addr}, {muni}, {district}, Cyprus".strip(" ,")
+        full_key = norm_text(full_q)
+        if full_key and len(full_key) >= 6 and full_key not in cache:
+            queries_to_run[full_key] = full_q
+
+        if muni or addr:
+            place = muni or addr
+            place_q = f"{place}, {district}, Cyprus"
+            place_key = norm_text(place_q)
+            if place_key and len(place_key) >= 6 and place_key not in cache:
+                queries_to_run[place_key] = place_q
+
+    print(f"[info] Geocoding {len(queries_to_run)} address/locality queries via Photon...")
+    if queries_to_run:
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-            future_map = {
-                pool.submit(query_photon, q_str): (k, q_str, dist)
-                for k, (q_str, dist) in missing_queries.items()
-            }
+            future_map = {pool.submit(query_photon, q_str): k for k, q_str in queries_to_run.items()}
             for fut in concurrent.futures.as_completed(future_map):
-                k, q_str, dist = future_map[fut]
+                k = future_map[fut]
                 try:
                     coords = fut.result()
                 except Exception:
@@ -362,37 +400,28 @@ def geocode_all(items: list[dict]) -> list[dict]:
                 if coords:
                     cache[k] = coords
 
-    # Secondary pass via Nominatim for anything Photon didn't resolve
-    still_missing = [(k, q_str, dist) for k, (q_str, dist) in missing_queries.items() if k not in cache]
-    if still_missing:
-        print(f"[info] Checking {len(still_missing)} remaining queries via Nominatim...")
-        for k, q_str, dist in still_missing[:80]:
-            try:
-                coords = query_nominatim(q_str)
-                if coords:
-                    cache[k] = coords
-                time.sleep(1.1)
-            except Exception:
-                time.sleep(1.1)
-
-    # Apply coordinates (cached/resolved or deterministic district fallback so 100% have coords)
-    fallback_count = 0
+    geocoded_count = 0
+    locality_count = 0
     for item in items:
         if item.get("lat") is not None and item.get("lng") is not None:
             continue
         district = item.get("district") or "Λευκωσία"
-        query_str = f"{item.get('address', '')}, {item.get('municipality', '')}, {district}, Cyprus".strip(" ,")
-        key = norm_text(query_str) or norm_text(f"{item.get('name', '')}, {district}, Cyprus")
-        coords = cache.get(key)
-        if not coords:
-            coords = deterministic_fallback_coords(key or item.get("name", "pharm"), district)
-            if key:
-                cache[key] = coords
-            fallback_count += 1
-        item["lat"] = coords["lat"]
-        item["lng"] = coords["lng"]
+        addr = (item.get("address") or "").strip()
+        muni = (item.get("municipality") or "").strip()
 
-    print(f"[info] Assigned district-spread fallback coordinates to {fallback_count} items")
+        full_key = norm_text(f"{addr}, {muni}, {district}, Cyprus".strip(" ,"))
+        place_key = norm_text(f"{muni or addr}, {district}, Cyprus")
+
+        coords = cache.get(full_key)
+        if coords:
+            item["lat"], item["lng"] = coords["lat"], coords["lng"]
+            geocoded_count += 1
+        elif cache.get(place_key):
+            p_coords = cache[place_key]
+            item["lat"], item["lng"] = p_coords["lat"], p_coords["lng"]
+            locality_count += 1
+
+    print(f"[info] Resolved exact/address: {geocoded_count}, locality-level (e.g. villages/municipalities): {locality_count}")
     save_cache(cache)
     return items
 
@@ -401,22 +430,30 @@ def deduplicate_pharmacies(candidates: list[dict]) -> list[dict]:
     merged: list[dict] = []
 
     for cand in candidates:
-        c_name = norm_text(cand.get("name", ""))
+        c_name = norm_text(cand.get("name", "")).replace("φαρμακειο", "").strip()
         c_addr = norm_text(cand.get("address", ""))
+        c_muni = norm_text(cand.get("municipality", ""))
+        c_dist = norm_text(cand.get("district", ""))
+        c_phone = re.sub(r"\D", "", cand.get("pharmacy_phone", "") or "")
         c_lat = cand.get("lat")
         c_lng = cand.get("lng")
 
         matched = None
         for existing in merged:
-            e_name = norm_text(existing.get("name", ""))
+            e_name = norm_text(existing.get("name", "")).replace("φαρμακειο", "").strip()
             e_addr = norm_text(existing.get("address", ""))
-            same_name = bool(c_name and e_name and (c_name == e_name or c_name in e_name or e_name in c_name))
-            same_addr = bool(c_addr and e_addr and c_addr == e_addr)
+            e_muni = norm_text(existing.get("municipality", ""))
+            e_dist = norm_text(existing.get("district", ""))
+            e_phone = re.sub(r"\D", "", existing.get("pharmacy_phone", "") or "")
+
+            same_phone = bool(c_phone and e_phone and c_phone == e_phone)
+            same_name_exact = bool(c_name and e_name and len(c_name) >= 3 and c_name == e_name and (c_dist == e_dist or not c_muni or not e_muni or c_muni == e_muni))
+            same_name_and_addr = bool(c_name and e_name and (c_name in e_name or e_name in c_name) and c_addr and e_addr and c_addr == e_addr)
             close_dist = False
             if c_lat is not None and c_lng is not None and existing.get("lat") is not None and existing.get("lng") is not None:
-                close_dist = haversine_km(float(c_lat), float(c_lng), float(existing["lat"]), float(existing["lng"])) < 0.05
+                close_dist = haversine_km(float(c_lat), float(c_lng), float(existing["lat"]), float(existing["lng"])) < 0.04 and (c_name == e_name)
 
-            if (same_name and (same_addr or close_dist)) or (same_addr and close_dist):
+            if same_phone or same_name_exact or same_name_and_addr or close_dist:
                 matched = existing
                 break
 
@@ -476,7 +513,7 @@ def main() -> None:
         "pharmacies": unique_list
     }
     OUT_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[ok] Wrote {len(unique_list)} unique pharmacies with coordinates to {OUT_FILE}")
+    print(f"[ok] Wrote {len(unique_list)} unique pharmacies to {OUT_FILE}")
 
 
 if __name__ == "__main__":
