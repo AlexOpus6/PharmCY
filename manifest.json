@@ -1,0 +1,17 @@
+{
+  "name": "PharmCY",
+  "short_name": "PharmCY",
+  "description": "Εφημερεύοντα & Ευρετήριο Φαρμακείων Κύπρου",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
