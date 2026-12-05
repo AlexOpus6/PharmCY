@@ -20,6 +20,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install xlrd for legacy .xls files
+        run: pip install --quiet xlrd
+
       - name: Build all_pharmacies.json
         run: python scripts/build_all_pharmacies.py
 
