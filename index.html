@@ -204,13 +204,20 @@
     }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .card-title { font-size: 1rem; font-weight: 700; line-height: 1.25; }
-    .badges { display: flex; gap: 5px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+    .card-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
     .badge {
       background: var(--accent-soft); color: var(--accent-dark);
       font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
     }
     .badge.nearest-badge { background: var(--nearest); color: #ffffff; }
     .badge.oncall-badge { background: rgba(245, 158, 11, 0.18); color: var(--nearest-dark); }
+    .fav-btn {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 999px; width: 30px; height: 30px; font-size: 0.9rem;
+      cursor: pointer; display: grid; place-items: center;
+    }
+    .fav-btn.active { background: rgba(245, 158, 11, 0.18); border-color: var(--nearest); }
     .card-addr { font-size: 0.88rem; color: var(--text); line-height: 1.35; }
     .card-extra { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
 
@@ -281,9 +288,7 @@
       font-weight: 900; font-size: 16px; line-height: 1;
       transition: transform 0.15s ease;
     }
-    .pharm-pin.oncall-pin {
-      background: #f59e0b;
-    }
+    .pharm-pin.oncall-pin { background: #f59e0b; }
     .pharm-pin.selected {
       transform: scale(1.25); background: #0f766e;
       box-shadow: 0 0 0 6px rgba(13, 148, 136, 0.35), 0 3px 10px rgba(0, 0, 0, 0.5);
@@ -340,6 +345,7 @@
     <div class="subfilter-row" id="all-subfilters">
       <button class="subchip active" id="sub-all" data-sub="all">Όλα</button>
       <button class="subchip" id="sub-oncall" data-sub="oncall">🌙 Εφημερεύουν</button>
+      <button class="subchip" id="sub-fav" data-sub="fav">⭐ Αγαπημένα</button>
     </div>
   </section>
 
@@ -377,7 +383,7 @@
       el: {
         all: "Όλες", nearest: "Πλησιέστερο",
         oncallTab: "🌙 Εφημερίες", allTab: "🏥 Όλα τα Φαρμακεία",
-        subAll: "Όλα", subOncall: "🌙 Εφημερεύουν", oncallBadge: "Εφημερεύει",
+        subAll: "Όλα", subOncall: "🌙 Εφημερεύουν", subFav: "⭐ Αγαπημένα", oncallBadge: "Εφημερεύει",
         map: "🗺️ Χάρτης", list: "📋 Λίστα", shift: "Εφημερία", allDirectory: "Ευρετήριο Κύπρου",
         searchPlaceholder: "🔍 Αναζήτηση περιοχής, οδού ή φαρμακείου...",
         pharmPhone: "Φαρμακείο", homePhone: "Οικία",
@@ -392,7 +398,7 @@
       en: {
         all: "All", nearest: "Nearest",
         oncallTab: "🌙 On-Call", allTab: "🏥 All Pharmacies",
-        subAll: "All", subOncall: "🌙 On-Call", oncallBadge: "On-Call",
+        subAll: "All", subOncall: "🌙 On-Call", subFav: "⭐ Favorites", oncallBadge: "On-Call",
         map: "🗺️ Map", list: "📋 List", shift: "On-call", allDirectory: "Cyprus Directory",
         searchPlaceholder: "🔍 Search area, street or pharmacy...",
         pharmPhone: "Pharmacy", homePhone: "Home",
@@ -407,7 +413,7 @@
       ru: {
         all: "Все", nearest: "Ближайшая",
         oncallTab: "🌙 Дежурные", allTab: "🏥 Все аптеки",
-        subAll: "Все", subOncall: "🌙 Дежурят", oncallBadge: "Дежурит",
+        subAll: "Все", subOncall: "🌙 Дежурят", subFav: "⭐ Избранное", oncallBadge: "Дежурит",
         map: "🗺️ Карта", list: "📋 Список", shift: "Дежурство", allDirectory: "Справочник Кипра",
         searchPlaceholder: "🔍 Поиск района, улицы или аптеки...",
         pharmPhone: "Аптека", homePhone: "Дом",
@@ -428,6 +434,14 @@
       dark: "https://tiles.openfreemap.org/styles/dark"
     };
 
+    function loadFavorites() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem("pharmcy_favorites") || "[]"));
+      } catch (_) {
+        return new Set();
+      }
+    }
+
     let state = {
       lang: localStorage.getItem("pharmcy_lang") || "el",
       theme: localStorage.getItem("pharmcy_theme") || "auto",
@@ -439,9 +453,26 @@
       userLoc: null,
       oncallPharmacies: [],
       allPharmacies: [],
+      favorites: loadFavorites(),
       activeDate: "",
       selectedMarkerEl: null
     };
+
+    function getPharmacyKey(p) {
+      return `${normalizeText(p.name)}|${normalizeText(p.address)}|${normalizeText(p.municipality)}`;
+    }
+
+    function toggleFavorite(key) {
+      if (state.favorites.has(key)) {
+        state.favorites.delete(key);
+      } else {
+        state.favorites.add(key);
+      }
+      localStorage.setItem("pharmcy_favorites", JSON.stringify(Array.from(state.favorites)));
+      render(true);
+    }
+
+    window.toggleFavorite = toggleFavorite;
 
     function getEffectiveTheme() {
       if (state.theme === "auto") {
@@ -583,6 +614,8 @@
 
     function buildCardHTML(p, isNearest = false) {
       const t = I18N[state.lang] || I18N.el;
+      const key = getPharmacyKey(p);
+      const isFav = state.favorites.has(key);
       const distBadge = p.distanceKm != null
         ? `<span class="badge">${p.distanceKm.toFixed(1)} km</span>`
         : `<span class="badge">${t.districts[p.district] || p.district || ""}</span>`;
@@ -604,7 +637,10 @@
       return `
         <div class="card-top">
           <div class="card-title">${p.name || "Φαρμακείο"}</div>
-          <div class="badges">${nearestBadge}${oncallBadge}${distBadge}</div>
+          <div class="card-right">
+            <div class="badges">${nearestBadge}${oncallBadge}${distBadge}</div>
+            <button type="button" class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFavorite('${key.replace(/'/g, "\\'")}')" title="Favorite">${isFav ? "⭐" : "☆"}</button>
+          </div>
         </div>
         <div class="card-addr">${p.address || ""}${p.municipality ? `, ${p.municipality}` : ""}</div>
         ${extraNote ? `<div class="card-extra">${extraNote}</div>` : ""}
@@ -670,8 +706,10 @@
       subRow.classList.toggle("visible", state.mode === "all");
       document.getElementById("sub-all").textContent = t.subAll;
       document.getElementById("sub-oncall").textContent = t.subOncall;
+      document.getElementById("sub-fav").textContent = t.subFav;
       document.getElementById("sub-all").classList.toggle("active", state.allSubfilter === "all");
       document.getElementById("sub-oncall").classList.toggle("active", state.allSubfilter === "oncall");
+      document.getElementById("sub-fav").classList.toggle("active", state.allSubfilter === "fav");
     }
 
     function updateUserMarker() {
@@ -712,9 +750,14 @@
       applyTheme();
       updateUserMarker();
 
-      const sourceList = state.mode === "oncall"
-        ? state.oncallPharmacies
-        : state.allPharmacies.filter(p => state.allSubfilter !== "oncall" || p.is_oncall_today);
+      let sourceList = state.mode === "oncall" ? state.oncallPharmacies : state.allPharmacies;
+      if (state.mode === "all") {
+        if (state.allSubfilter === "oncall") {
+          sourceList = sourceList.filter(p => p.is_oncall_today);
+        } else if (state.allSubfilter === "fav") {
+          sourceList = sourceList.filter(p => state.favorites.has(getPharmacyKey(p)));
+        }
+      }
 
       let list = sourceList.filter(p => state.district === "ALL" || p.district === state.district);
 
@@ -727,51 +770,52 @@
         })).sort((a, b) => (a.distanceKm ?? 9999) - (b.distanceKm ?? 9999));
       }
 
+      const q = normalizeText(state.search);
+      const filteredList = q
+        ? list.filter(p => normalizeText(`${p.name} ${p.address} ${p.municipality} ${p.address_extra}`).includes(q))
+        : list;
+
       pharmacyMarkers.forEach(m => m.remove());
       pharmacyMarkers = [];
       const bounds = new maplibregl.LngLatBounds();
       let hasBounds = false;
 
-      list.forEach((p, idx) => {
-        if (p.lat != null && p.lng != null) {
-          const isNearest = Boolean(state.userLoc && idx === 0 && p.distanceKm != null);
-          const isOncallPin = state.mode === "all" && Boolean(p.is_oncall_today);
-          const wrap = document.createElement("div");
-          wrap.className = "pharm-pin-wrap";
-          wrap.style.zIndex = isNearest ? "10" : "1";
+      const maxMarkers = (state.mode === "all" && state.district === "ALL" && !q && state.allSubfilter === "all") ? 250 : 600;
+      const mapItems = filteredList.filter(p => p.lat != null && p.lng != null).slice(0, maxMarkers);
 
-          const pin = document.createElement("div");
-          pin.className = `pharm-pin ${isNearest ? "nearest-pin" : (isOncallPin ? "oncall-pin" : "")}`;
-          pin.textContent = "+";
-          wrap.appendChild(pin);
+      mapItems.forEach((p, idx) => {
+        const isNearest = Boolean(state.userLoc && idx === 0 && p.distanceKm != null);
+        const isOncallPin = state.mode === "all" && Boolean(p.is_oncall_today);
+        const wrap = document.createElement("div");
+        wrap.className = "pharm-pin-wrap";
+        wrap.style.zIndex = isNearest ? "10" : "1";
 
-          wrap.addEventListener("click", (e) => {
-            e.stopPropagation();
-            openSheet(p, pin, isNearest);
-          });
+        const pin = document.createElement("div");
+        pin.className = `pharm-pin ${isNearest ? "nearest-pin" : (isOncallPin ? "oncall-pin" : "")}`;
+        pin.textContent = "+";
+        wrap.appendChild(pin);
 
-          const marker = new maplibregl.Marker({ element: wrap })
-            .setLngLat([p.lng, p.lat])
-            .addTo(map);
-          pharmacyMarkers.push(marker);
-          bounds.extend([p.lng, p.lat]);
-          hasBounds = true;
-        }
+        wrap.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openSheet(p, pin, isNearest);
+        });
+
+        const marker = new maplibregl.Marker({ element: wrap })
+          .setLngLat([p.lng, p.lat])
+          .addTo(map);
+        pharmacyMarkers.push(marker);
+        bounds.extend([p.lng, p.lat]);
+        hasBounds = true;
       });
 
       if (!skipFitBounds && hasBounds && state.view === "map") {
         map.fitBounds(bounds, { padding: 55, maxZoom: 13, duration: 500 });
       }
 
-      const q = normalizeText(state.search);
-      const filteredList = q
-        ? list.filter(p => normalizeText(`${p.name} ${p.address} ${p.municipality} ${p.address_extra}`).includes(q))
-        : list;
-
       const listCards = document.getElementById("list-cards");
       listCards.innerHTML = !filteredList.length
         ? `<div class="empty-state">${t.noData}</div>`
-        : filteredList.map((p, idx) => {
+        : filteredList.slice(0, 200).map((p, idx) => {
             const isNearest = Boolean(state.userLoc && idx === 0 && !q && p.distanceKm != null);
             return `<div class="card ${isNearest ? "nearest" : ""}">${buildCardHTML(p, isNearest)}</div>`;
           }).join("");
@@ -853,7 +897,7 @@
     function buildUniquePharmacies(allList) {
       const mapByKey = new Map();
       allList.forEach((p) => {
-        const key = `${normalizeText(p.name)}|${normalizeText(p.address)}|${normalizeText(p.municipality)}`;
+        const key = getPharmacyKey(p);
         if (!mapByKey.has(key)) {
           mapByKey.set(key, { ...p });
         }
@@ -862,16 +906,11 @@
     }
 
     function markOncallInAll(allList, oncallList) {
-      const oncallKeys = new Set(
-        oncallList.map(p => `${normalizeText(p.name)}|${normalizeText(p.address)}|${normalizeText(p.municipality)}`)
-      );
-      return allList.map(p => {
-        const key = `${normalizeText(p.name)}|${normalizeText(p.address)}|${normalizeText(p.municipality)}`;
-        return {
-          ...p,
-          is_oncall_today: oncallKeys.has(key)
-        };
-      });
+      const oncallKeys = new Set(oncallList.map(p => getPharmacyKey(p)));
+      return allList.map(p => ({
+        ...p,
+        is_oncall_today: oncallKeys.has(getPharmacyKey(p))
+      }));
     }
 
     async function init() {
