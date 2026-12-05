@@ -96,7 +96,7 @@ def is_in_cyprus(lat: float, lon: float) -> bool:
     return 34.45 <= lat <= 35.80 and 32.15 <= lon <= 34.75
 
 
-def fetch_bytes(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 30) -> bytes:
+def fetch_bytes(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 20) -> bytes:
     safe_url = encode_url_safe(url)
     req_headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
@@ -110,7 +110,7 @@ def fetch_bytes(url: str, data: bytes | None = None, headers: dict | None = None
         return resp.read()
 
 
-def fetch_json(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 25):
+def fetch_json(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 6):
     raw = fetch_bytes(url, data=data, headers=headers, timeout=timeout)
     return json.loads(raw.decode("utf-8"))
 
@@ -303,7 +303,7 @@ def extract_pharmacies_from_rows(rows: list[list[str]], fallback_district: str =
 def fetch_gov_spreadsheets() -> list[dict]:
     items: list[dict] = []
     try:
-        html = fetch_bytes(GOV_PAGE_URL).decode("utf-8", errors="ignore")
+        html = fetch_bytes(GOV_PAGE_URL, timeout=20).decode("utf-8", errors="ignore")
     except Exception as exc:
         print(f"[warn] Could not load gov.cy page: {exc}")
         return items
@@ -321,7 +321,7 @@ def fetch_gov_spreadsheets() -> list[dict]:
         is_private = ("ιδιωτικ" in norm_text(decoded_name)) or ("private" in norm_text(decoded_name))
         hint_district = "" if is_private else infer_district(None, None, decoded_name, "")
         try:
-            raw = fetch_bytes(url)
+            raw = fetch_bytes(url, timeout=25)
             rows = parse_spreadsheet_bytes(raw, url)
             extracted = extract_pharmacies_from_rows(rows, fallback_district=hint_district, is_private_list=is_private)
             print(f"[info] {decoded_name} -> {len(extracted)} rows (raw rows: {len(rows)})")
@@ -346,13 +346,14 @@ def save_cache(cache: dict) -> None:
 
 
 def query_photon(query_str: str):
+    time.sleep(0.08)
     url = "https://photon.komoot.io/api/?" + urllib.parse.urlencode({
         "q": query_str,
         "limit": 1,
         "lat": 35.10,
         "lon": 33.30
     })
-    res = fetch_json(url, timeout=12)
+    res = fetch_json(url, timeout=6)
     feats = res.get("features") or []
     if not feats:
         return None
@@ -387,18 +388,25 @@ def geocode_all(items: list[dict]) -> list[dict]:
             if place_key and len(place_key) >= 6 and place_key not in cache:
                 queries_to_run[place_key] = place_q
 
-    print(f"[info] Geocoding {len(queries_to_run)} address/locality queries via Photon...")
+    total_q = len(queries_to_run)
+    print(f"[info] Geocoding {total_q} address/locality queries via Photon (4 workers, 6s timeout)...")
     if queries_to_run:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        done_count = 0
+        found_count = 0
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             future_map = {pool.submit(query_photon, q_str): k for k, q_str in queries_to_run.items()}
             for fut in concurrent.futures.as_completed(future_map):
                 k = future_map[fut]
+                done_count += 1
                 try:
-                    coords = fut.result()
+                    coords = fut.result(timeout=7)
                 except Exception:
                     coords = None
                 if coords:
                     cache[k] = coords
+                    found_count += 1
+                if done_count % 100 == 0 or done_count == total_q:
+                    print(f"[info] Progress: {done_count}/{total_q} queries checked ({found_count} resolved)")
 
     geocoded_count = 0
     locality_count = 0
@@ -421,7 +429,7 @@ def geocode_all(items: list[dict]) -> list[dict]:
             item["lat"], item["lng"] = p_coords["lat"], p_coords["lng"]
             locality_count += 1
 
-    print(f"[info] Resolved exact/address: {geocoded_count}, locality-level (e.g. villages/municipalities): {locality_count}")
+    print(f"[info] Resolved exact/address: {geocoded_count}, locality-level: {locality_count}")
     save_cache(cache)
     return items
 
