@@ -19,12 +19,6 @@ CACHE_FILE = DATA_DIR / "geocode_cache.json"
 
 GOV_PAGE_URL = "https://www.gov.cy/moh-phs/documents/diimereyonta-farmakeia/"
 
-OVERPASS_ENDPOINTS = [
-    "https://overpass-api.de/api/interpreter",
-    "https://overpass.kumi.systems/api/interpreter",
-    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
-]
-
 CY_TZ = timezone(timedelta(hours=2))
 try:
     from zoneinfo import ZoneInfo
@@ -42,6 +36,13 @@ def norm_text(s: str) -> str:
         "ϊ": "ι", "ΐ": "ι", "ϋ": "υ", "ΰ": "υ"
     }
     return "".join(replacements.get(ch, ch) for ch in s)
+
+
+def encode_url_safe(url: str) -> str:
+    parsed = urllib.parse.urlparse(url)
+    encoded_path = urllib.parse.quote(urllib.parse.unquote(parsed.path), safe="/%")
+    encoded_query = urllib.parse.quote(urllib.parse.unquote(parsed.query), safe="=&%")
+    return urllib.parse.urlunparse((parsed.scheme, parsed.netloc, encoded_path, parsed.params, encoded_query, parsed.fragment))
 
 
 def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -90,14 +91,15 @@ def infer_district(lat: float | None, lon: float | None, raw_district: str = "",
 
 
 def fetch_bytes(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 35) -> bytes:
+    safe_url = encode_url_safe(url)
     req_headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-        "Accept": "application/json, text/html, */*;q=0.8",
+        "Accept": "*/*",
         "Accept-Language": "el-GR,el;q=0.9,en;q=0.8",
     }
     if headers:
         req_headers.update(headers)
-    req = urllib.request.Request(url, data=data, headers=req_headers)
+    req = urllib.request.Request(safe_url, data=data, headers=req_headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
 
@@ -141,6 +143,21 @@ def parse_xlsx_rows(raw_bytes: bytes) -> list[list[str]]:
     return rows
 
 
+def parse_xls_biff_rows(raw_bytes: bytes) -> list[list[str]]:
+    try:
+        import xlrd  # type: ignore
+        wb = xlrd.open_workbook(file_contents=raw_bytes)
+        rows: list[list[str]] = []
+        for sh in wb.sheets():
+            for r_idx in range(sh.nrows):
+                vals = [str(sh.cell_value(r_idx, c_idx)).strip() for c_idx in range(sh.ncols)]
+                if any(vals):
+                    rows.append(vals)
+        return rows
+    except Exception:
+        return []
+
+
 def parse_html_table_rows(raw_bytes: bytes) -> list[list[str]]:
     text = ""
     for enc in ("utf-8", "cp1253", "iso-8859-7", "latin1"):
@@ -161,7 +178,17 @@ def parse_html_table_rows(raw_bytes: bytes) -> list[list[str]]:
     return rows
 
 
-def extract_pharmacies_from_rows(rows: list[list[str]]) -> list[dict]:
+def parse_spreadsheet_bytes(raw: bytes, url: str) -> list[list[str]]:
+    if raw[:2] == b"PK":
+        return parse_xlsx_rows(raw)
+    if url.lower().endswith(".xls"):
+        biff_rows = parse_xls_biff_rows(raw)
+        if biff_rows:
+            return biff_rows
+    return parse_html_table_rows(raw)
+
+
+def extract_pharmacies_from_rows(rows: list[list[str]], fallback_district: str = "") -> list[dict]:
     found: list[dict] = []
     for r in rows:
         non_empty = [c for c in r if c and c != "0"]
@@ -180,7 +207,7 @@ def extract_pharmacies_from_rows(rows: list[list[str]]) -> list[dict]:
                     phone_match = "+357" + phone_match
                 break
 
-        district = infer_district(None, None, non_empty[0], " ".join(non_empty))
+        district = infer_district(None, None, fallback_district or non_empty[0], " ".join(non_empty))
         name = non_empty[1] if len(non_empty) > 1 and not re.match(r"^\d{4}-\d{2}-\d{2}$", non_empty[1]) else non_empty[0]
         address = ""
         muni = ""
@@ -225,123 +252,17 @@ def fetch_gov_spreadsheets() -> list[dict]:
 
     print(f"[info] Found {len(unique_urls)} spreadsheet links on gov.cy")
     for url in unique_urls:
+        decoded_name = urllib.parse.unquote(url).split("/")[-1]
+        hint_district = infer_district(None, None, decoded_name, "")
         try:
             raw = fetch_bytes(url)
-            rows = parse_xlsx_rows(raw) if raw[:2] == b"PK" else parse_html_table_rows(raw)
-            extracted = extract_pharmacies_from_rows(rows)
-            print(f"[info] {urllib.parse.unquote(url).split('/')[-1]} -> {len(extracted)} rows")
+            rows = parse_spreadsheet_bytes(raw, url)
+            extracted = extract_pharmacies_from_rows(rows, fallback_district=hint_district)
+            print(f"[info] {decoded_name} -> {len(extracted)} rows (raw rows: {len(rows)})")
             items.extend(extracted)
         except Exception as exc:
-            print(f"[warn] Failed parsing {url}: {exc}")
+            print(f"[warn] Failed parsing {decoded_name}: {exc}")
 
-    return items
-
-
-def fetch_osm_pharmacies() -> list[dict]:
-    query = """
-    [out:json][timeout:30];
-    (
-      node["amenity"="pharmacy"](34.55,32.20,35.72,34.65);
-      way["amenity"="pharmacy"](34.55,32.20,35.72,34.65);
-    );
-    out center tags;
-    """
-    payload = urllib.parse.urlencode({"data": query}).encode("utf-8")
-
-    for endpoint in OVERPASS_ENDPOINTS:
-        try:
-            res = fetch_json(
-                endpoint,
-                data=payload,
-                headers={
-                    "Content-Type": "application/x-www-form-urlencoded",
-                    "Accept": "application/json"
-                },
-                timeout=35
-            )
-            items = []
-            for el in res.get("elements", []):
-                tags = el.get("tags") or {}
-                lat = el.get("lat")
-                lon = el.get("lon")
-                if (lat is None or lon is None) and isinstance(el.get("center"), dict):
-                    lat = el["center"].get("lat")
-                    lon = el["center"].get("lon")
-                if lat is None or lon is None:
-                    continue
-
-                name = tags.get("name:el") or tags.get("name") or tags.get("name:en") or "Φαρμακείο"
-                street = tags.get("addr:street") or ""
-                housenumber = tags.get("addr:housenumber") or ""
-                address = f"{street} {housenumber}".strip()
-                muni = tags.get("addr:city") or tags.get("addr:suburb") or ""
-                phone = tags.get("phone") or tags.get("contact:phone") or ""
-                district = infer_district(float(lat), float(lon), tags.get("addr:province") or "", muni)
-
-                items.append({
-                    "name": name,
-                    "address": address,
-                    "address_extra": "",
-                    "municipality": muni,
-                    "district": district,
-                    "pharmacy_phone": phone.strip(),
-                    "home_phone": "",
-                    "lat": float(lat),
-                    "lng": float(lon),
-                    "source": "osm"
-                })
-            print(f"[info] OSM ({endpoint}) -> {len(items)} pharmacies")
-            return items
-        except Exception as exc:
-            print(f"[warn] Overpass endpoint {endpoint} failed: {exc}")
-
-    return []
-
-
-def fetch_nominatim_fallback() -> list[dict]:
-    items: list[dict] = []
-    queries = [
-        ("pharmacy Limassol Cyprus", "Λεμεσός"),
-        ("pharmacy Nicosia Cyprus", "Λευκωσία"),
-        ("pharmacy Larnaca Cyprus", "Λάρνακα"),
-        ("pharmacy Paphos Cyprus", "Πάφος"),
-        ("pharmacy Paralimni Cyprus", "Αμμόχωστος"),
-    ]
-    for q, dist in queries:
-        try:
-            url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode({
-                "q": q,
-                "format": "json",
-                "addressdetails": 1,
-                "limit": 50,
-                "countrycodes": "cy"
-            })
-            results = fetch_json(url, timeout=15)
-            time.sleep(1.1)
-            for r in results:
-                lat = float(r["lat"])
-                lon = float(r["lon"])
-                addr_obj = r.get("address") or {}
-                name = r.get("name") or addr_obj.get("amenity") or "Φαρμακείο"
-                road = addr_obj.get("road") or ""
-                house = addr_obj.get("house_number") or ""
-                muni = addr_obj.get("city") or addr_obj.get("town") or addr_obj.get("village") or addr_obj.get("suburb") or ""
-                items.append({
-                    "name": name.strip(),
-                    "address": f"{road} {house}".strip(),
-                    "address_extra": "",
-                    "municipality": muni.strip(),
-                    "district": infer_district(lat, lon, dist, muni),
-                    "pharmacy_phone": "",
-                    "home_phone": "",
-                    "lat": lat,
-                    "lng": lon,
-                    "source": "nominatim"
-                })
-        except Exception as exc:
-            print(f"[warn] Nominatim fallback failed for '{q}': {exc}")
-
-    print(f"[info] Nominatim fallback -> {len(items)} items")
     return items
 
 
@@ -358,7 +279,7 @@ def save_cache(cache: dict) -> None:
     CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def geocode_missing(items: list[dict], max_lookups: int = 30) -> list[dict]:
+def geocode_missing(items: list[dict], max_lookups: int = 25) -> list[dict]:
     cache = load_cache()
     lookups = 0
 
@@ -384,11 +305,12 @@ def geocode_missing(items: list[dict], max_lookups: int = 30) -> list[dict]:
                 "q": query_str,
                 "format": "json",
                 "limit": 1,
-                "countrycodes": "cy"
+                "countrycodes": "cy",
+                "email": "pharmcy-app@example.org"
             })
             results = fetch_json(url, timeout=15)
             lookups += 1
-            time.sleep(1.1)
+            time.sleep(1.2)
             if results:
                 lat, lng = float(results[0]["lat"]), float(results[0]["lon"])
                 cache[key] = {"lat": lat, "lng": lng}
@@ -471,12 +393,7 @@ def main() -> None:
             print(f"[warn] Could not read {SEED_FILE}: {exc}")
 
     candidates.extend(fetch_gov_spreadsheets())
-    osm_items = fetch_osm_pharmacies()
-    if not osm_items:
-        osm_items = fetch_nominatim_fallback()
-    candidates.extend(osm_items)
-
-    candidates = geocode_missing(candidates, max_lookups=30)
+    candidates = geocode_missing(candidates, max_lookups=25)
     unique_list = deduplicate_pharmacies(candidates)
 
     now_cy = datetime.now(NICOSIA_TZ)
