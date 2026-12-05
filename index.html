@@ -133,6 +133,9 @@
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 7px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       z-index: 997;
     }
     .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
@@ -143,6 +146,31 @@
       white-space: nowrap; cursor: pointer; transition: all 0.15s ease;
     }
     .chip.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    .subfilter-row {
+      display: none;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .subfilter-row.visible { display: flex; }
+    .subfilter-row::-webkit-scrollbar { display: none; }
+    .subchip {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .subchip.active {
+      background: var(--nearest);
+      color: #ffffff;
+      border-color: var(--nearest);
+    }
 
     main { flex: 1; position: relative; overflow: hidden; }
     #map { width: 100%; height: 100%; background: var(--bg); }
@@ -176,12 +204,13 @@
     }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .card-title { font-size: 1rem; font-weight: 700; line-height: 1.25; }
-    .badges { display: flex; gap: 5px; flex-shrink: 0; }
+    .badges { display: flex; gap: 5px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
     .badge {
       background: var(--accent-soft); color: var(--accent-dark);
       font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
     }
     .badge.nearest-badge { background: var(--nearest); color: #ffffff; }
+    .badge.oncall-badge { background: rgba(245, 158, 11, 0.18); color: var(--nearest-dark); }
     .card-addr { font-size: 0.88rem; color: var(--text); line-height: 1.35; }
     .card-extra { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
 
@@ -252,6 +281,9 @@
       font-weight: 900; font-size: 16px; line-height: 1;
       transition: transform 0.15s ease;
     }
+    .pharm-pin.oncall-pin {
+      background: #f59e0b;
+    }
     .pharm-pin.selected {
       transform: scale(1.25); background: #0f766e;
       box-shadow: 0 0 0 6px rgba(13, 148, 136, 0.35), 0 3px 10px rgba(0, 0, 0, 0.5);
@@ -305,6 +337,10 @@
 
   <section class="chips-bar">
     <div class="chips" id="district-chips"></div>
+    <div class="subfilter-row" id="all-subfilters">
+      <button class="subchip active" id="sub-all" data-sub="all">Όλα</button>
+      <button class="subchip" id="sub-oncall" data-sub="oncall">🌙 Εφημερεύουν</button>
+    </div>
   </section>
 
   <main>
@@ -341,6 +377,7 @@
       el: {
         all: "Όλες", nearest: "Πλησιέστερο",
         oncallTab: "🌙 Εφημερίες", allTab: "🏥 Όλα τα Φαρμακεία",
+        subAll: "Όλα", subOncall: "🌙 Εφημερεύουν", oncallBadge: "Εφημερεύει",
         map: "🗺️ Χάρτης", list: "📋 Λίστα", shift: "Εφημερία", allDirectory: "Ευρετήριο Κύπρου",
         searchPlaceholder: "🔍 Αναζήτηση περιοχής, οδού ή φαρμακείου...",
         pharmPhone: "Φαρμακείο", homePhone: "Οικία",
@@ -355,6 +392,7 @@
       en: {
         all: "All", nearest: "Nearest",
         oncallTab: "🌙 On-Call", allTab: "🏥 All Pharmacies",
+        subAll: "All", subOncall: "🌙 On-Call", oncallBadge: "On-Call",
         map: "🗺️ Map", list: "📋 List", shift: "On-call", allDirectory: "Cyprus Directory",
         searchPlaceholder: "🔍 Search area, street or pharmacy...",
         pharmPhone: "Pharmacy", homePhone: "Home",
@@ -369,6 +407,7 @@
       ru: {
         all: "Все", nearest: "Ближайшая",
         oncallTab: "🌙 Дежурные", allTab: "🏥 Все аптеки",
+        subAll: "Все", subOncall: "🌙 Дежурят", oncallBadge: "Дежурит",
         map: "🗺️ Карта", list: "📋 Список", shift: "Дежурство", allDirectory: "Справочник Кипра",
         searchPlaceholder: "🔍 Поиск района, улицы или аптеки...",
         pharmPhone: "Аптека", homePhone: "Дом",
@@ -393,6 +432,7 @@
       lang: localStorage.getItem("pharmcy_lang") || "el",
       theme: localStorage.getItem("pharmcy_theme") || "auto",
       mode: "oncall",
+      allSubfilter: "all",
       district: "ALL",
       view: "map",
       search: "",
@@ -547,6 +587,9 @@
         ? `<span class="badge">${p.distanceKm.toFixed(1)} km</span>`
         : `<span class="badge">${t.districts[p.district] || p.district || ""}</span>`;
       const nearestBadge = isNearest ? `<span class="badge nearest-badge">★ ${t.nearest}</span>` : "";
+      const oncallBadge = (state.mode === "all" && p.is_oncall_today)
+        ? `<span class="badge oncall-badge">🌙 ${t.oncallBadge}</span>`
+        : "";
 
       const homePrimary = state.mode === "oncall" && isNightHours() && Boolean(p.home_phone);
       const pharmPrimary = !homePrimary;
@@ -561,7 +604,7 @@
       return `
         <div class="card-top">
           <div class="card-title">${p.name || "Φαρμακείο"}</div>
-          <div class="badges">${nearestBadge}${distBadge}</div>
+          <div class="badges">${nearestBadge}${oncallBadge}${distBadge}</div>
         </div>
         <div class="card-addr">${p.address || ""}${p.municipality ? `, ${p.municipality}` : ""}</div>
         ${extraNote ? `<div class="card-extra">${extraNote}</div>` : ""}
@@ -622,6 +665,13 @@
           render();
         };
       });
+
+      const subRow = document.getElementById("all-subfilters");
+      subRow.classList.toggle("visible", state.mode === "all");
+      document.getElementById("sub-all").textContent = t.subAll;
+      document.getElementById("sub-oncall").textContent = t.subOncall;
+      document.getElementById("sub-all").classList.toggle("active", state.allSubfilter === "all");
+      document.getElementById("sub-oncall").classList.toggle("active", state.allSubfilter === "oncall");
     }
 
     function updateUserMarker() {
@@ -654,7 +704,7 @@
           document.getElementById("shift-label").textContent = t.shift;
         }
       } else {
-        document.getElementById("shift-label").textContent = t.allDirectory;
+        document.getElementById("shift-label").textContent = `${t.allDirectory} (${state.allPharmacies.length})`;
       }
 
       updateNightBanner();
@@ -662,7 +712,10 @@
       applyTheme();
       updateUserMarker();
 
-      const sourceList = state.mode === "oncall" ? state.oncallPharmacies : state.allPharmacies;
+      const sourceList = state.mode === "oncall"
+        ? state.oncallPharmacies
+        : state.allPharmacies.filter(p => state.allSubfilter !== "oncall" || p.is_oncall_today);
+
       let list = sourceList.filter(p => state.district === "ALL" || p.district === state.district);
 
       if (state.userLoc) {
@@ -682,12 +735,13 @@
       list.forEach((p, idx) => {
         if (p.lat != null && p.lng != null) {
           const isNearest = Boolean(state.userLoc && idx === 0 && p.distanceKm != null);
+          const isOncallPin = state.mode === "all" && Boolean(p.is_oncall_today);
           const wrap = document.createElement("div");
           wrap.className = "pharm-pin-wrap";
           wrap.style.zIndex = isNearest ? "10" : "1";
 
           const pin = document.createElement("div");
-          pin.className = `pharm-pin ${isNearest ? "nearest-pin" : ""}`;
+          pin.className = `pharm-pin ${isNearest ? "nearest-pin" : (isOncallPin ? "oncall-pin" : "")}`;
           pin.textContent = "+";
           wrap.appendChild(pin);
 
@@ -727,6 +781,14 @@
       btn.onclick = () => {
         state.mode = btn.dataset.mode;
         document.querySelectorAll(".mode-tab").forEach(tBtn => tBtn.classList.toggle("active", tBtn === btn));
+        closeSheet();
+        render();
+      };
+    });
+
+    document.querySelectorAll(".subchip").forEach((btn) => {
+      btn.onclick = () => {
+        state.allSubfilter = btn.dataset.sub;
         closeSheet();
         render();
       };
@@ -799,13 +861,25 @@
       return Array.from(mapByKey.values());
     }
 
+    function markOncallInAll(allList, oncallList) {
+      const oncallKeys = new Set(
+        oncallList.map(p => `${normalizeText(p.name)}|${normalizeText(p.address)}|${normalizeText(p.municipality)}`)
+      );
+      return allList.map(p => {
+        const key = `${normalizeText(p.name)}|${normalizeText(p.address)}|${normalizeText(p.municipality)}`;
+        return {
+          ...p,
+          is_oncall_today: oncallKeys.has(key)
+        };
+      });
+    }
+
     async function init() {
+      let allItems = [];
       try {
         const res = await fetch("./data/pharmacies.json?t=" + Date.now());
         const data = await res.json();
-        const allItems = Array.isArray(data.pharmacies) ? data.pharmacies : [];
-
-        state.allPharmacies = buildUniquePharmacies(allItems);
+        allItems = Array.isArray(data.pharmacies) ? data.pharmacies : [];
 
         const targetDate = getActiveCyprusDate();
         let active = allItems.filter(p => p.date === targetDate);
@@ -822,6 +896,20 @@
       } catch (e) {
         console.error(e);
       }
+
+      try {
+        const allRes = await fetch("./data/all_pharmacies.json?t=" + Date.now());
+        if (allRes.ok) {
+          const allData = await allRes.json();
+          const baseAll = Array.isArray(allData.pharmacies) ? allData.pharmacies : [];
+          state.allPharmacies = markOncallInAll(baseAll, state.oncallPharmacies);
+        } else {
+          state.allPharmacies = markOncallInAll(buildUniquePharmacies(allItems), state.oncallPharmacies);
+        }
+      } catch (_) {
+        state.allPharmacies = markOncallInAll(buildUniquePharmacies(allItems), state.oncallPharmacies);
+      }
+
       render();
     }
 
