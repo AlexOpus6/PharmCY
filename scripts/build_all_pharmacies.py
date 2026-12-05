@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 ONCALL_FILE = DATA_DIR / "pharmacies.json"
+SEED_FILE = DATA_DIR / "cyprus_pharmacies_seed.json"
 OUT_FILE = DATA_DIR / "all_pharmacies.json"
 CACHE_FILE = DATA_DIR / "geocode_cache.json"
 
@@ -90,8 +91,9 @@ def infer_district(lat: float | None, lon: float | None, raw_district: str = "",
 
 def fetch_bytes(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 35) -> bytes:
     req_headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PharmCY/1.0",
-        "Accept": "*/*",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/html, */*;q=0.8",
+        "Accept-Language": "el-GR,el;q=0.9,en;q=0.8",
     }
     if headers:
         req_headers.update(headers)
@@ -225,10 +227,7 @@ def fetch_gov_spreadsheets() -> list[dict]:
     for url in unique_urls:
         try:
             raw = fetch_bytes(url)
-            if raw[:2] == b"PK":
-                rows = parse_xlsx_rows(raw)
-            else:
-                rows = parse_html_table_rows(raw)
+            rows = parse_xlsx_rows(raw) if raw[:2] == b"PK" else parse_html_table_rows(raw)
             extracted = extract_pharmacies_from_rows(rows)
             print(f"[info] {urllib.parse.unquote(url).split('/')[-1]} -> {len(extracted)} rows")
             items.extend(extracted)
@@ -254,7 +253,10 @@ def fetch_osm_pharmacies() -> list[dict]:
             res = fetch_json(
                 endpoint,
                 data=payload,
-                headers={"Content-Type": "application/x-www-form-urlencoded"},
+                headers={
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "Accept": "application/json"
+                },
                 timeout=35
             )
             items = []
@@ -296,6 +298,53 @@ def fetch_osm_pharmacies() -> list[dict]:
     return []
 
 
+def fetch_nominatim_fallback() -> list[dict]:
+    items: list[dict] = []
+    queries = [
+        ("pharmacy Limassol Cyprus", "Λεμεσός"),
+        ("pharmacy Nicosia Cyprus", "Λευκωσία"),
+        ("pharmacy Larnaca Cyprus", "Λάρνακα"),
+        ("pharmacy Paphos Cyprus", "Πάφος"),
+        ("pharmacy Paralimni Cyprus", "Αμμόχωστος"),
+    ]
+    for q, dist in queries:
+        try:
+            url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode({
+                "q": q,
+                "format": "json",
+                "addressdetails": 1,
+                "limit": 50,
+                "countrycodes": "cy"
+            })
+            results = fetch_json(url, timeout=15)
+            time.sleep(1.1)
+            for r in results:
+                lat = float(r["lat"])
+                lon = float(r["lon"])
+                addr_obj = r.get("address") or {}
+                name = r.get("name") or addr_obj.get("amenity") or "Φαρμακείο"
+                road = addr_obj.get("road") or ""
+                house = addr_obj.get("house_number") or ""
+                muni = addr_obj.get("city") or addr_obj.get("town") or addr_obj.get("village") or addr_obj.get("suburb") or ""
+                items.append({
+                    "name": name.strip(),
+                    "address": f"{road} {house}".strip(),
+                    "address_extra": "",
+                    "municipality": muni.strip(),
+                    "district": infer_district(lat, lon, dist, muni),
+                    "pharmacy_phone": "",
+                    "home_phone": "",
+                    "lat": lat,
+                    "lng": lon,
+                    "source": "nominatim"
+                })
+        except Exception as exc:
+            print(f"[warn] Nominatim fallback failed for '{q}': {exc}")
+
+    print(f"[info] Nominatim fallback -> {len(items)} items")
+    return items
+
+
 def load_cache() -> dict:
     if CACHE_FILE.exists():
         try:
@@ -309,7 +358,7 @@ def save_cache(cache: dict) -> None:
     CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def geocode_missing(items: list[dict], max_lookups: int = 40) -> list[dict]:
+def geocode_missing(items: list[dict], max_lookups: int = 30) -> list[dict]:
     cache = load_cache()
     lookups = 0
 
@@ -408,9 +457,26 @@ def main() -> None:
         except Exception as exc:
             print(f"[warn] Could not read {ONCALL_FILE}: {exc}")
 
+    if SEED_FILE.exists():
+        try:
+            seed_payload = json.loads(SEED_FILE.read_text(encoding="utf-8"))
+            seed_items = seed_payload.get("pharmacies", seed_payload if isinstance(seed_payload, list) else [])
+            for p in seed_items:
+                row = dict(p)
+                row["district"] = infer_district(p.get("lat"), p.get("lng"), p.get("district", ""), p.get("municipality", ""))
+                row["source"] = row.get("source") or "seed"
+                candidates.append(row)
+            print(f"[info] Loaded {len(seed_items)} rows from {SEED_FILE.name}")
+        except Exception as exc:
+            print(f"[warn] Could not read {SEED_FILE}: {exc}")
+
     candidates.extend(fetch_gov_spreadsheets())
-    candidates.extend(fetch_osm_pharmacies())
-    candidates = geocode_missing(candidates, max_lookups=40)
+    osm_items = fetch_osm_pharmacies()
+    if not osm_items:
+        osm_items = fetch_nominatim_fallback()
+    candidates.extend(osm_items)
+
+    candidates = geocode_missing(candidates, max_lookups=30)
     unique_list = deduplicate_pharmacies(candidates)
 
     now_cy = datetime.now(NICOSIA_TZ)
