@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>PharmCY - Φαρμακεία Κύπρου</title>
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0d9488"> <!-- Deep Teal -->
+    <meta name="theme-color" content="#0d9488">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="logo.png">
@@ -13,26 +13,25 @@
     <!-- MapLibre GL JS -->
     <link href="https://unpkg.com/maplibre-gl@3.x/dist/maplibre-gl.css" rel="stylesheet" />
     <script src="https://unpkg.com/maplibre-gl@3.x/dist/maplibre-gl.js"></script>
-    <!-- Supercluster for clustering -->
+    <!-- Supercluster -->
     <script src="https://unpkg.com/supercluster@7.1.2/dist/supercluster.min.js"></script>
 
     <style>
-        /* --- CSS Variables (Deep Teal & Amber Theme) --- */
         :root {
-            --color-primary: #0d9488;    /* Deep Teal */
-            --color-primary-dark: #0f172a; /* Dark background */
-            --color-accent: #f59e0b;    /* Amber */
+            --color-primary: #0d9488;
+            --color-primary-bright: #14b8a6;
+            --color-primary-dark: #0f172a;
+            --color-accent: #f59e0b;
             --color-bg-light: #ffffff;
             --color-bg-dark: #1e293b;
             --text-main-light: #1f2937;
             --text-main-dark: #f8fafc;
-            --status-open: #10b981;     /* Green */
-            --status-oncall: #f97316;   /* Orange */
-            --status-closed: #ef4444;   /* Red */
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --status-open: #10b981;
+            --status-oncall: #f59e0b;
+            --status-closed: #ef4444;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.12), 0 2px 4px -1px rgba(0, 0, 0, 0.08);
         }
 
-        /* Dark Mode overrides */
         body.dark-mode {
             background-color: var(--color-primary-dark);
             color: var(--text-main-dark);
@@ -44,9 +43,10 @@
             height: 100%;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             overflow: hidden;
+            background: var(--color-bg-light);
+            color: var(--text-main-light);
         }
 
-        /* --- Header & Navigation --- */
         header {
             position: absolute;
             top: 0;
@@ -54,7 +54,7 @@
             right: 0;
             height: 60px;
             background: var(--color-primary);
-            color: white;
+            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -67,37 +67,38 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            font-weight: bold;
+            font-weight: 700;
             font-size: 1.2rem;
         }
 
         header .brand img {
-            height: 35px;
-            width: 35px;
-            border-radius: 8px;
+            height: 36px;
+            width: 36px;
+            border-radius: 9px;
+            object-fit: cover;
         }
 
         .header-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
         }
 
         .lang-switch, .theme-toggle {
-            background: rgba(255,255,255,0.2);
-            border: none;
-            color: white;
-            padding: 5px 10px;
-            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            padding: 6px 10px;
+            border-radius: 8px;
             cursor: pointer;
+            font-weight: 600;
         }
 
-        /* --- Tabs --- */
         .tab-bar {
             position: absolute;
             top: 60px;
             left: 0;
             right: 0;
-            height: 50px;
+            height: 48px;
             background: var(--color-primary);
             display: flex;
             z-index: 1000;
@@ -106,33 +107,67 @@
 
         .tab {
             flex: 1;
-            color: rgba(255,255,255,0.7);
+            color: rgba(255, 255, 255, 0.72);
             background: none;
             border: none;
             cursor: pointer;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-weight: 600;
             display: flex;
             align-items: center;
             justify-content: center;
+            border-bottom: 3px solid transparent;
         }
 
         .tab.active {
-            color: white;
-            border-bottom: 3px solid var(--color-accent);
+            color: #ffffff;
+            border-bottom-color: var(--color-accent);
         }
 
-        /* --- Map Container --- */
         #map {
             position: absolute;
-            top: 110px; /* Header + Tabs */
-            bottom: 80px; /* Bottom Sheet */
+            top: 108px;
+            bottom: 84px;
             left: 0;
             right: 0;
             z-index: 1;
         }
 
-        /* --- Bottom Sheet --- */
+        .floating-filters {
+            position: absolute;
+            top: 120px;
+            right: 12px;
+            z-index: 900;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background: var(--color-bg-light);
+            border: none;
+            border-radius: 50%;
+            width: 46px;
+            height: 46px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        body.dark-mode .filter-btn {
+            background: var(--color-bg-dark);
+            color: var(--text-main-dark);
+        }
+
+        .filter-btn.active {
+            outline: 2.5px solid var(--color-accent);
+            background: var(--color-primary);
+            color: #ffffff;
+        }
+
         .bottom-sheet {
             position: absolute;
             bottom: 0;
@@ -141,12 +176,12 @@
             background: var(--color-bg-light);
             border-top-left-radius: 20px;
             border-top-right-radius: 20px;
-            box-shadow: 0 -10px 15px -3px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.14);
             z-index: 1001;
-            padding: 15px;
-            max-height: 70vh;
+            padding: 12px 16px 18px;
+            max-height: 68vh;
             overflow-y: auto;
-            transition: transform 0.3s ease-in-out;
+            transition: transform 0.25s ease-out;
         }
 
         body.dark-mode .bottom-sheet {
@@ -154,171 +189,165 @@
         }
 
         .sheet-handle {
-            width: 40px;
+            width: 42px;
             height: 5px;
-            background: #ccc;
+            background: #cbd5e1;
             border-radius: 3px;
-            margin: 0 auto 15px auto;
+            margin: 0 auto 12px auto;
         }
 
-        /* Content inside sheet (populated dynamically) */
-        #sheet-content {
-            min-height: 100px;
+        .pharmacy-card h3 {
+            margin: 0 0 4px 0;
+            font-size: 1.05rem;
         }
 
-        .pharmacy-card {
-            padding: 10px;
-            border-bottom: 1px solid #eee;
+        .pharmacy-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #64748b;
         }
 
-        body.dark-mode .pharmacy-card {
-            border-color: #333;
+        body.dark-mode .pharmacy-card p {
+            color: #94a3b8;
         }
-
-        .pharmacy-card h3 { margin: 0 0 5px 0; }
-        .pharmacy-card p { margin: 0; font-size: 0.9rem; color: #666; }
-        body.dark-mode .pharmacy-card p { color: #aaa; }
 
         .status-badge {
             display: inline-block;
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            margin-top: 5px;
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-top: 8px;
+            color: #ffffff;
         }
-        .status-open { background: #d1fae5; color: var(--status-open); }
-        .status-oncall { background: #ffedd5; color: var(--status-oncall); }
-        .status-closed { background: #fee2e2; color: var(--status-closed); }
 
-        /* --- Filters (Floating) --- */
-        .floating-filters {
-            position: absolute;
-            top: 120px;
-            right: 10px;
-            z-index: 900;
+        .status-open { background: #10b981; }
+        .status-oncall { background: #f59e0b; color: #111827; }
+        .status-closed { background: #ef4444; }
+
+        .action-row {
+            margin-top: 14px;
             display: flex;
-            flex-direction: column;
             gap: 10px;
         }
 
-        .filter-btn {
-            background: white;
-            border: none;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            box-shadow: var(--shadow);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: var(--color-primary);
+        .action-btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #ffffff;
         }
-        body.dark-mode .filter-btn {
-            background: var(--color-bg-dark);
-            color: white;
-        }
-        .filter-btn.active {
-            background: var(--color-primary);
-            color: white;
-        }
-
     </style>
 </head>
 <body>
-
-    <!-- Header -->
     <header>
         <div class="brand">
             <img src="logo.png" alt="PharmCY Logo">
-            PharmCY
+            <span>PharmCY</span>
         </div>
         <div class="header-actions">
             <button class="lang-switch" id="lang-btn">EL</button>
-            <button class="theme-toggle" id="theme-btn">🌙</button>
+            <button class="theme-toggle" id="theme-btn" aria-label="Toggle theme">🌙</button>
         </div>
     </header>
 
-    <!-- Tabs -->
     <div class="tab-bar">
         <button class="tab active" id="tab-oncall" data-lang="oncall_tab">🌙 Εφημερίες</button>
         <button class="tab" id="tab-all" data-lang="all_pharmacies_tab">🏥 Όλα τα Φαρμακεία</button>
     </div>
 
-    <!-- Map -->
     <div id="map"></div>
 
-    <!-- Floating Filters (Visible in 'All' mode) -->
-    <div class="floating-filters" style="display: none;" id="filters">
+    <div class="floating-filters" id="filters">
         <button class="filter-btn active" id="filter-open" title="Ανοιχτά τώρα">🟢</button>
         <button class="filter-btn" id="filter-oncall" title="Εφημερεύουν">🌙</button>
         <button class="filter-btn" id="filter-fav" title="Αγαπημένα">⭐</button>
     </div>
 
-    <!-- Bottom Sheet -->
     <div class="bottom-sheet" id="sheet">
         <div class="sheet-handle"></div>
         <div id="sheet-content">
-            <p style="text-align: center; color: #999;" data-lang="select_pharmacy_hint">Επιλέξτε φαρμακείο στον χάρτη</p>
+            <p style="text-align: center; color: #64748b;" data-lang="select_pharmacy_hint">Επιλέξτε φαρμακείο στον χάρτη</p>
         </div>
     </div>
 
     <script>
-        // --- Κεντρικές Ρυθμίσεις & Δεδομένα ---
-        let currentLang = 'el'; // EL / EN / RU
-        let currentMode = 'oncall'; // oncall / all
-        let map;
-        let activeFilters = { open: true, oncall: false, fav: false };
-        let superclusterInstance;
-        let currentGeoJSON = { type: 'FeatureCollection', features: [] };
-
-        // Translations (Simple MVP version)
-        const translations = {
-            el: { oncall_tab: '🌙 Εφημερίες', all_pharmacies_tab: '🏥 Όλα τα Φαρμακεία', open: 'Ανοιχτό', oncall: 'Εφημερεύει', closed: 'Κλειστό', closes_at: 'Κλείνει στις', opens_at: 'Ανοίγει στις', distance: 'Απόσταση', mins_away: 'λεπτά', select_pharmacy_hint: 'Επιλέξτε φαρμακείο στον χάρτη' },
-            en: { oncall_tab: '🌙 On-Call', all_pharmacies_tab: '🏥 All Pharmacies', open: 'Open', oncall: 'On-Call', closed: 'Closed', closes_at: 'Closes at', opens_at: 'Opens at', distance: 'Distance', mins_away: 'min away', select_pharmacy_hint: 'Select a pharmacy on the map' },
-            ru: { oncall_tab: '🌙 Дежурные', all_pharmacies_tab: '🏥 Все аптеки', open: 'Открыто', oncall: 'Дежурит', closed: 'Закрыто', closes_at: 'Закрывается в', opens_at: 'Открывается в', distance: 'Расстояние', mins_away: 'мин. езды', select_pharmacy_hint: 'Выберите аптеку на карте' }
+        const COLORS = {
+            open: '#10b981',
+            oncall: '#f59e0b',
+            closed: '#ef4444',
+            fallback: '#64748b'
         };
 
-        // --- Αρχικοποίηση App ---
+        const translations = {
+            el: {
+                oncall_tab: '🌙 Εφημερίες',
+                all_pharmacies_tab: '🏥 Όλα τα Φαρμακεία',
+                open: 'Ανοιχτό',
+                oncall: 'Εφημερεύει',
+                closed: 'Κλειστό',
+                call: 'Κλήση',
+                select_pharmacy_hint: 'Επιλέξτε φαρμακείο στον χάρτη'
+            },
+            en: {
+                oncall_tab: '🌙 On-Call',
+                all_pharmacies_tab: '🏥 All Pharmacies',
+                open: 'Open',
+                oncall: 'On-Call',
+                closed: 'Closed',
+                call: 'Call',
+                select_pharmacy_hint: 'Select a pharmacy on the map'
+            },
+            ru: {
+                oncall_tab: '🌙 Дежурные',
+                all_pharmacies_tab: '🏥 Все аптеки',
+                open: 'Открыто',
+                oncall: 'Дежурит',
+                closed: 'Закрыто',
+                call: 'Позвонить',
+                select_pharmacy_hint: 'Выберите аптеку на карте'
+            }
+        };
+
+        let currentLang = 'el';
+        let currentMode = 'oncall';
+        let activeFilters = { open: true, oncall: false, fav: false };
+        let currentGeoJSON = { type: 'FeatureCollection', features: [] };
+        let map;
+        let superclusterInstance;
+
         document.addEventListener('DOMContentLoaded', () => {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            }
             initMap();
             initUI();
             loadPharmaciesData();
         });
 
-        // --- 1. Χάρτης (MapLibre) ---
         function initMap() {
-            // Initialize map centered on Cyprus
             map = new maplibregl.Map({
                 container: 'map',
-                style: 'https://basemaps.cartocdn.com/rastertiles/voyager_nolabels/style.json', // Clean base map
+                style: 'https://basemaps.cartocdn.com/rastertiles/voyager_nolabels/style.json',
                 center: [33.4294, 35.1264],
                 zoom: 7.5
             });
 
-            // Add navigation controls
             map.addControl(new maplibregl.NavigationControl(), 'bottom-right');
+            superclusterInstance = new Supercluster({ radius: 60, maxZoom: 16 });
 
-            // Initialize Supercluster for clustering (used in 'all' mode)
-            superclusterInstance = new Supercluster({
-                radius: 60,
-                maxZoom: 16
-            });
-
-            // On map load, set up layers
             map.on('load', () => {
-                // Add a layer for the clusters and points in 'All' mode
                 map.addSource('pharmacies', {
                     type: 'geojson',
                     data: { type: 'FeatureCollection', features: [] },
-                    cluster: true, // Enable clustering
+                    cluster: true,
                     clusterMaxZoom: 14,
                     clusterRadius: 50
                 });
 
-                // Cluster circles
                 map.addLayer({
                     id: 'clusters',
                     type: 'circle',
@@ -328,20 +357,19 @@
                         'circle-color': [
                             'step',
                             ['get', 'point_count'],
-                            '#14b8a6', // Teal for small clusters
-                            10, '#0d9488', // Darker Teal for larger
-                            25, '#0891b2' // Even darker for big
+                            '#14b8a6',
+                            10, '#0d9488',
+                            25, '#0f766e'
                         ],
                         'circle-radius': [
                             'step',
                             ['get', 'point_count'],
                             20, 10, 25, 25, 30
                         ],
-                        'circle-opacity': 0.8
+                        'circle-opacity': 0.88
                     }
                 });
 
-                // Cluster count labels
                 map.addLayer({
                     id: 'cluster-count',
                     type: 'symbol',
@@ -349,13 +377,11 @@
                     filter: ['has', 'point_count'],
                     layout: {
                         'text-field': '{point_count_abbreviated}',
-                        'text-font': ['Open Sans Bold'],
                         'text-size': 12
                     },
-                    paint: { 'text-color': 'white' }
+                    paint: { 'text-color': '#ffffff' }
                 });
 
-                // Individual pharmacy points (on-call or non-clustered)
                 map.addLayer({
                     id: 'pharmacy-points',
                     type: 'circle',
@@ -363,60 +389,57 @@
                     filter: ['!', ['has', 'point_count']],
                     paint: {
                         'circle-radius': 8,
-                        'circle-color': ['get', 'color'], // Color defined in data load
+                        'circle-color': ['get', 'color'],
                         'circle-stroke-width': 2,
-                        'circle-stroke-color': 'white'
+                        'circle-stroke-color': '#ffffff'
                     }
                 });
 
-                // Click interaction on points
                 map.on('click', 'pharmacy-points', (e) => {
-                    const feature = e.features[0];
-                    showPharmacyInSheet(feature.properties);
+                    if (e.features && e.features[0]) {
+                        showPharmacyInSheet(e.features[0].properties);
+                    }
                 });
 
-                // Click interaction on clusters (zoom in)
                 map.on('click', 'clusters', (e) => {
                     const features = map.queryRenderedFeatures(e.point, { layers: ['clusters'] });
+                    if (!features.length) return;
                     const clusterId = features[0].properties.cluster_id;
-                    const point_count = features[0].properties.point_count;
-                    superclusterInstance.getClusterExpansionZoom(clusterId, point_count).then(zoom => {
-                        map.easeTo({
-                            center: features[0].geometry.coordinates,
-                            zoom: zoom
-                        });
+                    const zoom = superclusterInstance.getClusterExpansionZoom(clusterId);
+                    map.easeTo({
+                        center: features[0].geometry.coordinates,
+                        zoom: Math.min(zoom, 16)
                     });
                 });
 
-                // Change cursor on hover
-                map.on('mouseenter', 'pharmacy-points', () => map.getCanvas().style.cursor = 'pointer');
-                map.on('mouseleave', 'pharmacy-points', () => map.getCanvas().style.cursor = '');
-                map.on('mouseenter', 'clusters', () => map.getCanvas().style.cursor = 'pointer');
-                map.on('mouseleave', 'clusters', () => map.getCanvas().style.cursor = '');
+                ['pharmacy-points', 'clusters'].forEach((layerId) => {
+                    map.on('mouseenter', layerId, () => {
+                        map.getCanvas().style.cursor = 'pointer';
+                    });
+                    map.on('mouseleave', layerId, () => {
+                        map.getCanvas().style.cursor = '';
+                    });
+                });
+
+                updateMapSource(currentGeoJSON);
             });
         }
 
-        // --- 2. UI Λογική ---
         function initUI() {
-            // Language Switch
             document.getElementById('lang-btn').addEventListener('click', () => {
                 currentLang = currentLang === 'el' ? 'en' : (currentLang === 'en' ? 'ru' : 'el');
                 document.getElementById('lang-btn').innerText = currentLang.toUpperCase();
                 updateLanguage();
-                // Reload data to apply language changes in status
                 loadPharmaciesData();
             });
 
-            // Theme Toggle (MVP, just toggle dark mode class on body)
             document.getElementById('theme-btn').addEventListener('click', () => {
                 document.body.classList.toggle('dark-mode');
             });
 
-            // Tabs
             document.getElementById('tab-oncall').addEventListener('click', () => switchMode('oncall'));
             document.getElementById('tab-all').addEventListener('click', () => switchMode('all'));
 
-            // Filters
             document.getElementById('filter-open').addEventListener('click', (e) => toggleFilter('open', e));
             document.getElementById('filter-oncall').addEventListener('click', (e) => toggleFilter('oncall', e));
             document.getElementById('filter-fav').addEventListener('click', (e) => toggleFilter('fav', e));
@@ -437,48 +460,24 @@
         }
 
         function updateLanguage() {
-            document.querySelectorAll('[data-lang]').forEach(el => {
+            document.querySelectorAll('[data-lang]').forEach((el) => {
                 const key = el.getAttribute('data-lang');
-                if (translations[currentLang][key]) {
-                     if (el.tagName === 'BUTTON' || el.tagName === 'A') {
-                         // If it's a button/link, it might have text AND an icon,
-                         // so we only replace the text part (first text node or specific span)
-                         // For simplicity in MVP, we just set innerText if no children
-                         if (el.childElementCount === 0) {
-                             el.innerText = translations[currentLang][key];
-                         } else {
-                            // More complex approach for tab buttons (text + emoji)
-                            // But since we handle icons in HTML, this is fine for MVP
-                         }
-                     } else {
-                        el.innerText = translations[currentLang][key];
-                     }
+                if (translations[currentLang] && translations[currentLang][key]) {
+                    el.innerText = translations[currentLang][key];
                 }
             });
         }
 
-        // --- 3. Φόρτωση & Επεξεργασία Δεδομένων ---
         function loadPharmaciesData() {
-            // ---!!! ΒΗΜΑ ΠΡΟΣΑΡΜΟΓΗΣ !!!---
-            // 1. Για το 'oncall' mode, τραβάμε τα υπάρχοντα δεδομένα σας.
-            //    Στο νέο PharmCY repo, αυτό το JSON πρέπει να υπάρχει στο /data/pharmacies.json
-            // 2. Για το 'all' mode, θα χρειαστεί να φτιάξετε το data/all_pharmacies.json
-            //    με το Python script (θα το δούμε σε επόμενο μήνυμα).
-            //    Για τώρα, φορτώνουμε dummy data σε 'all' mode.
-
             if (currentMode === 'oncall') {
-                 fetch('./data/pharmacies.json')
-                    .then(response => response.json())
-                    .then(data => {
-                        processOnCallData(data);
+                fetch('./data/pharmacies.json')
+                    .then((res) => {
+                        if (!res.ok) throw new Error('No pharmacies.json yet');
+                        return res.json();
                     })
-                    .catch(err => {
-                        console.error("Error loading oncall data:", err);
-                         // Fallback dummy data for MVP if file not found
-                        processOnCallData([]);
-                    });
+                    .then((data) => processOnCallData(Array.isArray(data) ? data : []))
+                    .catch(() => processOnCallData([]));
             } else {
-                // Dummy data for 'all' pharmacies in Cyprus
                 const allDummyData = [
                     { id: 1, name: 'Κεντρικό Φαρμακείο Λευκωσίας', lat: 35.1850, lon: 33.3820, open: true, oncall: false, phone: '+357 22123456' },
                     { id: 2, name: 'Φαρμακείο Γρίβα Διγενή', lat: 35.1700, lon: 33.3600, open: false, oncall: false, phone: '+357 22987654' },
@@ -486,119 +485,89 @@
                     { id: 4, name: 'Φαρμακείο Ακροπόλεως', lat: 35.1500, lon: 33.3700, open: true, oncall: false, phone: '+357 22111222' },
                     { id: 5, name: 'Φαρμακείο Πάφου (Κέντρο)', lat: 34.7750, lon: 32.4240, open: true, oncall: false, phone: '+357 26999888' }
                 ];
-                 processAllData(allDummyData);
+                processAllData(allDummyData);
             }
         }
 
-        // Process on-call data to GeoJSON (map color to status)
         function processOnCallData(rawData) {
-             currentGeoJSON.features = rawData.map(p => {
-                // Determine status based on your data (here assuming 'is_on_call' and 'is_open_now')
-                // Your script already sets status correctly.
-                const status = p.status; // e.g. 'oncall', 'open_night'
-                let color = '#6b7280'; // gray default
-                if (status === 'oncall') color = var(--status-oncall);
-                if (status === 'open_night') color = var(--status-open); // Open for night duty call
-
-                return {
-                    type: 'Feature',
-                    geometry: { type: 'Point', coordinates: [p.lon, p.lat] },
-                    properties: {
-                        ...p, // keep all original data
-                        color: color,
-                        status_label: translations[currentLang][status] || status
-                    }
-                };
-            });
+            currentGeoJSON.features = rawData
+                .filter((p) => typeof p.lat === 'number' && typeof p.lon === 'number')
+                .map((p) => {
+                    const status = p.status || 'oncall';
+                    const color = status === 'open_night' ? COLORS.open : (status === 'oncall' ? COLORS.oncall : COLORS.fallback);
+                    return {
+                        type: 'Feature',
+                        geometry: { type: 'Point', coordinates: [p.lon, p.lat] },
+                        properties: {
+                            ...p,
+                            oncall: true,
+                            color,
+                            status_label: translations[currentLang][status] || translations[currentLang].oncall
+                        }
+                    };
+                });
             updateMapSource(currentGeoJSON);
         }
 
-        // Process full pharmacy list to GeoJSON (add status info)
         function processAllData(rawData) {
-            currentGeoJSON.features = rawData.map(p => {
-                // Calculate open status in JS (we'll do this dynamically later)
-                 // For now use dummy 'open' boolean from data
-                const statusLabel = p.open ? translations[currentLang].open : translations[currentLang].closed;
-                let color = p.open ? var(--status-open) : var(--status-closed);
-                if (p.oncall) {
-                    color = var(--status-oncall);
-                    statusLabel = translations[currentLang].oncall;
-                }
+            currentGeoJSON.features = rawData.map((p) => {
+                const statusLabel = p.oncall
+                    ? translations[currentLang].oncall
+                    : (p.open ? translations[currentLang].open : translations[currentLang].closed);
+                const color = p.oncall ? COLORS.oncall : (p.open ? COLORS.open : COLORS.closed);
 
                 return {
                     type: 'Feature',
                     geometry: { type: 'Point', coordinates: [p.lon, p.lat] },
                     properties: {
                         ...p,
-                        color: color,
+                        color,
                         status_label: statusLabel
                     }
                 };
             });
-             superclusterInstance.load(currentGeoJSON.features);
-            filterGeoJSONData(); // Apply initial filters
+            superclusterInstance.load(currentGeoJSON.features);
+            filterGeoJSONData();
         }
 
-        // Filter 'all' mode data based on active buttons
         function filterGeoJSONData() {
-             if (currentMode !== 'all') return;
-
-             const filteredFeatures = currentGeoJSON.features.filter(f => {
-                 if (activeFilters.open && f.properties.open) return true;
-                 if (activeFilters.oncall && f.properties.oncall) return true;
-                 // Fav filter logic TBD later, skip for now
-                 if (activeFilters.fav) return false; // skip fav for now
-                 return false;
-             });
-
-             // Load filtered data into supercluster and update map
-             const filteredCollection = { type: 'FeatureCollection', features: filteredFeatures };
-             updateMapSource(filteredCollection);
+            if (currentMode !== 'all') return;
+            const filteredFeatures = currentGeoJSON.features.filter((f) => {
+                const props = f.properties;
+                if (activeFilters.open && props.open) return true;
+                if (activeFilters.oncall && props.oncall) return true;
+                return false;
+            });
+            superclusterInstance.load(filteredFeatures);
+            updateMapSource({ type: 'FeatureCollection', features: filteredFeatures });
         }
 
         function updateMapSource(geojsonData) {
-             map.getSource('pharmacies').setData(geojsonData);
+            currentGeoJSON = geojsonData;
+            if (map && map.getSource('pharmacies')) {
+                map.getSource('pharmacies').setData(geojsonData);
+            }
         }
 
-
-        // --- 4. Bottom Sheet Interaction ---
         function showPharmacyInSheet(props) {
             const sheet = document.getElementById('sheet');
             const content = document.getElementById('sheet-content');
             const lang = translations[currentLang];
+            const badgeClass = props.oncall ? 'status-oncall' : (props.open ? 'status-open' : 'status-closed');
 
-            // Generate dynamic content based on properties
-            // (For MVP, this is very basic)
-             content.innerHTML = `
+            content.innerHTML = `
                 <div class="pharmacy-card">
-                    <h3>${props.name}</h3>
+                    <h3>${props.name || ''}</h3>
                     <p>${props.address || props.town || ''}</p>
-                    <span class="status-badge status-${props.oncall ? 'oncall' : (props.open ? 'open' : 'closed')}">${props.status_label}</span>
-                    <div style="margin-top: 15px; display: flex; gap: 10px;">
-                        <a href="tel:${props.phone}" style="flex: 1; background: var(--color-primary); color: white; text-align: center; padding: 10px; text-decoration: none; border-radius: 4px;">Κλήση</a>
-                        <a href="waze://?ll=${props.lat},${props.lon}&navigate=yes" style="flex: 1; background: #333; color: white; text-align: center; padding: 10px; text-decoration: none; border-radius: 4px;">Waze</a>
+                    <span class="status-badge ${badgeClass}">${props.status_label || ''}</span>
+                    <div class="action-row">
+                        ${props.phone ? `<a href="tel:${props.phone}" class="action-btn" style="background: #0d9488;">${lang.call}</a>` : ''}
+                        <a href="waze://?ll=${props.lat},${props.lon}&navigate=yes" class="action-btn" style="background: #334155;">Waze</a>
                     </div>
                 </div>
             `;
-
-            // Open sheet fully
             sheet.style.transform = 'translateY(0)';
         }
-
-        // Touch handling for bottom sheet
-        let sheetY;
-        const sheet = document.getElementById('sheet');
-        sheet.addEventListener('touchstart', (e) => {
-            sheetY = e.touches[0].clientY;
-        });
-        sheet.addEventListener('touchmove', (e) => {
-            const diffY = e.touches[0].clientY - sheetY;
-            // If swiping down and sheet is not already at bottom, close it
-            if (diffY > 50 && diffY < 300) {
-                 sheet.style.transform = 'translateY(100%)';
-            }
-        });
-
-    </style>
+    </script>
 </body>
 </html>
