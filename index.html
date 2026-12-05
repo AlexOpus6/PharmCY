@@ -906,7 +906,7 @@
       const listCards = document.getElementById("list-cards");
       listCards.innerHTML = !filteredList.length
         ? `<div class="empty-state">${t.noData}</div>`
-        : filteredList.slice(0, 300).map((p, idx) => {
+        : filteredList.slice(0, 1500).map((p, idx) => {
             const isNearest = Boolean(state.userLoc && idx === 0 && !q && p.distanceKm != null);
             return `<div class="card ${isNearest ? "nearest" : ""}">${buildCardHTML(p, isNearest)}</div>`;
           }).join("");
