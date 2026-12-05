@@ -806,7 +806,7 @@
         if (inView.length) candidateItems = inView;
       }
 
-      const maxMarkers = zoom >= 11.5 ? 700 : (state.mode === "all" && state.district === "ALL" && state.allSubfilter === "all" ? 300 : 500);
+      const maxMarkers = 2500;
       const selectedKey = state.activeSheetPharmacy ? getPharmacyKey(state.activeSheetPharmacy) : "";
 
       candidateItems.slice(0, maxMarkers).forEach((p, idx) => {
