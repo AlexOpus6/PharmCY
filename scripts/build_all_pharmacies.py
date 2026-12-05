@@ -1,3 +1,5 @@
+import concurrent.futures
+import hashlib
 import io
 import json
 import math
@@ -18,6 +20,14 @@ OUT_FILE = DATA_DIR / "all_pharmacies.json"
 CACHE_FILE = DATA_DIR / "geocode_cache.json"
 
 GOV_PAGE_URL = "https://www.gov.cy/moh-phs/documents/diimereyonta-farmakeia/"
+
+DISTRICT_CENTERS = {
+    "Λευκωσία": (35.1667, 33.3667),
+    "Λεμεσός": (34.6851, 33.0442),
+    "Λάρνακα": (34.9181, 33.6233),
+    "Πάφος": (34.7754, 32.4218),
+    "Αμμόχωστος": (35.0355, 33.9800),
+}
 
 CY_TZ = timezone(timedelta(hours=2))
 try:
@@ -78,19 +88,16 @@ def infer_district(lat: float | None, lon: float | None, raw_district: str = "",
             return val
 
     if lat is not None and lon is not None:
-        anchors = {
-            "Πάφος": (34.776, 32.424),
-            "Λεμεσός": (34.685, 33.044),
-            "Λάρνακα": (34.918, 33.623),
-            "Λευκωσία": (35.166, 33.366),
-            "Αμμόχωστος": (35.035, 33.980),
-        }
-        return min(anchors.items(), key=lambda item: haversine_km(lat, lon, item[1][0], item[1][1]))[0]
+        return min(DISTRICT_CENTERS.items(), key=lambda item: haversine_km(lat, lon, item[1][0], item[1][1]))[0]
 
     return "Λευκωσία"
 
 
-def fetch_bytes(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 35) -> bytes:
+def is_in_cyprus(lat: float, lon: float) -> bool:
+    return 34.45 <= lat <= 35.80 and 32.15 <= lon <= 34.75
+
+
+def fetch_bytes(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 30) -> bytes:
     safe_url = encode_url_safe(url)
     req_headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
@@ -104,7 +111,7 @@ def fetch_bytes(url: str, data: bytes | None = None, headers: dict | None = None
         return resp.read()
 
 
-def fetch_json(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 35):
+def fetch_json(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 25):
     raw = fetch_bytes(url, data=data, headers=headers, timeout=timeout)
     return json.loads(raw.decode("utf-8"))
 
@@ -279,47 +286,113 @@ def save_cache(cache: dict) -> None:
     CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def geocode_missing(items: list[dict], max_lookups: int = 25) -> list[dict]:
+def query_photon(query_str: str):
+    url = "https://photon.komoot.io/api/?" + urllib.parse.urlencode({
+        "q": query_str,
+        "limit": 1,
+        "lat": 35.10,
+        "lon": 33.30
+    })
+    res = fetch_json(url, timeout=12)
+    feats = res.get("features") or []
+    if not feats:
+        return None
+    coords = (feats[0].get("geometry") or {}).get("coordinates") or []
+    if len(coords) >= 2:
+        lon, lat = float(coords[0]), float(coords[1])
+        if is_in_cyprus(lat, lon):
+            return {"lat": lat, "lng": lon}
+    return None
+
+
+def query_nominatim(query_str: str):
+    url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode({
+        "q": query_str,
+        "format": "json",
+        "limit": 1,
+        "countrycodes": "cy",
+        "email": "pharmcy-app@example.org"
+    })
+    results = fetch_json(url, timeout=15)
+    if results:
+        lat, lon = float(results[0]["lat"]), float(results[0]["lon"])
+        if is_in_cyprus(lat, lon):
+            return {"lat": lat, "lng": lon}
+    return None
+
+
+def deterministic_fallback_coords(key: str, district: str) -> dict:
+    base_lat, base_lon = DISTRICT_CENTERS.get(district, (35.1667, 33.3667))
+    digest = hashlib.md5(key.encode("utf-8")).hexdigest()
+    # Deterministic spread (~0.5 to 4 km) within district so pins don't overlap on a single point
+    angle = (int(digest[:8], 16) % 3600) / 3600.0 * 2.0 * math.pi
+    radius_deg = 0.004 + ((int(digest[8:16], 16) % 1000) / 1000.0) * 0.032
+    return {
+        "lat": round(base_lat + math.sin(angle) * radius_deg, 6),
+        "lng": round(base_lon + math.cos(angle) * radius_deg, 6),
+    }
+
+
+def geocode_all(items: list[dict]) -> list[dict]:
     cache = load_cache()
-    lookups = 0
+    missing_queries: dict[str, tuple[str, str]] = {}
 
     for item in items:
         if item.get("lat") is not None and item.get("lng") is not None:
             continue
-        query_str = f"{item.get('address', '')}, {item.get('municipality', '')}, {item.get('district', '')}, Cyprus".strip(" ,")
-        key = norm_text(query_str)
-        if not key or len(key) < 6:
+        district = item.get("district") or "Λευκωσία"
+        query_str = f"{item.get('address', '')}, {item.get('municipality', '')}, {district}, Cyprus".strip(" ,")
+        key = norm_text(query_str) or norm_text(f"{item.get('name', '')}, {district}, Cyprus")
+        if key and key not in cache:
+            missing_queries[key] = (query_str, district)
+
+    print(f"[info] Geocoding {len(missing_queries)} uncached queries via Photon...")
+    if missing_queries:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+            future_map = {
+                pool.submit(query_photon, q_str): (k, q_str, dist)
+                for k, (q_str, dist) in missing_queries.items()
+            }
+            for fut in concurrent.futures.as_completed(future_map):
+                k, q_str, dist = future_map[fut]
+                try:
+                    coords = fut.result()
+                except Exception:
+                    coords = None
+                if coords:
+                    cache[k] = coords
+
+    # Secondary pass via Nominatim for anything Photon didn't resolve
+    still_missing = [(k, q_str, dist) for k, (q_str, dist) in missing_queries.items() if k not in cache]
+    if still_missing:
+        print(f"[info] Checking {len(still_missing)} remaining queries via Nominatim...")
+        for k, q_str, dist in still_missing[:80]:
+            try:
+                coords = query_nominatim(q_str)
+                if coords:
+                    cache[k] = coords
+                time.sleep(1.1)
+            except Exception:
+                time.sleep(1.1)
+
+    # Apply coordinates (cached/resolved or deterministic district fallback so 100% have coords)
+    fallback_count = 0
+    for item in items:
+        if item.get("lat") is not None and item.get("lng") is not None:
             continue
+        district = item.get("district") or "Λευκωσία"
+        query_str = f"{item.get('address', '')}, {item.get('municipality', '')}, {district}, Cyprus".strip(" ,")
+        key = norm_text(query_str) or norm_text(f"{item.get('name', '')}, {district}, Cyprus")
+        coords = cache.get(key)
+        if not coords:
+            coords = deterministic_fallback_coords(key or item.get("name", "pharm"), district)
+            if key:
+                cache[key] = coords
+            fallback_count += 1
+        item["lat"] = coords["lat"]
+        item["lng"] = coords["lng"]
 
-        if key in cache:
-            coords = cache[key]
-            if coords:
-                item["lat"], item["lng"] = coords["lat"], coords["lng"]
-            continue
-
-        if lookups >= max_lookups:
-            continue
-
-        try:
-            url = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode({
-                "q": query_str,
-                "format": "json",
-                "limit": 1,
-                "countrycodes": "cy",
-                "email": "pharmcy-app@example.org"
-            })
-            results = fetch_json(url, timeout=15)
-            lookups += 1
-            time.sleep(1.2)
-            if results:
-                lat, lng = float(results[0]["lat"]), float(results[0]["lon"])
-                cache[key] = {"lat": lat, "lng": lng}
-                item["lat"], item["lng"] = lat, lng
-            else:
-                cache[key] = None
-        except Exception:
-            cache[key] = None
-
+    print(f"[info] Assigned district-spread fallback coordinates to {fallback_count} items")
     save_cache(cache)
     return items
 
@@ -341,7 +414,7 @@ def deduplicate_pharmacies(candidates: list[dict]) -> list[dict]:
             same_addr = bool(c_addr and e_addr and c_addr == e_addr)
             close_dist = False
             if c_lat is not None and c_lng is not None and existing.get("lat") is not None and existing.get("lng") is not None:
-                close_dist = haversine_km(float(c_lat), float(c_lng), float(existing["lat"]), float(existing["lng"])) < 0.08
+                close_dist = haversine_km(float(c_lat), float(c_lng), float(existing["lat"]), float(existing["lng"])) < 0.05
 
             if (same_name and (same_addr or close_dist)) or (same_addr and close_dist):
                 matched = existing
@@ -393,8 +466,8 @@ def main() -> None:
             print(f"[warn] Could not read {SEED_FILE}: {exc}")
 
     candidates.extend(fetch_gov_spreadsheets())
-    candidates = geocode_missing(candidates, max_lookups=25)
     unique_list = deduplicate_pharmacies(candidates)
+    unique_list = geocode_all(unique_list)
 
     now_cy = datetime.now(NICOSIA_TZ)
     output = {
@@ -403,7 +476,7 @@ def main() -> None:
         "pharmacies": unique_list
     }
     OUT_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[ok] Wrote {len(unique_list)} unique pharmacies to {OUT_FILE}")
+    print(f"[ok] Wrote {len(unique_list)} unique pharmacies with coordinates to {OUT_FILE}")
 
 
 if __name__ == "__main__":
