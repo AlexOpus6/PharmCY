@@ -18,6 +18,12 @@ CACHE_FILE = DATA_DIR / "geocode_cache.json"
 
 GOV_PAGE_URL = "https://www.gov.cy/moh-phs/documents/diimereyonta-farmakeia/"
 
+OVERPASS_ENDPOINTS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+]
+
 CY_TZ = timezone(timedelta(hours=2))
 try:
     from zoneinfo import ZoneInfo
@@ -82,8 +88,11 @@ def infer_district(lat: float | None, lon: float | None, raw_district: str = "",
     return "Λευκωσία"
 
 
-def fetch_bytes(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 30) -> bytes:
-    req_headers = {"User-Agent": "Mozilla/5.0 (PharmCY-App/1.0)"}
+def fetch_bytes(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 35) -> bytes:
+    req_headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PharmCY/1.0",
+        "Accept": "*/*",
+    }
     if headers:
         req_headers.update(headers)
     req = urllib.request.Request(url, data=data, headers=req_headers)
@@ -91,7 +100,7 @@ def fetch_bytes(url: str, data: bytes | None = None, headers: dict | None = None
         return resp.read()
 
 
-def fetch_json(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 30):
+def fetch_json(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 35):
     raw = fetch_bytes(url, data=data, headers=headers, timeout=timeout)
     return json.loads(raw.decode("utf-8"))
 
@@ -106,33 +115,31 @@ def parse_xlsx_rows(raw_bytes: bytes) -> list[list[str]]:
                 texts = [t.text or "" for t in si.iter("{http://schemas.openxmlformats.org/spreadsheetml/2006/main}t")]
                 shared_strings.append("".join(texts))
 
-        sheet_name = next((n for n in zf.namelist() if n.startswith("xl/worksheets/sheet") and n.endswith(".xml")), None)
-        if not sheet_name:
-            return rows
-
-        s_root = ET.fromstring(zf.read(sheet_name))
+        sheet_names = [n for n in zf.namelist() if n.startswith("xl/worksheets/sheet") and n.endswith(".xml")]
         ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
-        for r in s_root.findall(".//m:sheetData/m:row", ns):
-            vals: list[str] = []
-            for c in r.findall("m:c", ns):
-                t = c.attrib.get("t", "")
-                v_el = c.find("m:v", ns)
-                is_el = c.find("m:is", ns)
-                val = ""
-                if t == "s" and v_el is not None and v_el.text is not None:
-                    idx = int(v_el.text)
-                    val = shared_strings[idx] if idx < len(shared_strings) else ""
-                elif t == "inlineStr" and is_el is not None:
-                    val = "".join(x.text or "" for x in is_el.iter("{http://schemas.openxmlformats.org/spreadsheetml/2006/main}t"))
-                elif v_el is not None and v_el.text is not None:
-                    val = v_el.text
-                vals.append(val.strip())
-            if any(vals):
-                rows.append(vals)
+        for sheet_name in sheet_names:
+            s_root = ET.fromstring(zf.read(sheet_name))
+            for r in s_root.findall(".//m:sheetData/m:row", ns):
+                vals: list[str] = []
+                for c in r.findall("m:c", ns):
+                    t = c.attrib.get("t", "")
+                    v_el = c.find("m:v", ns)
+                    is_el = c.find("m:is", ns)
+                    val = ""
+                    if t == "s" and v_el is not None and v_el.text is not None:
+                        idx = int(v_el.text)
+                        val = shared_strings[idx] if idx < len(shared_strings) else ""
+                    elif t == "inlineStr" and is_el is not None:
+                        val = "".join(x.text or "" for x in is_el.iter("{http://schemas.openxmlformats.org/spreadsheetml/2006/main}t"))
+                    elif v_el is not None and v_el.text is not None:
+                        val = v_el.text
+                    vals.append(val.strip())
+                if any(vals):
+                    rows.append(vals)
     return rows
 
 
-def parse_html_or_text_table_rows(raw_bytes: bytes) -> list[list[str]]:
+def parse_html_table_rows(raw_bytes: bytes) -> list[list[str]]:
     text = ""
     for enc in ("utf-8", "cp1253", "iso-8859-7", "latin1"):
         try:
@@ -144,8 +151,7 @@ def parse_html_or_text_table_rows(raw_bytes: bytes) -> list[list[str]]:
         return []
 
     rows: list[list[str]] = []
-    tr_matches = re.findall(r"<tr[^>]*>(.*?)</tr>", text, flags=re.S | re.I)
-    for tr in tr_matches:
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", text, flags=re.S | re.I):
         cells = re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, flags=re.S | re.I)
         cleaned = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip() for c in cells]
         if any(cleaned):
@@ -153,7 +159,54 @@ def parse_html_or_text_table_rows(raw_bytes: bytes) -> list[list[str]]:
     return rows
 
 
-def fetch_gov_private_pharmacies() -> list[dict]:
+def extract_pharmacies_from_rows(rows: list[list[str]]) -> list[dict]:
+    found: list[dict] = []
+    for r in rows:
+        non_empty = [c for c in r if c and c != "0"]
+        if len(non_empty) < 2:
+            continue
+        joined_norm = norm_text(" ".join(non_empty))
+        if any(kw in joined_norm for kw in ["επαρχια", "ονοματεπωνυμο", "διευθυνση", "τηλεφωνο", "δημος", "κοινοτητα", "ημερομηνια"]):
+            continue
+
+        phone_match = ""
+        for cell in non_empty:
+            m = re.search(r"(?:\+?357\s*)?(?:2\d|9\d|7\d)[\s\-]?\d{5,6}", cell)
+            if m:
+                phone_match = re.sub(r"\s+", "", m.group(0))
+                if not phone_match.startswith("+357"):
+                    phone_match = "+357" + phone_match
+                break
+
+        district = infer_district(None, None, non_empty[0], " ".join(non_empty))
+        name = non_empty[1] if len(non_empty) > 1 and not re.match(r"^\d{4}-\d{2}-\d{2}$", non_empty[1]) else non_empty[0]
+        address = ""
+        muni = ""
+        for cell in non_empty[2:]:
+            if cell == phone_match or re.search(r"(?:\+?357\s*)?(?:2\d|9\d|7\d)[\s\-]?\d{5,6}", cell):
+                continue
+            if not address:
+                address = cell
+            elif not muni:
+                muni = cell
+
+        if name and len(name.strip()) >= 2:
+            found.append({
+                "name": name.strip(),
+                "address": address.strip(),
+                "address_extra": "",
+                "municipality": muni.strip(),
+                "district": district,
+                "pharmacy_phone": phone_match,
+                "home_phone": "",
+                "lat": None,
+                "lng": None,
+                "source": "gov_cy"
+            })
+    return found
+
+
+def fetch_gov_spreadsheets() -> list[dict]:
     items: list[dict] = []
     try:
         html = fetch_bytes(GOV_PAGE_URL).decode("utf-8", errors="ignore")
@@ -162,54 +215,32 @@ def fetch_gov_private_pharmacies() -> list[dict]:
         return items
 
     links = re.findall(r'href=["\']([^"\']+\.(?:xlsx|xls))["\']', html, flags=re.I)
-    target_links: list[str] = []
+    unique_urls: list[str] = []
     for href in links:
         full_url = urllib.parse.urljoin(GOV_PAGE_URL, href)
-        decoded = urllib.parse.unquote(full_url).lower()
-        if ("ιδιωτικ" in decoded or "private" in decoded or "καταλογ" in decoded) and ("διημερευ" not in decoded):
-            if full_url not in target_links:
-                target_links.append(full_url)
+        if full_url not in unique_urls:
+            unique_urls.append(full_url)
 
-    for url in target_links:
+    print(f"[info] Found {len(unique_urls)} spreadsheet links on gov.cy")
+    for url in unique_urls:
         try:
             raw = fetch_bytes(url)
-            if url.lower().endswith(".xlsx"):
+            if raw[:2] == b"PK":
                 rows = parse_xlsx_rows(raw)
             else:
-                rows = parse_html_or_text_table_rows(raw)
-
-            for r in rows:
-                joined = " ".join(r).lower()
-                if len(r) < 2 or any(h in joined for h in ["επαρχία", "ονοματεπώνυμο", "διεύθυνση", "τηλέφωνο", "reg. no"]):
-                    continue
-                district = infer_district(None, None, r[0] if len(r) > 0 else "", " ".join(r))
-                name = r[1] if len(r) > 1 and len(r[1]) > 1 else r[0]
-                address = r[2] if len(r) > 2 else ""
-                muni = r[3] if len(r) > 3 else ""
-                phone = next((cell for cell in r if re.search(r"\+?357\s*\d{6,8}|\b2\d{7}\b|\b9\d{7}\b", cell)), "")
-
-                if name and len(name.strip()) >= 2:
-                    items.append({
-                        "name": name.strip(),
-                        "address": address.strip(),
-                        "address_extra": "",
-                        "municipality": muni.strip(),
-                        "district": district,
-                        "pharmacy_phone": phone.strip(),
-                        "home_phone": "",
-                        "lat": None,
-                        "lng": None,
-                        "source": "gov_private"
-                    })
+                rows = parse_html_table_rows(raw)
+            extracted = extract_pharmacies_from_rows(rows)
+            print(f"[info] {urllib.parse.unquote(url).split('/')[-1]} -> {len(extracted)} rows")
+            items.extend(extracted)
         except Exception as exc:
-            print(f"[warn] Failed parsing private pharmacies file {url}: {exc}")
+            print(f"[warn] Failed parsing {url}: {exc}")
 
     return items
 
 
 def fetch_osm_pharmacies() -> list[dict]:
     query = """
-    [out:json][timeout:25];
+    [out:json][timeout:30];
     (
       node["amenity"="pharmacy"](34.55,32.20,35.72,34.65);
       way["amenity"="pharmacy"](34.55,32.20,35.72,34.65);
@@ -217,48 +248,52 @@ def fetch_osm_pharmacies() -> list[dict]:
     out center tags;
     """
     payload = urllib.parse.urlencode({"data": query}).encode("utf-8")
-    try:
-        res = fetch_json(
-            "https://overpass-api.de/api/interpreter",
-            data=payload,
-            headers={"Content-Type": "application/x-www-form-urlencoded"}
-        )
-    except Exception as exc:
-        print(f"[warn] Overpass fetch failed: {exc}")
-        return []
 
-    items = []
-    for el in res.get("elements", []):
-        tags = el.get("tags") or {}
-        lat = el.get("lat")
-        lon = el.get("lon")
-        if (lat is None or lon is None) and isinstance(el.get("center"), dict):
-            lat = el["center"].get("lat")
-            lon = el["center"].get("lon")
-        if lat is None or lon is None:
-            continue
+    for endpoint in OVERPASS_ENDPOINTS:
+        try:
+            res = fetch_json(
+                endpoint,
+                data=payload,
+                headers={"Content-Type": "application/x-www-form-urlencoded"},
+                timeout=35
+            )
+            items = []
+            for el in res.get("elements", []):
+                tags = el.get("tags") or {}
+                lat = el.get("lat")
+                lon = el.get("lon")
+                if (lat is None or lon is None) and isinstance(el.get("center"), dict):
+                    lat = el["center"].get("lat")
+                    lon = el["center"].get("lon")
+                if lat is None or lon is None:
+                    continue
 
-        name = tags.get("name:el") or tags.get("name") or tags.get("name:en") or "Φαρμακείο"
-        street = tags.get("addr:street") or ""
-        housenumber = tags.get("addr:housenumber") or ""
-        address = f"{street} {housenumber}".strip()
-        muni = tags.get("addr:city") or tags.get("addr:suburb") or ""
-        phone = tags.get("phone") or tags.get("contact:phone") or ""
-        district = infer_district(float(lat), float(lon), tags.get("addr:province") or "", muni)
+                name = tags.get("name:el") or tags.get("name") or tags.get("name:en") or "Φαρμακείο"
+                street = tags.get("addr:street") or ""
+                housenumber = tags.get("addr:housenumber") or ""
+                address = f"{street} {housenumber}".strip()
+                muni = tags.get("addr:city") or tags.get("addr:suburb") or ""
+                phone = tags.get("phone") or tags.get("contact:phone") or ""
+                district = infer_district(float(lat), float(lon), tags.get("addr:province") or "", muni)
 
-        items.append({
-            "name": name,
-            "address": address,
-            "address_extra": "",
-            "municipality": muni,
-            "district": district,
-            "pharmacy_phone": phone.strip(),
-            "home_phone": "",
-            "lat": float(lat),
-            "lng": float(lon),
-            "source": "osm"
-        })
-    return items
+                items.append({
+                    "name": name,
+                    "address": address,
+                    "address_extra": "",
+                    "municipality": muni,
+                    "district": district,
+                    "pharmacy_phone": phone.strip(),
+                    "home_phone": "",
+                    "lat": float(lat),
+                    "lng": float(lon),
+                    "source": "osm"
+                })
+            print(f"[info] OSM ({endpoint}) -> {len(items)} pharmacies")
+            return items
+        except Exception as exc:
+            print(f"[warn] Overpass endpoint {endpoint} failed: {exc}")
+
+    return []
 
 
 def load_cache() -> dict:
@@ -274,7 +309,7 @@ def save_cache(cache: dict) -> None:
     CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def geocode_missing(items: list[dict], max_lookups: int = 35) -> list[dict]:
+def geocode_missing(items: list[dict], max_lookups: int = 40) -> list[dict]:
     cache = load_cache()
     lookups = 0
 
@@ -302,7 +337,7 @@ def geocode_missing(items: list[dict], max_lookups: int = 35) -> list[dict]:
                 "limit": 1,
                 "countrycodes": "cy"
             })
-            results = fetch_json(url, timeout=12)
+            results = fetch_json(url, timeout=15)
             lookups += 1
             time.sleep(1.1)
             if results:
@@ -363,17 +398,19 @@ def main() -> None:
     if ONCALL_FILE.exists():
         try:
             oncall_payload = json.loads(ONCALL_FILE.read_text(encoding="utf-8"))
-            for p in oncall_payload.get("pharmacies", []):
+            oncall_items = oncall_payload.get("pharmacies", [])
+            for p in oncall_items:
                 row = dict(p)
                 row["district"] = infer_district(p.get("lat"), p.get("lng"), p.get("district", ""), p.get("municipality", ""))
                 row["source"] = row.get("source") or "oncall"
                 candidates.append(row)
+            print(f"[info] Loaded {len(oncall_items)} rows from {ONCALL_FILE.name}")
         except Exception as exc:
             print(f"[warn] Could not read {ONCALL_FILE}: {exc}")
 
-    candidates.extend(fetch_gov_private_pharmacies())
+    candidates.extend(fetch_gov_spreadsheets())
     candidates.extend(fetch_osm_pharmacies())
-    candidates = geocode_missing(candidates, max_lookups=35)
+    candidates = geocode_missing(candidates, max_lookups=40)
     unique_list = deduplicate_pharmacies(candidates)
 
     now_cy = datetime.now(NICOSIA_TZ)
@@ -383,7 +420,7 @@ def main() -> None:
         "pharmacies": unique_list
     }
     OUT_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[ok] Wrote {len(unique_list)} pharmacies to {OUT_FILE}")
+    print(f"[ok] Wrote {len(unique_list)} unique pharmacies to {OUT_FILE}")
 
 
 if __name__ == "__main__":
