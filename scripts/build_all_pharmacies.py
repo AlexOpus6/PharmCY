@@ -426,13 +426,14 @@ def geocode_with_budget(items: list[dict], max_seconds: int = 75) -> list[dict]:
     found_count = 0
 
     if queries_to_run:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        pool = concurrent.futures.ThreadPoolExecutor(max_workers=4)
+        try:
             future_map = {pool.submit(query_photon, q_str): k for k, q_str in queries_to_run.items()}
             for fut in concurrent.futures.as_completed(future_map):
                 k = future_map[fut]
                 done_count += 1
                 try:
-                    coords = fut.result(timeout=6)
+                    coords = fut.result(timeout=5)
                 except Exception:
                     coords = None
                 if coords:
@@ -443,6 +444,8 @@ def geocode_with_budget(items: list[dict], max_seconds: int = 75) -> list[dict]:
                 if (time.monotonic() - start_ts) >= max_seconds:
                     print(f"[info] Reached {max_seconds}s geocode budget; saving progress and continuing.", flush=True)
                     break
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
 
     geocoded_count = 0
     locality_count = 0
