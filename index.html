@@ -202,22 +202,62 @@
       box-shadow: 0 6px 24px rgba(245, 158, 11, 0.28);
       background: linear-gradient(180deg, rgba(245, 158, 11, 0.09) 0%, var(--surface) 45%);
     }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .card-title { font-size: 1rem; font-weight: 700; line-height: 1.25; }
-    .card-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.25;
+      flex: 1;
+    }
+    .badges {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
     .badge {
       background: var(--accent-soft); color: var(--accent-dark);
       font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
     }
-    .badge.nearest-badge { background: var(--nearest); color: #ffffff; }
-    .badge.oncall-badge { background: rgba(245, 158, 11, 0.18); color: var(--nearest-dark); }
-    .fav-btn {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 999px; width: 30px; height: 30px; font-size: 0.9rem;
-      cursor: pointer; display: grid; place-items: center;
+    .badge.dist-badge {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
-    .fav-btn.active { background: rgba(245, 158, 11, 0.18); border-color: var(--nearest); }
+    .badge.nearest-badge { background: var(--nearest); color: #ffffff; }
+    .badge.oncall-badge { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
+    [data-theme="light"] .badge.oncall-badge { color: var(--nearest-dark); }
+
+    .fav-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .fav-btn.active {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--nearest);
+      color: #fbbf24;
+    }
+
     .card-addr { font-size: 0.88rem; color: var(--text); line-height: 1.35; }
     .card-extra { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
 
@@ -268,38 +308,41 @@
     }
     .sheet.open { transform: translateY(0); }
     .sheet-handle-row {
-      display: flex; align-items: center; justify-content: center;
-      position: relative; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
+      min-height: 30px;
     }
-    .sheet-handle { width: 40px; height: 4px; border-radius: 999px; background: var(--border); }
+    .sheet-handle {
+      width: 40px; height: 4px; border-radius: 999px; background: var(--border);
+      margin: 0 auto;
+    }
     .sheet-close {
-      position: absolute; right: 0; top: -4px;
       background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 50%; width: 28px; height: 28px; font-size: 0.85rem; cursor: pointer;
-      display: grid; place-items: center;
+      border-radius: 50%; width: 30px; height: 30px; font-size: 0.85rem; cursor: pointer;
+      display: grid; place-items: center; flex-shrink: 0;
     }
 
     .pharm-pin-wrap { cursor: pointer; }
     .pharm-pin {
-      width: 30px; height: 30px; border-radius: 50%;
-      background: #0d9488; border: 3px solid #ffffff;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #0d9488; border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.42);
       display: grid; place-items: center; color: #ffffff;
-      font-weight: 900; font-size: 16px; line-height: 1;
+      font-weight: 900; font-size: 15px; line-height: 1;
       transition: transform 0.15s ease;
     }
     .pharm-pin.oncall-pin { background: #f59e0b; }
     .pharm-pin.selected {
-      transform: scale(1.25); background: #0f766e;
+      transform: scale(1.22); background: #0f766e;
       box-shadow: 0 0 0 6px rgba(13, 148, 136, 0.35), 0 3px 10px rgba(0, 0, 0, 0.5);
     }
     .pharm-pin.nearest-pin {
-      width: 34px; height: 34px; font-size: 18px;
+      width: 32px; height: 32px; font-size: 17px;
       background: var(--nearest);
       box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.34), 0 3px 10px rgba(0, 0, 0, 0.45);
     }
     .pharm-pin.nearest-pin.selected {
-      transform: scale(1.22); background: var(--nearest-dark);
+      transform: scale(1.2); background: var(--nearest-dark);
       box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.45), 0 3px 12px rgba(0, 0, 0, 0.55);
     }
 
@@ -370,6 +413,7 @@
 
     <div class="sheet" id="sheet">
       <div class="sheet-handle-row">
+        <span style="width:30px;"></span>
         <div class="sheet-handle"></div>
         <button class="sheet-close" id="sheet-close" type="button">✕</button>
       </div>
@@ -455,8 +499,12 @@
       allPharmacies: [],
       favorites: loadFavorites(),
       activeDate: "",
-      selectedMarkerEl: null
+      selectedMarkerEl: null,
+      activeSheetPharmacy: null,
+      activeSheetNearest: false
     };
+
+    let currentFilteredList = [];
 
     function getPharmacyKey(p) {
       return `${normalizeText(p.name)}|${normalizeText(p.address)}|${normalizeText(p.municipality)}`;
@@ -469,6 +517,9 @@
         state.favorites.add(key);
       }
       localStorage.setItem("pharmcy_favorites", JSON.stringify(Array.from(state.favorites)));
+      if (state.activeSheetPharmacy) {
+        sheetContent.innerHTML = buildCardHTML(state.activeSheetPharmacy, state.activeSheetNearest);
+      }
       render(true);
     }
 
@@ -547,6 +598,11 @@
     }
 
     map.on("style.load", applyGoogleDarkStyle);
+    map.on("moveend", () => {
+      if (state.view === "map" && currentFilteredList.length) {
+        renderMapMarkers(currentFilteredList);
+      }
+    });
 
     let pharmacyMarkers = [];
     let userMarker = null;
@@ -617,7 +673,7 @@
       const key = getPharmacyKey(p);
       const isFav = state.favorites.has(key);
       const distBadge = p.distanceKm != null
-        ? `<span class="badge">${p.distanceKm.toFixed(1)} km</span>`
+        ? `<span class="badge dist-badge">${p.distanceKm.toFixed(1)} km</span>`
         : `<span class="badge">${t.districts[p.district] || p.district || ""}</span>`;
       const nearestBadge = isNearest ? `<span class="badge nearest-badge">★ ${t.nearest}</span>` : "";
       const oncallBadge = (state.mode === "all" && p.is_oncall_today)
@@ -636,11 +692,11 @@
 
       return `
         <div class="card-top">
-          <div class="card-title">${p.name || "Φαρμακείο"}</div>
-          <div class="card-right">
-            <div class="badges">${nearestBadge}${oncallBadge}${distBadge}</div>
-            <button type="button" class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFavorite('${key.replace(/'/g, "\\'")}')" title="Favorite">${isFav ? "⭐" : "☆"}</button>
+          <div class="card-header-row">
+            <div class="card-title">${p.name || "Φαρμακείο"}</div>
+            <button type="button" class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFavorite('${key.replace(/'/g, "\\'")}')" title="Favorite">${isFav ? "★" : "☆"}</button>
           </div>
+          <div class="badges">${nearestBadge}${oncallBadge}${distBadge}</div>
         </div>
         <div class="card-addr">${p.address || ""}${p.municipality ? `, ${p.municipality}` : ""}</div>
         ${extraNote ? `<div class="card-extra">${extraNote}</div>` : ""}
@@ -667,6 +723,8 @@
         pinEl.classList.add("selected");
         state.selectedMarkerEl = pinEl;
       }
+      state.activeSheetPharmacy = p;
+      state.activeSheetNearest = isNearest;
       sheetContent.innerHTML = buildCardHTML(p, isNearest);
       sheet.classList.add("open");
       floatingBar.classList.add("hidden");
@@ -678,6 +736,8 @@
         state.selectedMarkerEl.classList.remove("selected");
         state.selectedMarkerEl = null;
       }
+      state.activeSheetPharmacy = null;
+      state.activeSheetNearest = false;
       sheet.classList.remove("open");
       floatingBar.classList.remove("hidden");
       if (state.view === "map") fabGps.classList.remove("hidden");
@@ -723,6 +783,58 @@
           .setLngLat([state.userLoc.lng, state.userLoc.lat])
           .addTo(map);
       }
+    }
+
+    function renderMapMarkers(list) {
+      pharmacyMarkers.forEach(m => m.remove());
+      pharmacyMarkers = [];
+
+      const coordItems = list.filter(p => p.lat != null && p.lng != null);
+      if (!coordItems.length) return;
+
+      const zoom = map.getZoom();
+      const mapBounds = map.getBounds();
+      let candidateItems = coordItems;
+
+      if (zoom >= 10.5 && mapBounds) {
+        const inView = coordItems.filter(p =>
+          p.lng >= mapBounds.getWest() &&
+          p.lng <= mapBounds.getEast() &&
+          p.lat >= mapBounds.getSouth() &&
+          p.lat <= mapBounds.getNorth()
+        );
+        if (inView.length) candidateItems = inView;
+      }
+
+      const maxMarkers = zoom >= 11.5 ? 700 : (state.mode === "all" && state.district === "ALL" && state.allSubfilter === "all" ? 300 : 500);
+      const selectedKey = state.activeSheetPharmacy ? getPharmacyKey(state.activeSheetPharmacy) : "";
+
+      candidateItems.slice(0, maxMarkers).forEach((p, idx) => {
+        const isNearest = Boolean(state.userLoc && idx === 0 && p.distanceKm != null);
+        const isOncallPin = state.mode === "all" && Boolean(p.is_oncall_today);
+        const isSelected = Boolean(selectedKey && getPharmacyKey(p) === selectedKey);
+
+        const wrap = document.createElement("div");
+        wrap.className = "pharm-pin-wrap";
+        wrap.style.zIndex = isSelected ? "20" : (isNearest ? "10" : "1");
+
+        const pin = document.createElement("div");
+        pin.className = `pharm-pin ${isNearest ? "nearest-pin" : (isOncallPin ? "oncall-pin" : "")} ${isSelected ? "selected" : ""}`;
+        pin.textContent = "+";
+        wrap.appendChild(pin);
+
+        if (isSelected) state.selectedMarkerEl = pin;
+
+        wrap.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openSheet(p, pin, isNearest);
+        });
+
+        const marker = new maplibregl.Marker({ element: wrap })
+          .setLngLat([p.lng, p.lat])
+          .addTo(map);
+        pharmacyMarkers.push(marker);
+      });
     }
 
     function render(skipFitBounds = false) {
@@ -775,37 +887,16 @@
         ? list.filter(p => normalizeText(`${p.name} ${p.address} ${p.municipality} ${p.address_extra}`).includes(q))
         : list;
 
-      pharmacyMarkers.forEach(m => m.remove());
-      pharmacyMarkers = [];
+      currentFilteredList = filteredList;
+      renderMapMarkers(filteredList);
+
       const bounds = new maplibregl.LngLatBounds();
       let hasBounds = false;
-
-      const maxMarkers = (state.mode === "all" && state.district === "ALL" && !q && state.allSubfilter === "all") ? 250 : 600;
-      const mapItems = filteredList.filter(p => p.lat != null && p.lng != null).slice(0, maxMarkers);
-
-      mapItems.forEach((p, idx) => {
-        const isNearest = Boolean(state.userLoc && idx === 0 && p.distanceKm != null);
-        const isOncallPin = state.mode === "all" && Boolean(p.is_oncall_today);
-        const wrap = document.createElement("div");
-        wrap.className = "pharm-pin-wrap";
-        wrap.style.zIndex = isNearest ? "10" : "1";
-
-        const pin = document.createElement("div");
-        pin.className = `pharm-pin ${isNearest ? "nearest-pin" : (isOncallPin ? "oncall-pin" : "")}`;
-        pin.textContent = "+";
-        wrap.appendChild(pin);
-
-        wrap.addEventListener("click", (e) => {
-          e.stopPropagation();
-          openSheet(p, pin, isNearest);
-        });
-
-        const marker = new maplibregl.Marker({ element: wrap })
-          .setLngLat([p.lng, p.lat])
-          .addTo(map);
-        pharmacyMarkers.push(marker);
-        bounds.extend([p.lng, p.lat]);
-        hasBounds = true;
+      filteredList.forEach(p => {
+        if (p.lat != null && p.lng != null) {
+          bounds.extend([p.lng, p.lat]);
+          hasBounds = true;
+        }
       });
 
       if (!skipFitBounds && hasBounds && state.view === "map") {
@@ -815,7 +906,7 @@
       const listCards = document.getElementById("list-cards");
       listCards.innerHTML = !filteredList.length
         ? `<div class="empty-state">${t.noData}</div>`
-        : filteredList.slice(0, 200).map((p, idx) => {
+        : filteredList.slice(0, 300).map((p, idx) => {
             const isNearest = Boolean(state.userLoc && idx === 0 && !q && p.distanceKm != null);
             return `<div class="card ${isNearest ? "nearest" : ""}">${buildCardHTML(p, isNearest)}</div>`;
           }).join("");
@@ -863,7 +954,10 @@
       document.getElementById("map").style.display = "block";
       document.getElementById("list-view").style.display = "none";
       fabGps.classList.remove("hidden");
-      setTimeout(() => map.resize(), 100);
+      setTimeout(() => {
+        map.resize();
+        renderMapMarkers(currentFilteredList);
+      }, 100);
     };
 
     document.getElementById("btn-list").onclick = () => {
