@@ -1,716 +1,835 @@
 <!DOCTYPE html>
-<html lang="el" dir="ltr">
+<html lang="el">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>PharmCY - Φαρμακεία Κύπρου</title>
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0d9488">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="apple-touch-icon" href="logo.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PharmCY</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0d9488;
+      --accent-dark: #0f766e;
+      --accent-soft: rgba(13, 148, 136, 0.14);
+      --nearest: #f59e0b;
+      --nearest-dark: #d97706;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 -6px 28px rgba(15, 23, 42, 0.16);
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --warn-border: #fde68a;
+    }
 
-    <!-- MapLibre GL JS -->
-    <link href="https://unpkg.com/maplibre-gl@3.x/dist/maplibre-gl.css" rel="stylesheet" />
-    <script src="https://unpkg.com/maplibre-gl@3.x/dist/maplibre-gl.js"></script>
-    <!-- Supercluster -->
-    <script src="https://unpkg.com/supercluster@7.1.2/dist/supercluster.min.js"></script>
+    [data-theme="dark"] {
+      --bg: #171e29;
+      --surface: #1e293b;
+      --surface-2: #0f172a;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent: #14b8a6;
+      --accent-dark: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.18);
+      --nearest: #f59e0b;
+      --nearest-dark: #d97706;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 -6px 30px rgba(0, 0, 0, 0.55);
+      --warn-bg: #451a03;
+      --warn-text: #fde68a;
+      --warn-border: #78350f;
+    }
 
-    <style>
-        :root {
-            --color-primary: #0d9488;
-            --color-primary-bright: #14b8a6;
-            --color-primary-dark: #0f172a;
-            --color-accent: #f59e0b;
-            --color-bg-light: #ffffff;
-            --color-bg-dark: #1e293b;
-            --text-main-light: #1f2937;
-            --text-main-dark: #f8fafc;
-            --status-open: #10b981;
-            --status-oncall: #f59e0b;
-            --status-closed: #ef4444;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.12), 0 2px 4px -1px rgba(0, 0, 0, 0.08);
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-        body.dark-mode {
-            background-color: var(--color-primary-dark);
-            color: var(--text-main-dark);
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+    }
 
-        body, html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            overflow: hidden;
-            background: var(--color-bg-light);
-            color: var(--text-main-light);
-        }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 1000;
+    }
 
-        header {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 60px;
-            background: var(--color-primary);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 15px;
-            z-index: 1000;
-            box-shadow: var(--shadow);
-        }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: #ffffff; border: 1px solid var(--border);
+      overflow: hidden; flex-shrink: 0; display: grid; place-items: center;
+    }
+    .logo img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-text h1 { font-size: 0.98rem; font-weight: 700; line-height: 1.1; }
+    .brand-text small { font-size: 0.72rem; color: var(--accent-dark); font-weight: 600; }
 
-        header .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 700;
-            font-size: 1.2rem;
-        }
+    .header-actions { display: flex; align-items: center; gap: 5px; }
+    .icon-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 6px 8px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 3px;
+    }
 
-        header .brand img {
-            height: 36px;
-            width: 36px;
-            border-radius: 9px;
-            object-fit: cover;
-        }
+    .night-banner {
+      display: none;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-bottom: 1px solid var(--warn-border);
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.3;
+      text-align: center;
+      z-index: 999;
+    }
 
-        .header-actions {
-            display: flex;
-            gap: 8px;
-        }
+    .mode-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      padding: 4px 12px 0;
+      gap: 8px;
+      z-index: 998;
+    }
 
-        .lang-switch, .theme-toggle {
-            background: rgba(255, 255, 255, 0.18);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            color: #ffffff;
-            padding: 6px 10px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-        }
+    .mode-tab {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 6px;
+      cursor: pointer;
+    }
 
-        .tab-bar {
-            position: absolute;
-            top: 60px;
-            left: 0;
-            right: 0;
-            height: 48px;
-            background: var(--color-primary);
-            display: flex;
-            z-index: 1000;
-            box-shadow: var(--shadow);
-        }
+    .mode-tab.active {
+      color: var(--accent-dark);
+      border-bottom-color: var(--nearest);
+    }
 
-        .tab {
-            flex: 1;
-            color: rgba(255, 255, 255, 0.72);
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 0.92rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-bottom: 3px solid transparent;
-        }
+    .chips-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 12px;
+      z-index: 997;
+    }
+    .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; font-weight: 600;
+      white-space: nowrap; cursor: pointer; transition: all 0.15s ease;
+    }
+    .chip.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 
-        .tab.active {
-            color: #ffffff;
-            border-bottom-color: var(--color-accent);
-        }
+    main { flex: 1; position: relative; overflow: hidden; }
+    #map { width: 100%; height: 100%; background: var(--bg); }
+    .maplibregl-ctrl-attrib {
+      font-size: 10px !important;
+      opacity: 0.75;
+    }
 
-        .date-bar {
-            position: absolute;
-            top: 114px;
-            left: 12px;
-            z-index: 900;
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            max-width: calc(100% - 76px);
-        }
+    #list-view {
+      width: 100%; height: 100%; overflow-y: auto;
+      padding: 12px 12px 90px 12px;
+      display: none; flex-direction: column; gap: 10px;
+    }
+    .search-wrap { position: sticky; top: 0; z-index: 10; background: var(--bg); padding-bottom: 4px; }
+    .search-input {
+      width: 100%; background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; font-size: 0.9rem; font-family: inherit;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
 
-        .date-chip {
-            background: rgba(255, 255, 255, 0.94);
-            color: var(--text-main-light);
-            border: 1px solid rgba(13, 148, 136, 0.25);
-            border-radius: 999px;
-            padding: 5px 11px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: var(--shadow);
-        }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+    }
+    .card.nearest {
+      border: 3px solid var(--nearest);
+      box-shadow: 0 6px 24px rgba(245, 158, 11, 0.28);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.09) 0%, var(--surface) 45%);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-title { font-size: 1rem; font-weight: 700; line-height: 1.25; }
+    .badges { display: flex; gap: 5px; flex-shrink: 0; }
+    .badge {
+      background: var(--accent-soft); color: var(--accent-dark);
+      font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .badge.nearest-badge { background: var(--nearest); color: #ffffff; }
+    .card-addr { font-size: 0.88rem; color: var(--text); line-height: 1.35; }
+    .card-extra { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
 
-        body.dark-mode .date-chip {
-            background: rgba(30, 41, 59, 0.94);
-            color: var(--text-main-dark);
-            border-color: rgba(255, 255, 255, 0.16);
-        }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .action-btn {
+      flex: 1; min-width: 90px; text-decoration: none; text-align: center;
+      padding: 9px 10px; border-radius: 11px; font-size: 0.82rem; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    }
+    .action-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.95rem; }
 
-        .date-chip.active {
-            background: var(--color-accent);
-            color: #111827;
-            border-color: var(--color-accent);
-        }
+    .floating-bar {
+      position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 8px; z-index: 1000;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .floating-bar.hidden { transform: translate(-50%, 100px); opacity: 0; pointer-events: none; }
 
-        #map {
-            position: absolute;
-            top: 108px;
-            bottom: 84px;
-            left: 0;
-            right: 0;
-            z-index: 1;
-        }
+    .view-toggle {
+      display: flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 4px; box-shadow: var(--shadow);
+    }
+    .view-toggle button {
+      background: transparent; color: var(--text-muted); border: none;
+      border-radius: 999px; padding: 7px 16px; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    }
+    .view-toggle button.active { background: var(--accent); color: #ffffff; }
 
-        .floating-filters {
-            position: absolute;
-            top: 120px;
-            right: 12px;
-            z-index: 900;
-            display: none;
-            flex-direction: column;
-            gap: 10px;
-        }
+    .fab-gps {
+      position: absolute; bottom: 24px; right: 14px; z-index: 1000;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      box-shadow: var(--shadow); font-size: 1.2rem; cursor: pointer;
+      display: grid; place-items: center; transition: all 0.2s ease;
+    }
+    .fab-gps.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .fab-gps.hidden { transform: translateY(100px); opacity: 0; pointer-events: none; }
 
-        .filter-btn {
-            background: var(--color-bg-light);
-            border: none;
-            border-radius: 50%;
-            width: 46px;
-            height: 46px;
-            box-shadow: var(--shadow);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-        }
+    .sheet {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 1100;
+      background: var(--surface); border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0; box-shadow: var(--shadow-lg);
+      padding: 10px 16px 20px 16px;
+      transform: translateY(110%); transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      max-height: 75%; overflow-y: auto;
+    }
+    .sheet.open { transform: translateY(0); }
+    .sheet-handle-row {
+      display: flex; align-items: center; justify-content: center;
+      position: relative; margin-bottom: 10px;
+    }
+    .sheet-handle { width: 40px; height: 4px; border-radius: 999px; background: var(--border); }
+    .sheet-close {
+      position: absolute; right: 0; top: -4px;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 50%; width: 28px; height: 28px; font-size: 0.85rem; cursor: pointer;
+      display: grid; place-items: center;
+    }
 
-        body.dark-mode .filter-btn {
-            background: var(--color-bg-dark);
-            color: var(--text-main-dark);
-        }
+    .pharm-pin-wrap { cursor: pointer; }
+    .pharm-pin {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #0d9488; border: 3px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+      display: grid; place-items: center; color: #ffffff;
+      font-weight: 900; font-size: 16px; line-height: 1;
+      transition: transform 0.15s ease;
+    }
+    .pharm-pin.selected {
+      transform: scale(1.25); background: #0f766e;
+      box-shadow: 0 0 0 6px rgba(13, 148, 136, 0.35), 0 3px 10px rgba(0, 0, 0, 0.5);
+    }
+    .pharm-pin.nearest-pin {
+      width: 34px; height: 34px; font-size: 18px;
+      background: var(--nearest);
+      box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.34), 0 3px 10px rgba(0, 0, 0, 0.45);
+    }
+    .pharm-pin.nearest-pin.selected {
+      transform: scale(1.22); background: var(--nearest-dark);
+      box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.45), 0 3px 12px rgba(0, 0, 0, 0.55);
+    }
 
-        .filter-btn.active {
-            outline: 2.5px solid var(--color-accent);
-            background: var(--color-primary);
-            color: #ffffff;
-        }
-
-        .bottom-sheet {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: var(--color-bg-light);
-            border-top-left-radius: 20px;
-            border-top-right-radius: 20px;
-            box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.14);
-            z-index: 1001;
-            padding: 12px 16px 18px;
-            max-height: 68vh;
-            overflow-y: auto;
-            transition: transform 0.25s ease-out;
-        }
-
-        body.dark-mode .bottom-sheet {
-            background-color: var(--color-bg-dark);
-        }
-
-        .sheet-handle {
-            width: 42px;
-            height: 5px;
-            background: #cbd5e1;
-            border-radius: 3px;
-            margin: 0 auto 12px auto;
-        }
-
-        .pharmacy-card h3 {
-            margin: 0 0 4px 0;
-            font-size: 1.05rem;
-        }
-
-        .pharmacy-card p {
-            margin: 3px 0 0 0;
-            font-size: 0.9rem;
-            color: #64748b;
-            white-space: pre-line;
-        }
-
-        .pharmacy-card .extra-note {
-            margin-top: 6px;
-            font-size: 0.84rem;
-            color: #0d9488;
-            font-weight: 500;
-        }
-
-        body.dark-mode .pharmacy-card p {
-            color: #94a3b8;
-        }
-
-        body.dark-mode .pharmacy-card .extra-note {
-            color: #2dd4bf;
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 4px 9px;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            margin-top: 8px;
-            color: #ffffff;
-        }
-
-        .status-open { background: #10b981; }
-        .status-oncall { background: #f59e0b; color: #111827; }
-        .status-closed { background: #ef4444; }
-
-        .action-row {
-            margin-top: 14px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .action-btn {
-            flex: 1 1 110px;
-            text-align: center;
-            padding: 10px;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            color: #ffffff;
-            font-size: 0.9rem;
-        }
-    </style>
+    .user-dot {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #3b82f6; border: 3px solid #ffffff;
+      box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.28), 0 2px 6px rgba(0, 0, 0, 0.4);
+      animation: gpsPulse 2s infinite;
+    }
+    @keyframes gpsPulse {
+      0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(59, 130, 246, 0), 0 2px 6px rgba(0, 0, 0, 0.4); }
+      100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0), 0 2px 6px rgba(0, 0, 0, 0.4); }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="brand">
-            <img src="logo.png" alt="PharmCY Logo">
-            <span>PharmCY</span>
-        </div>
-        <div class="header-actions">
-            <button class="lang-switch" id="lang-btn">EL</button>
-            <button class="theme-toggle" id="theme-btn" aria-label="Toggle theme">🌙</button>
-        </div>
-    </header>
-
-    <div class="tab-bar">
-        <button class="tab active" id="tab-oncall" data-lang="oncall_tab">🌙 Εφημερίες</button>
-        <button class="tab" id="tab-all" data-lang="all_pharmacies_tab">🏥 Όλα τα Φαρμακεία</button>
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <img src="./logo.png" alt="PharmCY" />
+      </div>
+      <div class="brand-text">
+        <h1>PharmCY</h1>
+        <small id="shift-label">Φόρτωση...</small>
+      </div>
     </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="lang-btn" title="Language">EN</button>
+      <button class="icon-btn" id="theme-btn" title="Theme">⚙️ Auto</button>
+    </div>
+  </header>
 
+  <div id="night-banner" class="night-banner"></div>
+
+  <nav class="mode-bar">
+    <button class="mode-tab active" id="mode-oncall" data-mode="oncall">🌙 Εφημερίες</button>
+    <button class="mode-tab" id="mode-all" data-mode="all">🏥 Όλα τα Φαρμακεία</button>
+  </nav>
+
+  <section class="chips-bar">
+    <div class="chips" id="district-chips"></div>
+  </section>
+
+  <main>
     <div id="map"></div>
 
-    <div class="date-bar" id="date-bar"></div>
-
-    <div class="floating-filters" id="filters">
-        <button class="filter-btn active" id="filter-open" title="Ανοιχτά τώρα">🟢</button>
-        <button class="filter-btn active" id="filter-oncall" title="Εφημερεύουν">🌙</button>
-        <button class="filter-btn" id="filter-fav" title="Αγαπημένα">⭐</button>
+    <div id="list-view">
+      <div class="search-wrap">
+        <input type="search" id="search-input" class="search-input" placeholder="🔍 Αναζήτηση περιοχής ή φαρμακείου..." />
+      </div>
+      <div id="list-cards" style="display:flex;flex-direction:column;gap:10px;"></div>
     </div>
 
-    <div class="bottom-sheet" id="sheet">
+    <div class="floating-bar" id="floating-bar">
+      <div class="view-toggle">
+        <button id="btn-map" class="active">🗺️ Χάρτης</button>
+        <button id="btn-list">📋 Λίστα</button>
+      </div>
+    </div>
+
+    <button class="fab-gps" id="gps-btn" title="Κοντά μου">📍</button>
+
+    <div class="sheet" id="sheet">
+      <div class="sheet-handle-row">
         <div class="sheet-handle"></div>
-        <div id="sheet-content">
-            <p style="text-align: center; color: #64748b;" data-lang="select_pharmacy_hint">Επιλέξτε φαρμακείο στον χάρτη</p>
-        </div>
+        <button class="sheet-close" id="sheet-close" type="button">✕</button>
+      </div>
+      <div id="sheet-content"></div>
     </div>
+  </main>
 
-    <script>
-        const COLORS = {
-            open: '#10b981',
-            oncall: '#f59e0b',
-            closed: '#ef4444',
-            fallback: '#64748b'
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script>
+    const I18N = {
+      el: {
+        all: "Όλες", nearest: "Πλησιέστερο",
+        oncallTab: "🌙 Εφημερίες", allTab: "🏥 Όλα τα Φαρμακεία",
+        map: "🗺️ Χάρτης", list: "📋 Λίστα", shift: "Εφημερία", allDirectory: "Ευρετήριο Κύπρου",
+        searchPlaceholder: "🔍 Αναζήτηση περιοχής, οδού ή φαρμακείου...",
+        pharmPhone: "Φαρμακείο", homePhone: "Οικία",
+        noData: "Δεν βρέθηκαν φαρμακεία για αυτή την επιλογή.",
+        themeAuto: "⚙️ Auto", themeLight: "☀️ Light", themeDark: "🌙 Dark",
+        nightBanner: "🌙 Τα φαρμακεία είναι κλειστά (έως 08:00) — καλέστε πρώτα στο τηλέφωνο οικίας.",
+        districts: {
+          "Λευκωσία": "Λευκωσία", "Λεμεσός": "Λεμεσός",
+          "Λάρνακα": "Λάρνακα", "Πάφος": "Πάφος", "Αμμόχωστος": "Αμμόχωστος"
+        }
+      },
+      en: {
+        all: "All", nearest: "Nearest",
+        oncallTab: "🌙 On-Call", allTab: "🏥 All Pharmacies",
+        map: "🗺️ Map", list: "📋 List", shift: "On-call", allDirectory: "Cyprus Directory",
+        searchPlaceholder: "🔍 Search area, street or pharmacy...",
+        pharmPhone: "Pharmacy", homePhone: "Home",
+        noData: "No pharmacies found for this selection.",
+        themeAuto: "⚙️ Auto", themeLight: "☀️ Light", themeDark: "🌙 Dark",
+        nightBanner: "🌙 Pharmacies are closed (until 08:00) — please call the home phone first.",
+        districts: {
+          "Λευκωσία": "Nicosia", "Λεμεσός": "Limassol",
+          "Λάρνακα": "Larnaca", "Πάφος": "Paphos", "Αμμόχωστος": "Famagusta"
+        }
+      },
+      ru: {
+        all: "Все", nearest: "Ближайшая",
+        oncallTab: "🌙 Дежурные", allTab: "🏥 Все аптеки",
+        map: "🗺️ Карта", list: "📋 Список", shift: "Дежурство", allDirectory: "Справочник Кипра",
+        searchPlaceholder: "🔍 Поиск района, улицы или аптеки...",
+        pharmPhone: "Аптека", homePhone: "Дом",
+        noData: "Аптеки по выбранному фильтру не найдены.",
+        themeAuto: "⚙️ Авто", themeLight: "☀️ Светлая", themeDark: "🌙 Тёмная",
+        nightBanner: "🌙 Аптеки закрыты (до 08:00) — сначала звоните по домашнему телефону.",
+        districts: {
+          "Λευκωσία": "Никосия", "Λεμεσός": "Лимассол",
+          "Λάρνακα": "Ларнака", "Πάφος": "Пафос", "Αμμόχωστος": "Фамагуста"
+        }
+      }
+    };
+
+    const LANG_CYCLE = ["el", "en", "ru"];
+    const DISTRICTS = ["Λευκωσία", "Λεμεσός", "Λάρνακα", "Πάφος", "Αμμόχωστος"];
+    const MAP_STYLES = {
+      light: "https://tiles.openfreemap.org/styles/bright",
+      dark: "https://tiles.openfreemap.org/styles/dark"
+    };
+
+    let state = {
+      lang: localStorage.getItem("pharmcy_lang") || "el",
+      theme: localStorage.getItem("pharmcy_theme") || "auto",
+      mode: "oncall",
+      district: "ALL",
+      view: "map",
+      search: "",
+      userLoc: null,
+      oncallPharmacies: [],
+      allPharmacies: [],
+      activeDate: "",
+      selectedMarkerEl: null
+    };
+
+    function getEffectiveTheme() {
+      if (state.theme === "auto") {
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      return state.theme;
+    }
+
+    let currentMapTheme = getEffectiveTheme();
+
+    const map = new maplibregl.Map({
+      container: "map",
+      style: MAP_STYLES[currentMapTheme],
+      center: [33.203, 35.095],
+      zoom: 8.5,
+      attributionControl: { compact: true }
+    });
+
+    function applyGoogleDarkStyle() {
+      if (currentMapTheme !== "dark") return;
+      const style = map.getStyle();
+      if (!style || !style.layers) return;
+
+      const safePaint = (id, prop, val) => {
+        try { map.setPaintProperty(id, prop, val); } catch (e) {}
+      };
+
+      style.layers.forEach((layer) => {
+        const id = layer.id.toLowerCase();
+        const type = layer.type;
+
+        if (type === "background") {
+          safePaint(layer.id, "background-color", "#212832");
+        } else if (type === "fill") {
+          if (id.includes("water")) safePaint(layer.id, "fill-color", "#17263c");
+          else if (id.includes("park") || id.includes("green") || id.includes("wood") || id.includes("grass") || id.includes("landcover")) safePaint(layer.id, "fill-color", "#1f3530");
+          else if (id.includes("building")) {
+            safePaint(layer.id, "fill-color", "#293341");
+            safePaint(layer.id, "fill-outline-color", "#313d4d");
+          } else if (id.includes("landuse") || id.includes("residential") || id.includes("urban")) {
+            safePaint(layer.id, "fill-color", "#242d38");
+          }
+        } else if (type === "line") {
+          if (id.includes("water")) safePaint(layer.id, "line-color", "#17263c");
+          else if (id.includes("motorway") || id.includes("trunk")) {
+            safePaint(layer.id, "line-color", id.includes("casing") ? "#2b251c" : "#8c7a5b");
+          } else if (id.includes("primary") || id.includes("secondary") || id.includes("major")) {
+            safePaint(layer.id, "line-color", id.includes("casing") ? "#1d242e" : "#4f5f75");
+          } else if (id.includes("road") || id.includes("street") || id.includes("highway") || id.includes("minor") || id.includes("tertiary") || id.includes("link") || id.includes("service")) {
+            safePaint(layer.id, "line-color", id.includes("casing") ? "#1b222b" : "#3a4554");
+          } else if (id.includes("boundary")) {
+            safePaint(layer.id, "line-color", "#475569");
+          }
+        } else if (type === "symbol") {
+          if (id.includes("water")) {
+            safePaint(layer.id, "text-color", "#6b93c9");
+            safePaint(layer.id, "text-halo-color", "#17263c");
+          } else if (id.includes("road") || id.includes("highway") || id.includes("street")) {
+            safePaint(layer.id, "text-color", "#f1f5f9");
+            safePaint(layer.id, "text-halo-color", "#1a222d");
+            safePaint(layer.id, "text-halo-width", 1.8);
+          } else if (id.includes("place") || id.includes("city") || id.includes("town") || id.includes("village") || id.includes("label")) {
+            safePaint(layer.id, "text-color", "#f8fafc");
+            safePaint(layer.id, "text-halo-color", "#171e29");
+            safePaint(layer.id, "text-halo-width", 2);
+          } else if (id.includes("poi")) {
+            safePaint(layer.id, "text-color", "#94a3b8");
+            safePaint(layer.id, "text-halo-color", "#1a222d");
+          }
+        }
+      });
+    }
+
+    map.on("style.load", applyGoogleDarkStyle);
+
+    let pharmacyMarkers = [];
+    let userMarker = null;
+
+    function applyTheme() {
+      const eff = getEffectiveTheme();
+      document.documentElement.setAttribute("data-theme", eff);
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", eff === "dark" ? "#1e293b" : "#0d9488");
+      const t = I18N[state.lang] || I18N.el;
+      const labels = { auto: t.themeAuto, light: t.themeLight, dark: t.themeDark };
+      document.getElementById("theme-btn").textContent = labels[state.theme];
+
+      if (currentMapTheme !== eff) {
+        currentMapTheme = eff;
+        map.setStyle(MAP_STYLES[eff]);
+      }
+    }
+
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+      if (state.theme === "auto") applyTheme();
+    });
+
+    function getCyprusNowParts() {
+      const nowStr = new Date().toLocaleString("en-CA", { timeZone: "Asia/Nicosia", hour12: false });
+      const [datePart, timePart] = nowStr.split(", ");
+      const [year, month, day] = datePart.split("-").map(Number);
+      const hour = parseInt(timePart.split(":")[0], 10);
+      return { datePart, year, month, day, hour };
+    }
+
+    function getActiveCyprusDate() {
+      const { datePart, hour } = getCyprusNowParts();
+      const d = new Date(datePart + "T12:00:00");
+      if (hour < 8) d.setDate(d.getDate() - 1);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function isNightHours() {
+      const { month, hour } = getCyprusNowParts();
+      const isSummer = month >= 5 && month <= 9;
+      const closeHour = isSummer ? 23 : 22;
+      return hour >= closeHour || hour < 8;
+    }
+
+    function updateNightBanner() {
+      const banner = document.getElementById("night-banner");
+      const t = I18N[state.lang] || I18N.el;
+      banner.textContent = t.nightBanner;
+      banner.style.display = state.mode === "oncall" && isNightHours() ? "block" : "none";
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function normalizeText(str) {
+      return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function buildCardHTML(p, isNearest = false) {
+      const t = I18N[state.lang] || I18N.el;
+      const distBadge = p.distanceKm != null
+        ? `<span class="badge">${p.distanceKm.toFixed(1)} km</span>`
+        : `<span class="badge">${t.districts[p.district] || p.district || ""}</span>`;
+      const nearestBadge = isNearest ? `<span class="badge nearest-badge">★ ${t.nearest}</span>` : "";
+
+      const homePrimary = state.mode === "oncall" && isNightHours() && Boolean(p.home_phone);
+      const pharmPrimary = !homePrimary;
+
+      const addrQuery = encodeURIComponent(`${p.address || ""}, ${p.municipality || ""}, Cyprus`);
+      const gmapsQuery = encodeURIComponent(`Φαρμακείο ${p.name || ""}, ${p.address || ""}, ${p.municipality || ""}, Cyprus`);
+      const wazeUrl = `https://waze.com/ul?q=${addrQuery}&navigate=yes`;
+      const gmapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${gmapsQuery}`;
+      const appleUrl = `https://maps.apple.com/?q=${addrQuery}`;
+      const extraNote = p.address_extra && String(p.address_extra).trim() !== "0" ? p.address_extra : "";
+
+      return `
+        <div class="card-top">
+          <div class="card-title">${p.name || "Φαρμακείο"}</div>
+          <div class="badges">${nearestBadge}${distBadge}</div>
+        </div>
+        <div class="card-addr">${p.address || ""}${p.municipality ? `, ${p.municipality}` : ""}</div>
+        ${extraNote ? `<div class="card-extra">${extraNote}</div>` : ""}
+        <div class="btn-row">
+          ${p.pharmacy_phone ? `<a class="action-btn ${pharmPrimary ? "primary" : ""}" href="tel:${p.pharmacy_phone}">📞 ${t.pharmPhone}</a>` : ""}
+          ${p.home_phone ? `<a class="action-btn ${homePrimary ? "primary" : ""}" href="tel:${p.home_phone}">🏠 ${t.homePhone}</a>` : ""}
+        </div>
+        <div class="btn-row">
+          <a class="action-btn" href="${wazeUrl}" target="_blank" rel="noopener">Waze</a>
+          <a class="action-btn" href="${gmapsUrl}" target="_blank" rel="noopener">Google Maps</a>
+          <a class="action-btn" href="${appleUrl}" target="_blank" rel="noopener">Apple Maps</a>
+        </div>
+      `;
+    }
+
+    const sheet = document.getElementById("sheet");
+    const sheetContent = document.getElementById("sheet-content");
+    const floatingBar = document.getElementById("floating-bar");
+    const fabGps = document.getElementById("gps-btn");
+
+    function openSheet(p, pinEl, isNearest = false) {
+      if (state.selectedMarkerEl) state.selectedMarkerEl.classList.remove("selected");
+      if (pinEl) {
+        pinEl.classList.add("selected");
+        state.selectedMarkerEl = pinEl;
+      }
+      sheetContent.innerHTML = buildCardHTML(p, isNearest);
+      sheet.classList.add("open");
+      floatingBar.classList.add("hidden");
+      fabGps.classList.add("hidden");
+    }
+
+    function closeSheet() {
+      if (state.selectedMarkerEl) {
+        state.selectedMarkerEl.classList.remove("selected");
+        state.selectedMarkerEl = null;
+      }
+      sheet.classList.remove("open");
+      floatingBar.classList.remove("hidden");
+      if (state.view === "map") fabGps.classList.remove("hidden");
+    }
+
+    document.getElementById("sheet-close").onclick = closeSheet;
+    map.on("click", closeSheet);
+
+    function renderChips() {
+      const t = I18N[state.lang] || I18N.el;
+      const container = document.getElementById("district-chips");
+      const items = [{ id: "ALL", label: t.all }, ...DISTRICTS.map(d => ({ id: d, label: t.districts[d] }))];
+      container.innerHTML = items.map(item =>
+        `<button class="chip ${state.district === item.id ? "active" : ""}" data-id="${item.id}">${item.label}</button>`
+      ).join("");
+
+      container.querySelectorAll(".chip").forEach(btn => {
+        btn.onclick = () => {
+          state.district = btn.dataset.id;
+          closeSheet();
+          render();
         };
+      });
+    }
 
-        const translations = {
-            el: {
-                oncall_tab: '🌙 Εφημερίες',
-                all_pharmacies_tab: '🏥 Όλα τα Φαρμακεία',
-                open: 'Ανοιχτό',
-                oncall: 'Εφημερεύει',
-                closed: 'Κλειστό',
-                call: 'Κλήση',
-                home_call: 'Οικία',
-                select_pharmacy_hint: 'Επιλέξτε φαρμακείο στον χάρτη',
-                no_data_date: 'Δεν βρέθηκαν εφημερεύοντα φαρμακεία για την επιλεγμένη ημέρα.'
-            },
-            en: {
-                oncall_tab: '🌙 On-Call',
-                all_pharmacies_tab: '🏥 All Pharmacies',
-                open: 'Open',
-                oncall: 'On-Call',
-                closed: 'Closed',
-                call: 'Call',
-                home_call: 'Home',
-                select_pharmacy_hint: 'Select a pharmacy on the map',
-                no_data_date: 'No on-call pharmacies found for the selected date.'
-            },
-            ru: {
-                oncall_tab: '🌙 Дежурные',
-                all_pharmacies_tab: '🏥 Все аптеки',
-                open: 'Открыто',
-                oncall: 'Дежурит',
-                closed: 'Закрыто',
-                call: 'Позвонить',
-                home_call: 'Дом',
-                select_pharmacy_hint: 'Выберите аптеку на карте',
-                no_data_date: 'На выбранную дату дежурных аптек не найдено.'
-            }
-        };
+    function updateUserMarker() {
+      if (!state.userLoc) return;
+      if (userMarker) {
+        userMarker.setLngLat([state.userLoc.lng, state.userLoc.lat]);
+      } else {
+        const el = document.createElement("div");
+        el.className = "user-dot";
+        userMarker = new maplibregl.Marker({ element: el })
+          .setLngLat([state.userLoc.lng, state.userLoc.lat])
+          .addTo(map);
+      }
+    }
 
-        let currentLang = 'el';
-        let currentMode = 'oncall';
-        let activeFilters = { open: true, oncall: true, fav: false };
-        let currentGeoJSON = { type: 'FeatureCollection', features: [] };
-        let rawOncallList = [];
-        let availableDates = [];
-        let selectedDate = null;
-        let map;
-        let superclusterInstance;
+    function render(skipFitBounds = false) {
+      const t = I18N[state.lang] || I18N.el;
+      document.getElementById("lang-btn").textContent = state.lang.toUpperCase();
+      document.getElementById("mode-oncall").textContent = t.oncallTab;
+      document.getElementById("mode-all").textContent = t.allTab;
+      document.getElementById("btn-map").textContent = t.map;
+      document.getElementById("btn-list").textContent = t.list;
+      document.getElementById("search-input").placeholder = t.searchPlaceholder;
 
-        document.addEventListener('DOMContentLoaded', () => {
-            if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
-            }
-            initMap();
-            initUI();
-            loadPharmaciesData();
-        });
-
-        function initMap() {
-            map = new maplibregl.Map({
-                container: 'map',
-                style: 'https://basemaps.cartocdn.com/rastertiles/voyager_nolabels/style.json',
-                center: [33.4294, 35.1264],
-                zoom: 7.5
-            });
-
-            map.addControl(new maplibregl.NavigationControl(), 'bottom-right');
-            superclusterInstance = new Supercluster({ radius: 60, maxZoom: 16 });
-
-            map.on('load', () => {
-                map.addSource('pharmacies', {
-                    type: 'geojson',
-                    data: { type: 'FeatureCollection', features: [] },
-                    cluster: true,
-                    clusterMaxZoom: 14,
-                    clusterRadius: 50
-                });
-
-                map.addLayer({
-                    id: 'clusters',
-                    type: 'circle',
-                    source: 'pharmacies',
-                    filter: ['has', 'point_count'],
-                    paint: {
-                        'circle-color': [
-                            'step',
-                            ['get', 'point_count'],
-                            '#14b8a6',
-                            10, '#0d9488',
-                            25, '#0f766e'
-                        ],
-                        'circle-radius': [
-                            'step',
-                            ['get', 'point_count'],
-                            20, 10, 25, 25, 30
-                        ],
-                        'circle-opacity': 0.88
-                    }
-                });
-
-                map.addLayer({
-                    id: 'cluster-count',
-                    type: 'symbol',
-                    source: 'pharmacies',
-                    filter: ['has', 'point_count'],
-                    layout: {
-                        'text-field': '{point_count_abbreviated}',
-                        'text-size': 12
-                    },
-                    paint: { 'text-color': '#ffffff' }
-                });
-
-                map.addLayer({
-                    id: 'pharmacy-points',
-                    type: 'circle',
-                    source: 'pharmacies',
-                    filter: ['!', ['has', 'point_count']],
-                    paint: {
-                        'circle-radius': 8,
-                        'circle-color': ['get', 'color'],
-                        'circle-stroke-width': 2,
-                        'circle-stroke-color': '#ffffff'
-                    }
-                });
-
-                map.on('click', 'pharmacy-points', (e) => {
-                    if (e.features && e.features[0]) {
-                        showPharmacyInSheet(e.features[0].properties);
-                    }
-                });
-
-                map.on('click', 'clusters', (e) => {
-                    const features = map.queryRenderedFeatures(e.point, { layers: ['clusters'] });
-                    if (!features.length) return;
-                    const clusterId = features[0].properties.cluster_id;
-                    const zoom = superclusterInstance.getClusterExpansionZoom(clusterId);
-                    map.easeTo({
-                        center: features[0].geometry.coordinates,
-                        zoom: Math.min(zoom, 16)
-                    });
-                });
-
-                ['pharmacy-points', 'clusters'].forEach((layerId) => {
-                    map.on('mouseenter', layerId, () => {
-                        map.getCanvas().style.cursor = 'pointer';
-                    });
-                    map.on('mouseleave', layerId, () => {
-                        map.getCanvas().style.cursor = '';
-                    });
-                });
-
-                updateMapSource(currentGeoJSON);
-            });
+      if (state.mode === "oncall") {
+        if (state.activeDate) {
+          const [y, m, d] = state.activeDate.split("-");
+          document.getElementById("shift-label").textContent = `${t.shift}: ${d}/${m}/${y}`;
+        } else {
+          document.getElementById("shift-label").textContent = t.shift;
         }
+      } else {
+        document.getElementById("shift-label").textContent = t.allDirectory;
+      }
 
-        function initUI() {
-            document.getElementById('lang-btn').addEventListener('click', () => {
-                currentLang = currentLang === 'el' ? 'en' : (currentLang === 'en' ? 'ru' : 'el');
-                document.getElementById('lang-btn').innerText = currentLang.toUpperCase();
-                updateLanguage();
-                renderCurrentView();
-            });
+      updateNightBanner();
+      renderChips();
+      applyTheme();
+      updateUserMarker();
 
-            document.getElementById('theme-btn').addEventListener('click', () => {
-                document.body.classList.toggle('dark-mode');
-            });
+      const sourceList = state.mode === "oncall" ? state.oncallPharmacies : state.allPharmacies;
+      let list = sourceList.filter(p => state.district === "ALL" || p.district === state.district);
 
-            document.getElementById('tab-oncall').addEventListener('click', () => switchMode('oncall'));
-            document.getElementById('tab-all').addEventListener('click', () => switchMode('all'));
+      if (state.userLoc) {
+        list = list.map(p => ({
+          ...p,
+          distanceKm: (p.lat != null && p.lng != null)
+            ? haversineKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng)
+            : null
+        })).sort((a, b) => (a.distanceKm ?? 9999) - (b.distanceKm ?? 9999));
+      }
 
-            document.getElementById('filter-open').addEventListener('click', (e) => toggleFilter('open', e));
-            document.getElementById('filter-oncall').addEventListener('click', (e) => toggleFilter('oncall', e));
-            document.getElementById('filter-fav').addEventListener('click', (e) => toggleFilter('fav', e));
+      pharmacyMarkers.forEach(m => m.remove());
+      pharmacyMarkers = [];
+      const bounds = new maplibregl.LngLatBounds();
+      let hasBounds = false;
+
+      list.forEach((p, idx) => {
+        if (p.lat != null && p.lng != null) {
+          const isNearest = Boolean(state.userLoc && idx === 0 && p.distanceKm != null);
+          const wrap = document.createElement("div");
+          wrap.className = "pharm-pin-wrap";
+          wrap.style.zIndex = isNearest ? "10" : "1";
+
+          const pin = document.createElement("div");
+          pin.className = `pharm-pin ${isNearest ? "nearest-pin" : ""}`;
+          pin.textContent = "+";
+          wrap.appendChild(pin);
+
+          wrap.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openSheet(p, pin, isNearest);
+          });
+
+          const marker = new maplibregl.Marker({ element: wrap })
+            .setLngLat([p.lng, p.lat])
+            .addTo(map);
+          pharmacyMarkers.push(marker);
+          bounds.extend([p.lng, p.lat]);
+          hasBounds = true;
         }
+      });
 
-        function switchMode(mode) {
-            currentMode = mode;
-            document.getElementById('tab-oncall').classList.toggle('active', mode === 'oncall');
-            document.getElementById('tab-all').classList.toggle('active', mode === 'all');
-            document.getElementById('filters').style.display = mode === 'all' ? 'flex' : 'none';
-            document.getElementById('date-bar').style.display = mode === 'oncall' ? 'flex' : 'none';
-            renderCurrentView();
+      if (!skipFitBounds && hasBounds && state.view === "map") {
+        map.fitBounds(bounds, { padding: 55, maxZoom: 13, duration: 500 });
+      }
+
+      const q = normalizeText(state.search);
+      const filteredList = q
+        ? list.filter(p => normalizeText(`${p.name} ${p.address} ${p.municipality} ${p.address_extra}`).includes(q))
+        : list;
+
+      const listCards = document.getElementById("list-cards");
+      listCards.innerHTML = !filteredList.length
+        ? `<div class="empty-state">${t.noData}</div>`
+        : filteredList.map((p, idx) => {
+            const isNearest = Boolean(state.userLoc && idx === 0 && !q && p.distanceKm != null);
+            return `<div class="card ${isNearest ? "nearest" : ""}">${buildCardHTML(p, isNearest)}</div>`;
+          }).join("");
+    }
+
+    document.querySelectorAll(".mode-tab").forEach((btn) => {
+      btn.onclick = () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll(".mode-tab").forEach(tBtn => tBtn.classList.toggle("active", tBtn === btn));
+        closeSheet();
+        render();
+      };
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      render(true);
+    });
+
+    document.getElementById("theme-btn").onclick = () => {
+      const order = ["auto", "light", "dark"];
+      state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+      localStorage.setItem("pharmcy_theme", state.theme);
+      applyTheme();
+    };
+
+    document.getElementById("lang-btn").onclick = () => {
+      state.lang = LANG_CYCLE[(LANG_CYCLE.indexOf(state.lang) + 1) % LANG_CYCLE.length];
+      localStorage.setItem("pharmcy_lang", state.lang);
+      render(true);
+    };
+
+    document.getElementById("btn-map").onclick = () => {
+      state.view = "map";
+      document.getElementById("btn-map").classList.add("active");
+      document.getElementById("btn-list").classList.remove("active");
+      document.getElementById("map").style.display = "block";
+      document.getElementById("list-view").style.display = "none";
+      fabGps.classList.remove("hidden");
+      setTimeout(() => map.resize(), 100);
+    };
+
+    document.getElementById("btn-list").onclick = () => {
+      state.view = "list";
+      closeSheet();
+      document.getElementById("btn-list").classList.add("active");
+      document.getElementById("btn-map").classList.remove("active");
+      document.getElementById("map").style.display = "none";
+      document.getElementById("list-view").style.display = "flex";
+      fabGps.classList.add("hidden");
+    };
+
+    fabGps.onclick = () => {
+      if (!navigator.geolocation) return;
+      fabGps.textContent = "⏳";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.userLoc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          state.district = "ALL";
+          fabGps.textContent = "📍";
+          fabGps.classList.add("active");
+          closeSheet();
+          render(true);
+          map.flyTo({ center: [state.userLoc.lng, state.userLoc.lat], zoom: 13 });
+        },
+        () => { fabGps.textContent = "📍"; },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    };
+
+    function buildUniquePharmacies(allList) {
+      const mapByKey = new Map();
+      allList.forEach((p) => {
+        const key = `${normalizeText(p.name)}|${normalizeText(p.address)}|${normalizeText(p.municipality)}`;
+        if (!mapByKey.has(key)) {
+          mapByKey.set(key, { ...p });
         }
+      });
+      return Array.from(mapByKey.values());
+    }
 
-        function toggleFilter(filterType, e) {
-            activeFilters[filterType] = !activeFilters[filterType];
-            e.currentTarget.classList.toggle('active', activeFilters[filterType]);
-            filterGeoJSONData();
+    async function init() {
+      try {
+        const res = await fetch("./data/pharmacies.json?t=" + Date.now());
+        const data = await res.json();
+        const allItems = Array.isArray(data.pharmacies) ? data.pharmacies : [];
+
+        state.allPharmacies = buildUniquePharmacies(allItems);
+
+        const targetDate = getActiveCyprusDate();
+        let active = allItems.filter(p => p.date === targetDate);
+
+        if (!active.length && allItems.length) {
+          const dates = [...new Set(allItems.map(p => p.date).filter(Boolean))].sort();
+          const fallbackDate = dates[dates.length - 1];
+          state.activeDate = fallbackDate;
+          active = allItems.filter(p => p.date === fallbackDate);
+        } else {
+          state.activeDate = targetDate;
         }
+        state.oncallPharmacies = active;
+      } catch (e) {
+        console.error(e);
+      }
+      render();
+    }
 
-        function updateLanguage() {
-            document.querySelectorAll('[data-lang]').forEach((el) => {
-                const key = el.getAttribute('data-lang');
-                if (translations[currentLang] && translations[currentLang][key]) {
-                    el.innerText = translations[currentLang][key];
-                }
-            });
-        }
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
 
-        function getCyprusTodayStr() {
-            return new Intl.DateTimeFormat('en-CA', {
-                timeZone: 'Asia/Nicosia',
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit'
-            }).format(new Date());
-        }
-
-        function getCoordLon(p) {
-            const val = p.lng !== undefined ? p.lng : p.lon;
-            return typeof val === 'number' && !Number.isNaN(val) ? val : null;
-        }
-
-        function getCoordLat(p) {
-            return typeof p.lat === 'number' && !Number.isNaN(p.lat) ? p.lat : null;
-        }
-
-        function loadPharmaciesData() {
-            fetch('./data/pharmacies.json')
-                .then((res) => {
-                    if (!res.ok) throw new Error('Failed to load pharmacies.json');
-                    return res.json();
-                })
-                .then((payload) => {
-                    const list = Array.isArray(payload) ? payload : (Array.isArray(payload.pharmacies) ? payload.pharmacies : []);
-                    rawOncallList = list.filter((p) => getCoordLat(p) !== null && getCoordLon(p) !== null);
-
-                    availableDates = [...new Set(rawOncallList.map((p) => p.date).filter(Boolean))].sort();
-                    const cyToday = getCyprusTodayStr();
-                    if (!selectedDate) {
-                        selectedDate = availableDates.includes(cyToday)
-                            ? cyToday
-                            : (availableDates[0] || null);
-                    }
-                    renderDateBar();
-                    renderCurrentView();
-                })
-                .catch(() => {
-                    rawOncallList = [];
-                    renderCurrentView();
-                });
-        }
-
-        function renderDateBar() {
-            const bar = document.getElementById('date-bar');
-            bar.style.display = currentMode === 'oncall' && availableDates.length > 0 ? 'flex' : 'none';
-            bar.innerHTML = '';
-
-            availableDates.forEach((d) => {
-                const btn = document.createElement('button');
-                btn.className = 'date-chip' + (d === selectedDate ? ' active' : '');
-                btn.innerText = d;
-                btn.addEventListener('click', () => {
-                    selectedDate = d;
-                    renderDateBar();
-                    renderCurrentView();
-                });
-                bar.appendChild(btn);
-            });
-        }
-
-        function renderCurrentView() {
-            if (currentMode === 'oncall') {
-                const dayList = selectedDate
-                    ? rawOncallList.filter((p) => p.date === selectedDate)
-                    : rawOncallList;
-                processOnCallData(dayList);
-            } else {
-                const uniqueMap = new Map();
-                rawOncallList.forEach((p) => {
-                    const key = `${p.name || ''}|${p.address || ''}|${getCoordLat(p)}|${getCoordLon(p)}`;
-                    if (!uniqueMap.has(key)) {
-                        uniqueMap.set(key, {
-                            ...p,
-                            open: true,
-                            oncall: p.date === selectedDate
-                        });
-                    } else if (p.date === selectedDate) {
-                        uniqueMap.get(key).oncall = true;
-                    }
-                });
-                processAllData(Array.from(uniqueMap.values()));
-            }
-        }
-
-        function processOnCallData(rawData) {
-            currentGeoJSON.features = rawData.map((p, idx) => {
-                const lon = getCoordLon(p);
-                const lat = getCoordLat(p);
-                const phone = p.pharmacy_phone || p.phone || '';
-                return {
-                    type: 'Feature',
-                    geometry: { type: 'Point', coordinates: [lon, lat] },
-                    properties: {
-                        ...p,
-                        id: p.id || `oncall-${p.date || 'day'}-${idx}`,
-                        lat,
-                        lon,
-                        phone,
-                        oncall: true,
-                        color: COLORS.oncall,
-                        status_label: translations[currentLang].oncall
-                    }
-                };
-            });
-            updateMapSource(currentGeoJSON);
-        }
-
-        function processAllData(rawData) {
-            currentGeoJSON.features = rawData.map((p, idx) => {
-                const lon = getCoordLon(p);
-                const lat = getCoordLat(p);
-                const phone = p.pharmacy_phone || p.phone || '';
-                const statusLabel = p.oncall
-                    ? translations[currentLang].oncall
-                    : (p.open ? translations[currentLang].open : translations[currentLang].closed);
-                const color = p.oncall ? COLORS.oncall : (p.open ? COLORS.open : COLORS.closed);
-
-                return {
-                    type: 'Feature',
-                    geometry: { type: 'Point', coordinates: [lon, lat] },
-                    properties: {
-                        ...p,
-                        id: p.id || `all-${idx}`,
-                        lat,
-                        lon,
-                        phone,
-                        color,
-                        status_label: statusLabel
-                    }
-                };
-            });
-            superclusterInstance.load(currentGeoJSON.features);
-            filterGeoJSONData();
-        }
-
-        function filterGeoJSONData() {
-            if (currentMode !== 'all') return;
-            const filteredFeatures = currentGeoJSON.features.filter((f) => {
-                const props = f.properties;
-                if (activeFilters.open && props.open) return true;
-                if (activeFilters.oncall && props.oncall) return true;
-                return false;
-            });
-            superclusterInstance.load(filteredFeatures);
-            updateMapSource({ type: 'FeatureCollection', features: filteredFeatures });
-        }
-
-        function updateMapSource(geojsonData) {
-            currentGeoJSON = geojsonData;
-            if (map && map.getSource('pharmacies')) {
-                map.getSource('pharmacies').setData(geojsonData);
-            }
-        }
-
-        function showPharmacyInSheet(props) {
-            const sheet = document.getElementById('sheet');
-            const content = document.getElementById('sheet-content');
-            const lang = translations[currentLang];
-            const badgeClass = props.oncall ? 'status-oncall' : (props.open ? 'status-open' : 'status-closed');
-            const locationText = [props.address, props.municipality, props.district].filter(Boolean).join(' • ');
-            const extraText = props.address_extra && String(props.address_extra).trim() !== '0'
-                ? `<p class="extra-note">${props.address_extra}</p>`
-                : '';
-            const showHomeBtn = props.home_phone && props.home_phone !== props.phone;
-
-            content.innerHTML = `
-                <div class="pharmacy-card">
-                    <h3>${props.name || ''}</h3>
-                    <p>${locationText}</p>
-                    ${extraText}
-                    <span class="status-badge ${badgeClass}">${props.status_label || ''}${props.date ? ` • ${props.date}` : ''}</span>
-                    <div class="action-row">
-                        ${props.phone ? `<a href="tel:${props.phone}" class="action-btn" style="background: #0d9488;">${lang.call}</a>` : ''}
-                        ${showHomeBtn ? `<a href="tel:${props.home_phone}" class="action-btn" style="background: #0f766e;">${lang.home_call}</a>` : ''}
-                        <a href="waze://?ll=${props.lat},${props.lon}&navigate=yes" class="action-btn" style="background: #334155;">Waze</a>
-                    </div>
-                </div>
-            `;
-            sheet.style.transform = 'translateY(0)';
-        }
-    </script>
+    init();
+  </script>
 </body>
 </html>
