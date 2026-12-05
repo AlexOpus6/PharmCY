@@ -124,6 +124,41 @@
             border-bottom-color: var(--color-accent);
         }
 
+        .date-bar {
+            position: absolute;
+            top: 114px;
+            left: 12px;
+            z-index: 900;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            max-width: calc(100% - 76px);
+        }
+
+        .date-chip {
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--text-main-light);
+            border: 1px solid rgba(13, 148, 136, 0.25);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        body.dark-mode .date-chip {
+            background: rgba(30, 41, 59, 0.94);
+            color: var(--text-main-dark);
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .date-chip.active {
+            background: var(--color-accent);
+            color: #111827;
+            border-color: var(--color-accent);
+        }
+
         #map {
             position: absolute;
             top: 108px;
@@ -202,13 +237,25 @@
         }
 
         .pharmacy-card p {
-            margin: 0;
+            margin: 3px 0 0 0;
             font-size: 0.9rem;
             color: #64748b;
+            white-space: pre-line;
+        }
+
+        .pharmacy-card .extra-note {
+            margin-top: 6px;
+            font-size: 0.84rem;
+            color: #0d9488;
+            font-weight: 500;
         }
 
         body.dark-mode .pharmacy-card p {
             color: #94a3b8;
+        }
+
+        body.dark-mode .pharmacy-card .extra-note {
+            color: #2dd4bf;
         }
 
         .status-badge {
@@ -228,17 +275,19 @@
         .action-row {
             margin-top: 14px;
             display: flex;
-            gap: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
         .action-btn {
-            flex: 1;
+            flex: 1 1 110px;
             text-align: center;
             padding: 10px;
             text-decoration: none;
             border-radius: 8px;
             font-weight: 600;
             color: #ffffff;
+            font-size: 0.9rem;
         }
     </style>
 </head>
@@ -261,9 +310,11 @@
 
     <div id="map"></div>
 
+    <div class="date-bar" id="date-bar"></div>
+
     <div class="floating-filters" id="filters">
         <button class="filter-btn active" id="filter-open" title="Ανοιχτά τώρα">🟢</button>
-        <button class="filter-btn" id="filter-oncall" title="Εφημερεύουν">🌙</button>
+        <button class="filter-btn active" id="filter-oncall" title="Εφημερεύουν">🌙</button>
         <button class="filter-btn" id="filter-fav" title="Αγαπημένα">⭐</button>
     </div>
 
@@ -290,7 +341,9 @@
                 oncall: 'Εφημερεύει',
                 closed: 'Κλειστό',
                 call: 'Κλήση',
-                select_pharmacy_hint: 'Επιλέξτε φαρμακείο στον χάρτη'
+                home_call: 'Οικία',
+                select_pharmacy_hint: 'Επιλέξτε φαρμακείο στον χάρτη',
+                no_data_date: 'Δεν βρέθηκαν εφημερεύοντα φαρμακεία για την επιλεγμένη ημέρα.'
             },
             en: {
                 oncall_tab: '🌙 On-Call',
@@ -299,7 +352,9 @@
                 oncall: 'On-Call',
                 closed: 'Closed',
                 call: 'Call',
-                select_pharmacy_hint: 'Select a pharmacy on the map'
+                home_call: 'Home',
+                select_pharmacy_hint: 'Select a pharmacy on the map',
+                no_data_date: 'No on-call pharmacies found for the selected date.'
             },
             ru: {
                 oncall_tab: '🌙 Дежурные',
@@ -308,14 +363,19 @@
                 oncall: 'Дежурит',
                 closed: 'Закрыто',
                 call: 'Позвонить',
-                select_pharmacy_hint: 'Выберите аптеку на карте'
+                home_call: 'Дом',
+                select_pharmacy_hint: 'Выберите аптеку на карте',
+                no_data_date: 'На выбранную дату дежурных аптек не найдено.'
             }
         };
 
         let currentLang = 'el';
         let currentMode = 'oncall';
-        let activeFilters = { open: true, oncall: false, fav: false };
+        let activeFilters = { open: true, oncall: true, fav: false };
         let currentGeoJSON = { type: 'FeatureCollection', features: [] };
+        let rawOncallList = [];
+        let availableDates = [];
+        let selectedDate = null;
         let map;
         let superclusterInstance;
 
@@ -430,7 +490,7 @@
                 currentLang = currentLang === 'el' ? 'en' : (currentLang === 'en' ? 'ru' : 'el');
                 document.getElementById('lang-btn').innerText = currentLang.toUpperCase();
                 updateLanguage();
-                loadPharmaciesData();
+                renderCurrentView();
             });
 
             document.getElementById('theme-btn').addEventListener('click', () => {
@@ -450,7 +510,8 @@
             document.getElementById('tab-oncall').classList.toggle('active', mode === 'oncall');
             document.getElementById('tab-all').classList.toggle('active', mode === 'all');
             document.getElementById('filters').style.display = mode === 'all' ? 'flex' : 'none';
-            loadPharmaciesData();
+            document.getElementById('date-bar').style.display = mode === 'oncall' ? 'flex' : 'none';
+            renderCurrentView();
         }
 
         function toggleFilter(filterType, e) {
@@ -468,49 +529,120 @@
             });
         }
 
+        function getCyprusTodayStr() {
+            return new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Nicosia',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).format(new Date());
+        }
+
+        function getCoordLon(p) {
+            const val = p.lng !== undefined ? p.lng : p.lon;
+            return typeof val === 'number' && !Number.isNaN(val) ? val : null;
+        }
+
+        function getCoordLat(p) {
+            return typeof p.lat === 'number' && !Number.isNaN(p.lat) ? p.lat : null;
+        }
+
         function loadPharmaciesData() {
+            fetch('./data/pharmacies.json')
+                .then((res) => {
+                    if (!res.ok) throw new Error('Failed to load pharmacies.json');
+                    return res.json();
+                })
+                .then((payload) => {
+                    const list = Array.isArray(payload) ? payload : (Array.isArray(payload.pharmacies) ? payload.pharmacies : []);
+                    rawOncallList = list.filter((p) => getCoordLat(p) !== null && getCoordLon(p) !== null);
+
+                    availableDates = [...new Set(rawOncallList.map((p) => p.date).filter(Boolean))].sort();
+                    const cyToday = getCyprusTodayStr();
+                    if (!selectedDate) {
+                        selectedDate = availableDates.includes(cyToday)
+                            ? cyToday
+                            : (availableDates[0] || null);
+                    }
+                    renderDateBar();
+                    renderCurrentView();
+                })
+                .catch(() => {
+                    rawOncallList = [];
+                    renderCurrentView();
+                });
+        }
+
+        function renderDateBar() {
+            const bar = document.getElementById('date-bar');
+            bar.style.display = currentMode === 'oncall' && availableDates.length > 0 ? 'flex' : 'none';
+            bar.innerHTML = '';
+
+            availableDates.forEach((d) => {
+                const btn = document.createElement('button');
+                btn.className = 'date-chip' + (d === selectedDate ? ' active' : '');
+                btn.innerText = d;
+                btn.addEventListener('click', () => {
+                    selectedDate = d;
+                    renderDateBar();
+                    renderCurrentView();
+                });
+                bar.appendChild(btn);
+            });
+        }
+
+        function renderCurrentView() {
             if (currentMode === 'oncall') {
-                fetch('./data/pharmacies.json')
-                    .then((res) => {
-                        if (!res.ok) throw new Error('No pharmacies.json yet');
-                        return res.json();
-                    })
-                    .then((data) => processOnCallData(Array.isArray(data) ? data : []))
-                    .catch(() => processOnCallData([]));
+                const dayList = selectedDate
+                    ? rawOncallList.filter((p) => p.date === selectedDate)
+                    : rawOncallList;
+                processOnCallData(dayList);
             } else {
-                const allDummyData = [
-                    { id: 1, name: 'Κεντρικό Φαρμακείο Λευκωσίας', lat: 35.1850, lon: 33.3820, open: true, oncall: false, phone: '+357 22123456' },
-                    { id: 2, name: 'Φαρμακείο Γρίβα Διγενή', lat: 35.1700, lon: 33.3600, open: false, oncall: false, phone: '+357 22987654' },
-                    { id: 3, name: 'Διανυκτερεύον Λεμεσού', lat: 34.7000, lon: 33.0400, open: true, oncall: true, phone: '+357 25666777' },
-                    { id: 4, name: 'Φαρμακείο Ακροπόλεως', lat: 35.1500, lon: 33.3700, open: true, oncall: false, phone: '+357 22111222' },
-                    { id: 5, name: 'Φαρμακείο Πάφου (Κέντρο)', lat: 34.7750, lon: 32.4240, open: true, oncall: false, phone: '+357 26999888' }
-                ];
-                processAllData(allDummyData);
+                const uniqueMap = new Map();
+                rawOncallList.forEach((p) => {
+                    const key = `${p.name || ''}|${p.address || ''}|${getCoordLat(p)}|${getCoordLon(p)}`;
+                    if (!uniqueMap.has(key)) {
+                        uniqueMap.set(key, {
+                            ...p,
+                            open: true,
+                            oncall: p.date === selectedDate
+                        });
+                    } else if (p.date === selectedDate) {
+                        uniqueMap.get(key).oncall = true;
+                    }
+                });
+                processAllData(Array.from(uniqueMap.values()));
             }
         }
 
         function processOnCallData(rawData) {
-            currentGeoJSON.features = rawData
-                .filter((p) => typeof p.lat === 'number' && typeof p.lon === 'number')
-                .map((p) => {
-                    const status = p.status || 'oncall';
-                    const color = status === 'open_night' ? COLORS.open : (status === 'oncall' ? COLORS.oncall : COLORS.fallback);
-                    return {
-                        type: 'Feature',
-                        geometry: { type: 'Point', coordinates: [p.lon, p.lat] },
-                        properties: {
-                            ...p,
-                            oncall: true,
-                            color,
-                            status_label: translations[currentLang][status] || translations[currentLang].oncall
-                        }
-                    };
-                });
+            currentGeoJSON.features = rawData.map((p, idx) => {
+                const lon = getCoordLon(p);
+                const lat = getCoordLat(p);
+                const phone = p.pharmacy_phone || p.phone || '';
+                return {
+                    type: 'Feature',
+                    geometry: { type: 'Point', coordinates: [lon, lat] },
+                    properties: {
+                        ...p,
+                        id: p.id || `oncall-${p.date || 'day'}-${idx}`,
+                        lat,
+                        lon,
+                        phone,
+                        oncall: true,
+                        color: COLORS.oncall,
+                        status_label: translations[currentLang].oncall
+                    }
+                };
+            });
             updateMapSource(currentGeoJSON);
         }
 
         function processAllData(rawData) {
-            currentGeoJSON.features = rawData.map((p) => {
+            currentGeoJSON.features = rawData.map((p, idx) => {
+                const lon = getCoordLon(p);
+                const lat = getCoordLat(p);
+                const phone = p.pharmacy_phone || p.phone || '';
                 const statusLabel = p.oncall
                     ? translations[currentLang].oncall
                     : (p.open ? translations[currentLang].open : translations[currentLang].closed);
@@ -518,9 +650,13 @@
 
                 return {
                     type: 'Feature',
-                    geometry: { type: 'Point', coordinates: [p.lon, p.lat] },
+                    geometry: { type: 'Point', coordinates: [lon, lat] },
                     properties: {
                         ...p,
+                        id: p.id || `all-${idx}`,
+                        lat,
+                        lon,
+                        phone,
                         color,
                         status_label: statusLabel
                     }
@@ -554,14 +690,21 @@
             const content = document.getElementById('sheet-content');
             const lang = translations[currentLang];
             const badgeClass = props.oncall ? 'status-oncall' : (props.open ? 'status-open' : 'status-closed');
+            const locationText = [props.address, props.municipality, props.district].filter(Boolean).join(' • ');
+            const extraText = props.address_extra && String(props.address_extra).trim() !== '0'
+                ? `<p class="extra-note">${props.address_extra}</p>`
+                : '';
+            const showHomeBtn = props.home_phone && props.home_phone !== props.phone;
 
             content.innerHTML = `
                 <div class="pharmacy-card">
                     <h3>${props.name || ''}</h3>
-                    <p>${props.address || props.town || ''}</p>
-                    <span class="status-badge ${badgeClass}">${props.status_label || ''}</span>
+                    <p>${locationText}</p>
+                    ${extraText}
+                    <span class="status-badge ${badgeClass}">${props.status_label || ''}${props.date ? ` • ${props.date}` : ''}</span>
                     <div class="action-row">
                         ${props.phone ? `<a href="tel:${props.phone}" class="action-btn" style="background: #0d9488;">${lang.call}</a>` : ''}
+                        ${showHomeBtn ? `<a href="tel:${props.home_phone}" class="action-btn" style="background: #0f766e;">${lang.home_call}</a>` : ''}
                         <a href="waze://?ll=${props.lat},${props.lon}&navigate=yes" class="action-btn" style="background: #334155;">Waze</a>
                     </div>
                 </div>
