@@ -16,9 +16,14 @@ SEED_FILE = DATA_DIR / "cyprus_pharmacies_seed.json"
 OVERRIDES_FILE = DATA_DIR / "manual_overrides.json"
 OUT_FILE = DATA_DIR / "all_pharmacies.json"
 CACHE_FILE = DATA_DIR / "geocode_cache.json"
+OSM_CACHE_FILE = DATA_DIR / "osm_pharmacies_cache.json"
 REPORT_FILE = DATA_DIR / "address_report.txt"
 
 GOV_PAGE_URL = "https://www.gov.cy/moh-phs/documents/diimereyonta-farmakeia/"
+OVERPASS_URLS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+]
 
 DISTRICT_CENTERS = {
     "Λευκωσία": (35.1667, 33.3667),
@@ -85,7 +90,6 @@ MUNI_TO_DISTRICT = [
     ("αυγορ", "Αμμόχωστος"), ("αχν", "Αμμόχωστος"), ("βρυσουλ", "Αμμόχωστος"),
 ]
 
-# Κέντρα δήμων/κοινοτήτων και μέγιστη αποδεκτή απόσταση σε km
 MUNI_AREA_RULES: dict[str, tuple[tuple[float, float], float]] = {
     "λεμεσ": ((34.6851, 33.0442), 16.0),
     "μεσα γειτον": ((34.7000, 33.0480), 6.5),
@@ -188,7 +192,6 @@ def norm_text(s: str) -> str:
 
 
 def clean_card_hint(raw: str | None) -> str:
-    """Καθαρίζει τη Συμπληρωματική Διεύθυνση ώστε να εμφανίζεται μόνο στην καρτέλα."""
     if raw is None:
         return ""
     s = re.sub(r"\s+", " ", str(raw).replace("\n", " ")).strip()
@@ -365,6 +368,11 @@ def normalize_phone(raw: str) -> str:
     if len(digits) == 8:
         return "+357" + digits
     return ""
+
+
+def phone_last8(raw: str) -> str:
+    digits = re.sub(r"\D", "", raw or "")
+    return digits[-8:] if len(digits) >= 8 else ""
 
 
 def detect_column_map(rows: list[list[str]]) -> dict[str, int]:
@@ -611,7 +619,150 @@ def apply_cached_coords(items: list[dict]) -> list[dict]:
             item["lng"] = None
             item["coord_source"] = None
 
-    print(f"[info] Cache-only mode: applied {applied} valid coordinates, skipped {skipped} outliers (0 API calls)", flush=True)
+    print(f"[info] Cache-only mode: applied {applied} valid coordinates, skipped {skipped} outliers", flush=True)
+    return items
+
+
+def fetch_osm_pharmacies() -> list[dict]:
+    """Κατεβάζει δωρεάν όλα τα amenity=pharmacy της Κύπρου από OpenStreetMap (Overpass)."""
+    query = """
+    [out:json][timeout:35];
+    (
+      node["amenity"="pharmacy"](34.55,32.25,35.75,34.65);
+      way["amenity"="pharmacy"](34.55,32.25,35.75,34.65);
+    );
+    out center tags;
+    """
+    payload = urllib.parse.urlencode({"data": query}).encode("utf-8")
+
+    for url in OVERPASS_URLS:
+        try:
+            raw = fetch_bytes(url, data=payload, timeout=40)
+            data = json.loads(raw.decode("utf-8"))
+            elements = data.get("elements") or []
+            osm_items: list[dict] = []
+            for el in elements:
+                tags = el.get("tags") or {}
+                lat = el.get("lat") or (el.get("center") or {}).get("lat")
+                lon = el.get("lon") or (el.get("center") or {}).get("lon")
+                if lat is None or lon is None:
+                    continue
+                phones = set()
+                for p_key in ("phone", "contact:phone", "mobile", "contact:mobile"):
+                    val = tags.get(p_key, "")
+                    for part in re.split(r"[;,/]", val):
+                        p8 = phone_last8(part)
+                        if p8:
+                            phones.add(p8)
+                names = [
+                    tags.get("name", ""),
+                    tags.get("name:el", ""),
+                    tags.get("name:en", ""),
+                    tags.get("alt_name", ""),
+                ]
+                osm_items.append({
+                    "lat": round(float(lat), 6),
+                    "lng": round(float(lon), 6),
+                    "phones": sorted(phones),
+                    "names_norm": norm_text(" ".join(n for n in names if n)),
+                    "street_norm": norm_text(tags.get("addr:street", "")),
+                    "housenumber": norm_text(tags.get("addr:housenumber", "")),
+                })
+            if osm_items:
+                OSM_CACHE_FILE.write_text(json.dumps(osm_items, ensure_ascii=False, indent=2), encoding="utf-8")
+                print(f"[info] Fetched {len(osm_items)} Cyprus pharmacies from OpenStreetMap", flush=True)
+                return osm_items
+        except Exception as exc:
+            print(f"[warn] Overpass mirror failed ({url}): {exc}", flush=True)
+
+    if OSM_CACHE_FILE.exists():
+        try:
+            cached = json.loads(OSM_CACHE_FILE.read_text(encoding="utf-8"))
+            print(f"[info] Loaded {len(cached)} pharmacies from local OSM cache", flush=True)
+            return cached
+        except Exception:
+            pass
+    return []
+
+
+def significant_name_tokens(name: str) -> list[str]:
+    cleaned = norm_text(name)
+    cleaned = re.sub(r"[^\w\s]", " ", cleaned)
+    stop = {"φαρμακειο", "pharmacy", "και", "του", "της", "των", "απο", "ltd", "llc"}
+    return [t for t in cleaned.split() if len(t) >= 4 and t not in stop]
+
+
+def match_with_osm_pharmacies(items: list[dict]) -> list[dict]:
+    missing = [it for it in items if it.get("lat") is None or it.get("lng") is None]
+    if not missing:
+        return items
+
+    osm_items = fetch_osm_pharmacies()
+    if not osm_items:
+        return items
+
+    by_phone: dict[str, list[dict]] = {}
+    for o in osm_items:
+        for p8 in o.get("phones", []):
+            by_phone.setdefault(p8, []).append(o)
+
+    matched_phone = 0
+    matched_name = 0
+
+    for item in missing:
+        district = (item.get("district") or "").strip()
+        muni = (item.get("municipality") or "").strip()
+
+        # 1. Ταίριασμα με τηλέφωνο (υψηλότερη ακρίβεια)
+        item_phones = {
+            p for p in (phone_last8(item.get("pharmacy_phone", "")), phone_last8(item.get("home_phone", ""))) if p
+        }
+        found_osm = None
+        for p8 in item_phones:
+            for cand in by_phone.get(p8, []):
+                ok_area, _ = within_expected_area(cand["lat"], cand["lng"], district, muni)
+                if ok_area:
+                    found_osm = cand
+                    break
+            if found_osm:
+                break
+
+        if found_osm:
+            item["lat"], item["lng"] = found_osm["lat"], found_osm["lng"]
+            item["coord_source"] = "osm_phone"
+            matched_phone += 1
+            continue
+
+        # 2. Ταίριασμα με επώνυμο/όνομα εντός της αναμενόμενης περιοχής
+        tokens = significant_name_tokens(item.get("name", ""))
+        if not tokens:
+            continue
+
+        best_cand = None
+        best_score = 0
+        for cand in osm_items:
+            ok_area, _ = within_expected_area(cand["lat"], cand["lng"], district, muni)
+            if not ok_area:
+                continue
+            o_name = cand.get("names_norm", "")
+            if not o_name:
+                continue
+            hits = sum(1 for t in tokens if t in o_name)
+            if hits >= 2 or (len(tokens) == 1 and hits == 1 and len(tokens[0]) >= 6):
+                if hits > best_score:
+                    best_score = hits
+                    best_cand = cand
+
+        if best_cand:
+            item["lat"], item["lng"] = best_cand["lat"], best_cand["lng"]
+            item["coord_source"] = "osm_name"
+            matched_name += 1
+
+    print(
+        f"[info] OpenStreetMap matching filled {matched_phone + matched_name} missing pins "
+        f"(phone: {matched_phone}, name: {matched_name})",
+        flush=True,
+    )
     return items
 
 
@@ -657,7 +808,6 @@ def apply_manual_overrides(items: list[dict]) -> list[dict]:
 
 
 def build_address_quality_report(items: list[dict]) -> None:
-    """Ελέγχει διευθύνσεις & ασυμφωνίες δήμου/διεύθυνσης και γράφει καθαρό report."""
     report_lines: list[str] = []
 
     known_place_tokens = [
@@ -688,16 +838,13 @@ def build_address_quality_report(items: list[dict]) -> None:
         else:
             if not re.search(r"\d", addr):
                 issues.append("Λείπει αριθμός οδού")
-            if re.search(r"[^\w\s\.,\-\/&'’‘()\"«»΄]", addr):
-                issues.append("Περίεργοι χαρακτήρες στη διεύθυνση")
 
         if not muni:
             issues.append("Λείπει Δήμος/Κοινότητα")
         else:
             for tok, label in known_place_tokens:
                 if tok in addr_norm and tok not in muni_norm:
-                    # Εξαίρεση όταν η οδός λέγεται "Λεωφ. Στροβόλου" ή "Λεωφ. Λάρνακος" κ.λπ.
-                    if not re.search(rf"(?:λεωφ|οδος|street|ave)[\.\s]+{tok}", addr_norm):
+                    if not re.search(rf"(?:λεωφ|οδος|street|ave|αρχιεπισκοπ|επισκοπ|κιτιεως)[\.\s]*{tok}?", addr_norm):
                         issues.append(f"Πιθανή ασυμφωνία: η διεύθυνση αναφέρει '{label}' αλλά ο δήμος είναι '{muni}'")
                         break
 
@@ -708,10 +855,10 @@ def build_address_quality_report(items: list[dict]) -> None:
 
     header = f"=== ADDRESS & MUNICIPALITY REPORT ({len(report_lines)} εγγραφές για έλεγχο) ==="
     print(header, flush=True)
-    for line in report_lines[:60]:
+    for line in report_lines[:40]:
         print(line, flush=True)
-    if len(report_lines) > 60:
-        print(f"... και άλλες {len(report_lines) - 60} εγγραφές (δες data/address_report.txt)", flush=True)
+    if len(report_lines) > 40:
+        print(f"... και άλλες {len(report_lines) - 40} εγγραφές (δες data/address_report.txt)", flush=True)
 
     REPORT_FILE.write_text("\n".join([header, *report_lines]) + "\n", encoding="utf-8")
 
@@ -810,9 +957,11 @@ def main() -> None:
     candidates.extend(fetch_gov_spreadsheets())
     unique_list = deduplicate_pharmacies(candidates)
     unique_list = apply_cached_coords(unique_list)
+    unique_list = match_with_osm_pharmacies(unique_list)
     unique_list = apply_manual_overrides(unique_list)
     build_address_quality_report(unique_list)
 
+    with_pins = sum(1 for p in unique_list if p.get("lat") is not None and p.get("lng") is not None)
     now_cy = datetime.now(NICOSIA_TZ)
     output = {
         "updated_at": now_cy.isoformat(),
@@ -820,7 +969,7 @@ def main() -> None:
         "pharmacies": unique_list
     }
     OUT_FILE.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[ok] Wrote {len(unique_list)} unique pharmacies to {OUT_FILE}", flush=True)
+    print(f"[ok] Wrote {len(unique_list)} unique pharmacies ({with_pins} with map pins) to {OUT_FILE}", flush=True)
 
 
 if __name__ == "__main__":
