@@ -696,14 +696,16 @@
 
       const el = document.createElement("div");
       el.className = "drag-pin";
+      el.style.zIndex = "9999";
       el.textContent = "✚";
 
       dragMarker = new maplibregl.Marker({ element: el, draggable: true })
         .setLngLat([startLng, startLat])
         .addTo(map);
+      dragMarker.getElement().style.zIndex = "9999";
 
       map.flyTo({ center: [startLng, startLat], zoom: Math.max(map.getZoom(), 16), duration: 400 });
-      document.getElementById("drag-label").textContent = `Σύρε την πινέζα για: ${p.name}`;
+      document.getElementById("drag-label").textContent = `Κάνε κλικ στον χάρτη ή σύρε την πινέζα για: ${p.name}`;
       document.getElementById("drag-banner").classList.add("visible");
     }
 
