@@ -7531,16 +7531,12 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:λεωφ. μακαριου ιιι & ευαγορα παλληκαριδη 6, πολις χρυσοχους, παφος, cyprus": null,
-  "google:βασιλεως στασιοικου, πολις χρυσοχους, παφος, cyprus": null,
-  "google:βασιλεως στασιοικου 1, πολις χρυσοχους, παφος, cyprus": null,
   "google:αρχ. μακαριου γ, 106, γεροσκηπου, παφος, cyprus": {
     "lat": 34.76116,
     "lng": 32.451363,
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:λεωφ. μακαριου ιιι & ευαγορα παλληκαριδη, πολις χρυσοχους, παφος, cyprus": null,
   "google:ακαμαντιδος α, παφος, παφος, cyprus": {
     "lat": 34.786283,
     "lng": 32.422379,
@@ -7553,7 +7549,6 @@
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:λορδου βυρωνος και γλαδστωνος 1 παναγιωτειο μεγαρο, λαρνακα, λαρνακα, cyprus": null,
   "google:ελλαδος, παφος, παφος, cyprus": {
     "lat": 34.765021,
     "lng": 32.450395,
@@ -7614,7 +7609,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:λορδου βυρωνος και γλαδστωνος παναγιωτειο μεγαρο, λαρνακα, λαρνακα, cyprus": null,
   "google:λεωφ. αρτεμιδος, λαρνακα, λαρνακα, cyprus": {
     "lat": 34.899613,
     "lng": 33.630312,
@@ -7645,7 +7639,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:γριβα διγενη 22, οροκλινη, οροκλινη, λαρνακα, cyprus": null,
   "google:αρχ. μακαριου 9, λαρνακα, λαρνακα, cyprus": {
     "lat": 34.918764,
     "lng": 33.636417,
@@ -7670,14 +7663,12 @@
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:ερμου & βασιλεως ευαγορου, λαρνακα, λαρνακα, cyprus": null,
   "google:αθηνων, στροβολος, λευκωσια, cyprus": {
     "lat": 35.136017,
     "lng": 33.349624,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:αρχαγγελου & καληδονιων, εγκωμη, λευκωσια, cyprus": null,
   "google:λεωφ. αθαλασσας 105ε, δασουπολη, λευκωσια, λευκωσια, cyprus": {
     "lat": 35.144503,
     "lng": 33.363429,
@@ -7690,7 +7681,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:αρχαγγελου & καληδονιων 7, εγκωμη, λευκωσια, cyprus": null,
   "google:λεωφ. λαρνακος 114α, αγλαντζια, λευκωσια, cyprus": {
     "lat": 35.15457,
     "lng": 33.39951,
@@ -7733,7 +7723,6 @@
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:γριβα διγενη , οροκλινη, οροκλινη, λαρνακα, cyprus": null,
   "google:28ης οκτωβριου 42α, εγκωμη, λευκωσια, cyprus": {
     "lat": 35.160234,
     "lng": 33.317206,
@@ -7830,8 +7819,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:πλατεια ηρωων αρ.6β, σωτηρα, σωτηρα, αμμοχωστος, cyprus": null,
-  "google:καρυων 95α, αυγορου, αυγορου, αμμοχωστος, cyprus": null,
   "google:σωτηρας 7α, παραλιμνι, αμμοχωστος, cyprus": {
     "lat": 35.033578,
     "lng": 33.9776,
@@ -7892,21 +7879,18 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:αρχ. μακαριου ιιι, μεσα γειτονια, λεμεσος, cyprus": null,
   "google:βασιλεως γεωργιου α' 34, γερμασογεια, λεμεσος, cyprus": {
     "lat": 34.695762,
     "lng": 33.088463,
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:αρχ. μακαριου ιιι 82, μεσα γειτονια, λεμεσος, cyprus": null,
   "google:αγιας φυλαξεως , καψαλος, λεμεσος, λεμεσος, cyprus": {
     "lat": 34.696174,
     "lng": 33.033767,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:βασιλεως γεωργιου α', γερμασογεια, λεμεσος, cyprus": null,
   "google:ανεξαρτησιας 30, λεμεσος, λεμεσος, cyprus": {
     "lat": 34.675794,
     "lng": 33.046278,
@@ -7979,7 +7963,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:λεκορπουζιε 32, νααφι, λεμεσος, λεμεσος, cyprus": null,
   "google:πετρου τσιρου & λεκορπουζιε, λεμεσος, λεμεσος, cyprus": {
     "lat": 34.690163,
     "lng": 33.031881,
@@ -7998,7 +7981,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:λεκορπουζιε , νααφι, λεμεσος, λεμεσος, cyprus": null,
   "google:γρηγορη αυξεντιου δ, μεσα γειτονια, λεμεσος, cyprus": {
     "lat": 34.698156,
     "lng": 33.047989,
@@ -8035,7 +8017,6 @@
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:αρχ. μακαριου iii, 23, χλωρακας, παφος, cyprus": null,
   "google:κινυρα, παφος, παφος, cyprus": {
     "lat": 34.790689,
     "lng": 32.414349,
@@ -8054,7 +8035,6 @@
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:αρχ. μακαριου iii, χλωρακας, παφος, cyprus": null,
   "google:αμαλθειας 2, παφος, παφος, cyprus": {
     "lat": 34.787112,
     "lng": 32.438783,
@@ -8133,7 +8113,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:μακαριου γ' 11, πολις χρυσοχους, παφος, cyprus": null,
   "google:ελευθεριου βενιζελου 91, παφος, παφος, cyprus": {
     "lat": 34.783607,
     "lng": 32.441128,
@@ -8458,14 +8437,12 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:ανεξαρτησιας 11 & επτανησου 1, παφος, παφος, cyprus": null,
   "google:γωνια νικου νικολαιδη και γεωργιου χ. ιωαννιδη, παφος, παφος, cyprus": {
     "lat": 34.762513,
     "lng": 32.429726,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:ανεξαρτησιας & επτανησου, παφος, παφος, cyprus": null,
   "google:αλεξανδρου παπαγου, παφος, παφος, cyprus": {
     "lat": 34.778879,
     "lng": 32.440843,
@@ -8502,7 +8479,6 @@
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:αγιου αντωνιου & λεωφ. ποσειδωνος, κατω παφος, παφος, cyprus": null,
   "google:αριστοτελη σαββα, αναβαργος, παφος, cyprus": {
     "lat": 34.794338,
     "lng": 32.444959,
@@ -8581,7 +8557,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:αρχ. μακαριου ιιι & γρηγ. αυξεντιου 2 ακαμια centre, λαρνακα, λαρνακα, cyprus": null,
   "google:κασταλιας & λαρισσης -, εμπορικο κεντρο παυλημπεη, λαρνακα, λαρνακα, cyprus": {
     "lat": 34.907823,
     "lng": 33.593554,
@@ -8648,7 +8623,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:αρχ. μακαριου ιιι & γρηγ. αυξεντιου ακαμια centre, λαρνακα, λαρνακα, cyprus": null,
   "google:ζακυνθου 24, λαρνακα, λαρνακα, cyprus": {
     "lat": 34.925698,
     "lng": 33.633576,
@@ -8751,7 +8725,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:λεωφ. αρχ. μακαριου ιιι 30, κιτι, κιτι, λαρνακα, cyprus": null,
   "google:ραφαηλ σαντη, λαρνακα, λαρνακα, cyprus": {
     "lat": 34.933531,
     "lng": 33.614455,
@@ -8776,7 +8749,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:λεωφ. αρχ. μακαριου ιιι , κιτι, κιτι, λαρνακα, cyprus": null,
   "google:τασου μιτσοπουλου (πιαλε πασσια) 15, sandy beach a, kat. 4, λαρνακα, λαρνακα, cyprus": {
     "lat": 34.897165,
     "lng": 33.638614,
@@ -8813,7 +8785,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:γριβα διγενη 9, οροκλινη, οροκλινη, λαρνακα, cyprus": null,
   "google:λεωφ. αρχ. μακαριου γ΄ 44, αραδιππου, αραδιππου, λαρνακα, cyprus": {
     "lat": 34.946467,
     "lng": 33.591286,
@@ -8940,7 +8911,6 @@
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:αθηνων , διαμ. κ4- elmenteita complex, οροκλινη, λαρνακα, cyprus": null,
   "google:γιαννου κρανιδιωτη 31-33, λαρνακα, λαρνακα, cyprus": {
     "lat": 34.924234,
     "lng": 33.615741,
@@ -8953,7 +8923,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:αθηνων 1, διαμ. κ4-7 elmenteita complex, οροκλινη, λαρνακα, cyprus": null,
   "google:ερμου 51γ, λαρνακα, λαρνακα, cyprus": {
     "lat": 34.915408,
     "lng": 33.634228,
@@ -9128,15 +9097,12 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:γεωργιου χριστοδουλιδη, λαρνακα, λαρνακα, cyprus": null,
-  "google:διανελλου, λαρνακα, λαρνακα, cyprus": null,
   "google:μετοχιου 34e, λευκωσια, λευκωσια, cyprus": {
     "lat": 35.169053,
     "lng": 33.348525,
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:διανελλου 107, λαρνακα, λαρνακα, cyprus": null,
   "google:κυριακου ματση 5, λειβαδια, λαρνακα, cyprus": {
     "lat": 34.943581,
     "lng": 33.618275,
@@ -9161,7 +9127,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:λεωφ. αρχιεπισκοπου μακαριου γ΄, λακαταμεια, λευκωσια, cyprus": null,
   "google:κυριακου ματση, λειβαδια, λαρνακα, cyprus": {
     "lat": 34.946975,
     "lng": 33.62097,
@@ -9186,7 +9151,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:λεωφορος λαρνακας 75δ, λευκωσια, λευκωσια, cyprus": null,
   "google:λεωφ. αγλαντζιας 48, αγλαντζια, λευκωσια, cyprus": {
     "lat": 35.156993,
     "lng": 33.386854,
@@ -9319,7 +9283,6 @@
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:χαρη γρουτα, λακαταμεια, λευκωσια, cyprus": null,
   "google:ψαρων 3α, εγκωμη, λευκωσια, cyprus": {
     "lat": 35.165112,
     "lng": 33.328975,
@@ -9746,7 +9709,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:λεωφ. νικης β & γ, λευκωσια, λευκωσια, cyprus": null,
   "google:λεωφορος λεμεσου 2, λατσια, λευκωσια, cyprus": {
     "lat": 35.119244,
     "lng": 33.376773,
@@ -9783,7 +9745,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:λεωφ. στροβολου 48, τσερι, τσερι, λευκωσια, cyprus": null,
   "google:σταυρου 41, στροβολος, λευκωσια, cyprus": {
     "lat": 35.136357,
     "lng": 33.352623,
@@ -9796,7 +9757,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:λεωφ. στροβολου , τσερι, τσερι, λευκωσια, cyprus": null,
   "google:αρμενιας 67β, στροβολος, λευκωσια, cyprus": {
     "lat": 35.153756,
     "lng": 33.3652,
@@ -9851,7 +9811,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:λεωφ. τζων κεννεντυ, παλλουριωτισσα, λευκωσια, cyprus": null,
   "google:σταυρου, στροβολος, λευκωσια, cyprus": {
     "lat": 35.134975,
     "lng": 33.358998,
@@ -9966,7 +9925,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:γερμανου πατρων, εγκωμη, λευκωσια, cyprus": null,
   "google:λεωφ. τσεριου 84, στροβολος, λευκωσια, cyprus": {
     "lat": 35.134532,
     "lng": 33.339689,
@@ -9985,7 +9943,6 @@
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:γερμανου πατρων 5, εγκωμη, λευκωσια, cyprus": null,
   "google:λεωφ. τσεριου, στροβολος, λευκωσια, cyprus": {
     "lat": 35.131566,
     "lng": 33.338948,
@@ -10016,7 +9973,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:στροβολου , τσερι, τσερι, λευκωσια, cyprus": null,
   "google:προδρομου 113, στροβολος, λευκωσια, cyprus": {
     "lat": 35.162963,
     "lng": 33.347475,
@@ -10029,7 +9985,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:λεωφ. λαρνακας 24-26, λευκωσια, λευκωσια, cyprus": null,
   "google:αχαιων γ, λευκωσια, λευκωσια, cyprus": {
     "lat": 35.168932,
     "lng": 33.345225,
@@ -10066,7 +10021,6 @@
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:ηνωμενων εθνων & μητερα τερεζα 1α, καλλιθεα, δαλι, λευκωσια, cyprus": null,
   "google:αχαιων 6 γ, λευκωσια, λευκωσια, cyprus": {
     "lat": 35.169111,
     "lng": 33.347035,
@@ -10079,7 +10033,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:στροβολου 13, τσερι, τσερι, λευκωσια, cyprus": null,
   "google:πολυκλειτου, λευκωσια, λευκωσια, cyprus": {
     "lat": 35.169886,
     "lng": 33.372691,
@@ -10098,7 +10051,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:λεωφ.αρχ. μακαριου ιιι 79, λακαταμεια, λευκωσια, cyprus": null,
   "google:λεωφ. αγιου ανδρεου 77, λευκωσια, λευκωσια, cyprus": {
     "lat": 35.17963,
     "lng": 33.383215,
@@ -10111,7 +10063,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:λεωφ.αρχ. μακαριου ιιι, λακαταμεια, λευκωσια, cyprus": null,
   "google:ιφιγενειας , ακροπολη, στροβολος, λευκωσια, cyprus": {
     "lat": 35.153015,
     "lng": 33.365561,
@@ -10202,14 +10153,12 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:πριγκιπα καρολου 16, αγιος δομετιος, λευκωσια, cyprus": null,
   "google:ιπποκρατους 14α, λακαταμεια, λευκωσια, cyprus": {
     "lat": 35.112766,
     "lng": 33.318357,
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:πριγκιπα καρολου, αγιος δομετιος, λευκωσια, cyprus": null,
   "google:λεωφ. αρμενιας 48α, στροβολος, λευκωσια, cyprus": {
     "lat": 35.153052,
     "lng": 33.367209,
@@ -10282,7 +10231,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:αγιου ανδρεα, λευκωσια, λευκωσια, cyprus": null,
   "google:λεωφ.αγιου γεωργιου 124, λακαταμεια, λευκωσια, cyprus": {
     "lat": 35.115041,
     "lng": 33.288042,
@@ -10313,7 +10261,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:αγιου ανδρεα 12, λευκωσια, λευκωσια, cyprus": null,
   "google:28ης οκτωβριου β&γ, εγκωμη, λευκωσια, cyprus": {
     "lat": 35.160989,
     "lng": 33.317208,
@@ -10380,7 +10327,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:αρχ. μακαριου 21 α&β, λευκωσια, λευκωσια, cyprus": null,
   "google:λεωφ. λαρνακος α, αγλαντζια, λευκωσια, cyprus": {
     "lat": 35.157747,
     "lng": 33.393146,
@@ -10459,7 +10405,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:αρχ. μακαριου α&β, λευκωσια, λευκωσια, cyprus": null,
   "google:κωνσταντινουπολεως α, στροβολος, λευκωσια, cyprus": {
     "lat": 35.125836,
     "lng": 33.343852,
@@ -10586,7 +10531,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:οκτωβριου, εγκωμη, λευκωσια, cyprus": null,
   "google:λεωφορο αγιου παυλου 30α, λευκωσια, λευκωσια, cyprus": {
     "lat": 35.1755,
     "lng": 33.343634,
@@ -10725,14 +10669,12 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:γριβα διγενη 64 & βυρωνος, λευκωσια, λευκωσια, cyprus": null,
   "google:αγιου δημητριου, παραλιμνι, αμμοχωστος, cyprus": {
     "lat": 35.046221,
     "lng": 33.982392,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:πετρακη γιαλλουρου 2ε, λιοπετρι, λιοπετρι, αμμοχωστος, cyprus": null,
   "google:φωτη πιττα 20, φρεναρος, φρεναρος, αμμοχωστος, cyprus": {
     "lat": 35.03445,
     "lng": 33.940137,
@@ -10853,7 +10795,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:αχυρωνα , αυγορου, αυγορου, αμμοχωστος, cyprus": null,
   "google:μακαριου γ' 34, σωτηρα, σωτηρα, αμμοχωστος, cyprus": {
     "lat": 35.025704,
     "lng": 33.954889,
@@ -10878,7 +10819,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:αχυρωνα 2, αυγορου, αυγορου, αμμοχωστος, cyprus": null,
   "google:μακαριου γ' , σωτηρα, σωτηρα, αμμοχωστος, cyprus": {
     "lat": 35.026231,
     "lng": 33.954215,
@@ -10897,14 +10837,12 @@
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:καναρη 6, σωτηρα, αμμοχωστος, cyprus": null,
   "google:αρχ. μακαριου γ', φρεναρος, αμμοχωστος, cyprus": {
     "lat": 35.046251,
     "lng": 33.928734,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:καναρη, σωτηρα, αμμοχωστος, cyprus": null,
   "google:νικου ψαρα (σταδιου) 76, παραλιμνι, αμμοχωστος, cyprus": {
     "lat": 35.032432,
     "lng": 33.982011,
@@ -10983,15 +10921,12 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:γεροβουνου 1, ψημολοφου, λευκωσια, cyprus": null,
-  "google:αρχ. μακαριου ιιι 59α, κακοπετρια, λευκωσια, cyprus": null,
   "google:αρχ. μακαριου ιιι & αθηνων 1, κατω δευτερα, λευκωσια, cyprus": {
     "lat": 35.111488,
     "lng": 33.382666,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:γεροβουνου, ψημολοφου, λευκωσια, cyprus": null,
   "google:αγιου ελευθεριου 4α, στροβολος, λευκωσια, cyprus": {
     "lat": 35.136976,
     "lng": 33.31278,
@@ -11046,7 +10981,6 @@
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:αρχ. μακαριου γ΄ 25, κακοπετρια, λευκωσια, cyprus": null,
   "google:αρχ. μακαριου γ΄, ευρυχου, λευκωσια, cyprus": {
     "lat": 35.183879,
     "lng": 33.379312,
@@ -11071,15 +11005,12 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:πολυκαρπου γιωρκατζη αρ., παλαιχωρι, λευκωσια, cyprus": null,
   "google:αρχ. μακαριου γ΄ 66, ευρυχου, λευκωσια, cyprus": {
     "lat": 35.119078,
     "lng": 33.315401,
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:πολυκαρπου γιωρκατζη αρ. 40, παλαιχωρι, λευκωσια, cyprus": null,
-  "google:αρχ. μακαριου γ΄, κακοπετρια, λευκωσια, cyprus": null,
   "google:λεωφ. σπυρου κυπριανου, λευκωσια, λευκωσια, cyprus": {
     "lat": 35.163716,
     "lng": 33.361475,
@@ -11128,7 +11059,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:νικολαου παπαγεωργιου, κατω πυργος, λευκωσια, cyprus": null,
   "google:λεωφ. ακροπολεως, στροβολος, λευκωσια, cyprus": {
     "lat": 35.150512,
     "lng": 33.359846,
@@ -11141,7 +11071,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:νικολαου παπαγεωργιου 165, κατω πυργος, λευκωσια, cyprus": null,
   "google:αρχ. μακαριου ιιι, αναγεια, λευκωσια, cyprus": {
     "lat": 35.17313,
     "lng": 33.378228,
@@ -11154,8 +11083,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:αρχ. μακαριου ιιι, 7, λακαταμεια, λευκωσια, cyprus": null,
-  "google:αρχ. μακαριου ιιι, λακαταμεια, λευκωσια, cyprus": null,
   "google:αρχ. μακαριου ιιι 48, κληρου, λευκωσια, cyprus": {
     "lat": 35.173077,
     "lng": 33.380958,
@@ -11174,7 +11101,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:παπ. παπαγαθαγγελου 5γ, αγια βαρβαρα, λευκωσια, cyprus": null,
   "google:αρχ. μακαριου ιιι 36, αναγεια, λευκωσια, cyprus": {
     "lat": 35.11307,
     "lng": 33.381253,
@@ -11205,7 +11131,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:νικολαου παπαγεωργιου 144, κατω πυργος, λευκωσια, cyprus": null,
   "google:λεωφ. νικης 3, λευκωσια, λευκωσια, cyprus": {
     "lat": 35.160993,
     "lng": 33.358322,
@@ -11230,8 +11155,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:ελευθεριας 2, αστρομαριτης, λευκωσια, cyprus": null,
-  "google:ελευθεριας, αστρομαριτης, λευκωσια, cyprus": null,
   "google:βυζαντιου 37δ, στροβολος, λευκωσια, cyprus": {
     "lat": 35.158865,
     "lng": 33.343038,
@@ -11292,7 +11215,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:λεωφ. αρχαγγελου ε & ζ, στροβολος, λευκωσια, cyprus": null,
   "google:λεωφ. αρχαγγελου 49 ε & ζ, στροβολος, λευκωσια, cyprus": {
     "lat": 35.154056,
     "lng": 33.33102,
@@ -11323,14 +11245,12 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:μακαριου γ', αρεδιου, λευκωσια, cyprus": null,
   "google:λεωφ. ομηρου, λευκωσια, λευκωσια, cyprus": {
     "lat": 35.170102,
     "lng": 33.359159,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:λεωφ.αρχ. μακαριου, πανω δευτερα, λευκωσια, cyprus": null,
   "google:μακαριου γ' 6a, αρεδιου, λευκωσια, cyprus": {
     "lat": 35.175011,
     "lng": 33.383185,
@@ -11355,8 +11275,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:λεωφ. πουλιου & καποτα 24, λευκωσια, λευκωσια, cyprus": null,
-  "google:λεωφ. πουλιου & καποτα, λευκωσια, λευκωσια, cyprus": null,
   "google:ναξου 14γ, λευκωσια, λευκωσια, cyprus": {
     "lat": 35.164285,
     "lng": 33.367528,
@@ -11465,7 +11383,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:αγιας φυλαξεως, λεμεσος, λευκωσια, cyprus": null,
   "google:γιαν σιμπελιους, λεμεσος, λευκωσια, cyprus": {
     "lat": 35.15467,
     "lng": 33.375279,
@@ -11478,49 +11395,36 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:γρ.αυξεντιου & σπ. κυπριανου 6, μεσα γειτονια, λεμεσος, cyprus": null,
-  "google:αγιας φυλαξεως 267, λεμεσος, λευκωσια, cyprus": null,
-  "google:βασιλεως κωνσταντινου 131, λεμεσος, λευκωσια, cyprus": null,
-  "google:γρ.αυξεντιου & σπ. κυπριανου, μεσα γειτονια, λεμεσος, cyprus": null,
   "google:αγιας αναστασιας, πανω πολεμιδια, λεμεσος, cyprus": {
     "lat": 34.702382,
     "lng": 33.001841,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:λεωφ. μακαριου, λεμεσος, λευκωσια, cyprus": null,
-  "google:λεωφ. μακαριου 284, λεμεσος, λευκωσια, cyprus": null,
   "google:λεωφ. γ. νεοφυτου 49, μεσα γειτονια, λεμεσος, cyprus": {
     "lat": 34.696978,
     "lng": 33.05977,
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:αγιας ζωνης, λεμεσος, λευκωσια, cyprus": null,
-  "google:λεωφ. παναγιας ελεουσης 170, τριμικλινη, λευκωσια, cyprus": null,
-  "google:βασιλεως κωνσταντινου, λεμεσος, λευκωσια, cyprus": null,
   "google:λεωφ. γ. νεοφυτου, μεσα γειτονια, λεμεσος, cyprus": {
     "lat": 34.696877,
     "lng": 33.060707,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:αγιας ζωνης 30, λεμεσος, λευκωσια, cyprus": null,
   "google:αρχ. μακαριου γ', κυπερουντα, λευκωσια, cyprus": {
     "lat": 35.183879,
     "lng": 33.379312,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:λεοντιου a' 159, λεμεσος, λευκωσια, cyprus": null,
   "google:αρχ. μακαριου γ' 35, κυπερουντα, λευκωσια, cyprus": {
     "lat": 35.18388,
     "lng": 33.379313,
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:λεωφ. παναγιας ελεουσης, τριμικλινη, λευκωσια, cyprus": null,
-  "google:θεσσαλονικης 72α, λεμεσος, λευκωσια, cyprus": null,
   "google:οδυσσεα γεωργιου 5, τραχωνι, τραχωνι, λεμεσος, cyprus": {
     "lat": 34.675966,
     "lng": 33.019604,
@@ -11539,9 +11443,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:λεωφ. γριβα διγενη, λεμεσος, λευκωσια, cyprus": null,
-  "google:λεοντιου a', λεμεσος, λευκωσια, cyprus": null,
-  "google:δωδεκανησου, λεμεσος, λευκωσια, cyprus": null,
   "google:τζων κενετυ 6γ, λεμεσος, λευκωσια, cyprus": {
     "lat": 35.172156,
     "lng": 33.374592,
@@ -11554,43 +11455,30 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:νικοδημου μυλωνα 34, λεμεσος, λευκωσια, cyprus": null,
-  "google:δωδεκανησου 19, λεμεσος, λευκωσια, cyprus": null,
-  "google:λεωφ. γριβα διγενη 117, λεμεσος, λευκωσια, cyprus": null,
   "google:νικοδημου μυλωνα, λεμεσος, λευκωσια, cyprus": {
     "lat": 35.163749,
     "lng": 33.370446,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:λεωφορος σπυρου κυπριανου 40, λεμεσος, λευκωσια, cyprus": null,
-  "google:κρεμαστης ροδου 19, επισκοπη, επισκοπη, λεμεσος, cyprus": null,
-  "google:αγιας σοφιας 92γ, λεμεσος, λευκωσια, cyprus": null,
-  "google:αρχ. μακαριου ιιι 93γ, μεσα γειτονια, λεμεσος, cyprus": null,
-  "google:κρεμαστης ροδου , επισκοπη, επισκοπη, λεμεσος, cyprus": null,
   "google:σπυρου κυπριανου 11, ακαδημιας complex, γερμασογεια, λεμεσος, cyprus": {
     "lat": 34.70152,
     "lng": 33.076176,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:λεωφορος σπυρου κυπριανου, λεμεσος, λευκωσια, cyprus": null,
-  "google:παφου 50, zavos pavillion tower, λεμεσος, λευκωσια, cyprus": null,
   "google:σπυρου κυπριανου , ακαδημιας complex, γερμασογεια, λεμεσος, cyprus": {
     "lat": 34.703643,
     "lng": 33.081507,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:παφου , zavos pavillion tower, λεμεσος, λευκωσια, cyprus": null,
-  "google:αγιας σοφιας 21, λεμεσος, λευκωσια, cyprus": null,
   "google:μελινας μερκουρη , πολεμιδια, πολεμιδια, λεμεσος, cyprus": {
     "lat": 34.683746,
     "lng": 32.996936,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:αγιας σοφιας, λεμεσος, λευκωσια, cyprus": null,
   "google:μελινας μερκουρη 62, πολεμιδια, πολεμιδια, λεμεσος, cyprus": {
     "lat": 34.681207,
     "lng": 32.996432,
@@ -11621,37 +11509,18 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:βασιλη μιχαηλιδη 13, λεμεσος, λευκωσια, cyprus": null,
-  "google:αρχ. μακαριου ιιι 18α, stamatiou center b, μεσα γειτονια, λεμεσος, cyprus": null,
-  "google:λεωφ. μακαριου γ, αρ. 75, λεμεσος, λευκωσια, cyprus": null,
-  "google:πετρου τσιρου 71γ, λεμεσος, λευκωσια, cyprus": null,
   "google:παφου 2β, ερημη, ερημη, λευκωσια, cyprus": {
     "lat": 35.115658,
     "lng": 33.376525,
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:κωνσταντινου & ευριπιδη 26α, τραχωνι, λεμεσος, cyprus": null,
-  "google:βασιλη μιχαηλιδη, λεμεσος, λευκωσια, cyprus": null,
-  "google:λεωφ. μακαριου γ, αρ., λεμεσος, λευκωσια, cyprus": null,
-  "google:αγιας ζωνης 32α, λεμεσος, λευκωσια, cyprus": null,
-  "google:ομηρου 31, λεμεσος, λευκωσια, cyprus": null,
-  "google:ελλαδος, λεμεσος, λευκωσια, cyprus": null,
-  "google:ελλαδος 168, λεμεσος, λευκωσια, cyprus": null,
-  "google:πετρου τσιρου, λεμεσος, λευκωσια, cyprus": null,
-  "google:πετρου τσιρου 35, λεμεσος, λευκωσια, cyprus": null,
-  "google:γλαδστωνος 131β, λεμεσος, λευκωσια, cyprus": null,
-  "google:ομηρου, λεμεσος, λευκωσια, cyprus": null,
   "google:ευγενιου βουλγαρεως 4, κατω πολεμιδια, λεμεσος, cyprus": {
     "lat": 34.676529,
     "lng": 33.008434,
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:μιλτωνος 66α, λεμεσος, λευκωσια, cyprus": null,
-  "google:φραγκλινου ρουσβελτ 258 β, λεμεσος, λευκωσια, cyprus": null,
-  "google:φραγκλινου ρουσβελτ β, λεμεσος, λευκωσια, cyprus": null,
-  "google:λεωφ. μακαριου 47, λεμεσος, λευκωσια, cyprus": null,
   "google:ευγενιου βουλγαρεως, κατω πολεμιδια, λεμεσος, cyprus": {
     "lat": 34.680602,
     "lng": 33.006728,
@@ -11670,7 +11539,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:γριβα διγενη 66β, λεμεσος, λευκωσια, cyprus": null,
   "google:σπυρου κυπριανου 23β, μεσα γειτονια, λεμεσος, cyprus": {
     "lat": 34.698393,
     "lng": 33.043311,
@@ -11689,8 +11557,6 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:νικου παττιχη – ρουμπενς, λεμεσος, λευκωσια, cyprus": null,
-  "google:νικου παττιχη 2 – ρουμπενς, λεμεσος, λευκωσια, cyprus": null,
   "google:λεωφ. αρχ. μακαριου ιιι, 184, λεμεσος, λευκωσια, cyprus": {
     "lat": 35.17313,
     "lng": 33.378228,
@@ -11703,27 +11569,18 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:δωδεκαννησου 8, λεμεσος, λευκωσια, cyprus": null,
-  "google:1ης απριλιου αρ., λεμεσος, λευκωσια, cyprus": null,
-  "google:1ης απριλιου αρ. 30, λεμεσος, λευκωσια, cyprus": null,
   "google:γεωργιου α‘ 61, γερμασογεια, λεμεσος, cyprus": {
     "lat": 34.693945,
     "lng": 33.083441,
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:λεωφ. φραγκλινου ρουσβελτ 255ε, λεμεσος, λευκωσια, cyprus": null,
   "google:γεωργιου α‘, γερμασογεια, λεμεσος, cyprus": {
     "lat": 34.697504,
     "lng": 33.092841,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:λεωφ. 28ης οκτωβριου 353, λεμεσος, λευκωσια, cyprus": null,
-  "google:28ης οκτωβριου 253α, λεμεσος, λευκωσια, cyprus": null,
-  "google:λεωφ. 28ης οκτωβριου, λεμεσος, λευκωσια, cyprus": null,
-  "google:δωδεκαννησου, λεμεσος, λευκωσια, cyprus": null,
-  "google:αγιας φυλαξεως 202α, λεμεσος, λευκωσια, cyprus": null,
   "google:ρενατου καρτεσιου, αγιος αθανασιος, λεμεσος, cyprus": {
     "lat": 34.707223,
     "lng": 33.048419,
@@ -11754,7 +11611,6 @@
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:16ης ιουνιου 1943, 16, λεμεσος, λευκωσια, cyprus": null,
   "google:αγιας παρασκευης 1, γερμασογεια, λεμεσος, cyprus": {
     "lat": 34.716038,
     "lng": 33.085854,
@@ -11785,18 +11641,12 @@
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:ομηρου , χαλκουτσα, αγιος νικολαος, λευκωσια, cyprus": null,
-  "google:16ης ιουνιου, λεμεσος, λευκωσια, cyprus": null,
-  "google:λεωφ. αρχ. μακαριου ιιι 8, μεσα γειτονια, λεμεσος, cyprus": null,
   "google:βασ. γεωργιου α' , julia court, γερμασογεια, λεμεσος, cyprus": {
     "lat": 34.697776,
     "lng": 33.08854,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:ομηρου 63, χαλκουτσα, αγιος νικολαος, λευκωσια, cyprus": null,
-  "google:λεωφ. αρχ. μακαριου ιιι, μεσα γειτονια, λεμεσος, cyprus": null,
-  "google:σπυρου κυπριανου, λεμεσος, λευκωσια, cyprus": null,
   "google:σπυρ. κυπριανου & βασ. κωνσταντινου 84, λεμεσος, λευκωσια, cyprus": {
     "lat": 35.122372,
     "lng": 33.341222,
@@ -11815,7 +11665,6 @@
     "provider": "google",
     "precision": "ROOFTOP"
   },
-  "google:σπυρου κυπριανου 9, λεμεσος, λευκωσια, cyprus": null,
   "google:παναγιας ευαγγελιστριας 107, κατω πολεμιδια, λεμεσος, cyprus": {
     "lat": 34.693087,
     "lng": 32.999572,
@@ -11828,21 +11677,1281 @@
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:ελευθεριας 24, παλωδια, λευκωσια, cyprus": null,
   "google:ζωοδοχου πηγης 2, μονιατης, λευκωσια, cyprus": {
     "lat": 35.149052,
     "lng": 33.400127,
     "provider": "google",
     "precision": "GEOMETRIC_CENTER"
   },
-  "google:ζωοδοχου πηγης, μονιατης, λευκωσια, cyprus": null,
-  "google:μιχαηλ γιωργαλλα 11γ, παρεκκλησια, λεμεσος, cyprus": null,
-  "google:λεωφ. αμαθουντος 100, αγιος τυχωνας, αγιος τυχωνας, λευκωσια, cyprus": null,
   "google:σπυρου κυπριανου 55β, κατω πολεμιδια, λεμεσος, cyprus": {
     "lat": 34.682646,
     "lng": 33.01264,
     "provider": "google",
     "precision": "RANGE_INTERPOLATED"
   },
-  "google:λεωφ. αμαθουντος , αγιος τυχωνας, αγιος τυχωνας, λευκωσια, cyprus": null
+  "google:λεωφ. μακαριου ιιι & ευαγορα παλληκαριδη 6, πολις χρυσοχους, παφος, cyprus": null,
+  "google:λεωφ. μακαριου ιιι & ευαγορα παλληκαριδη, πολις χρυσοχους, παφος, cyprus": null,
+  "google:γριβα διγενη , οροκλινη, οροκλινη, λαρνακα, cyprus": {
+    "lat": 34.921847,
+    "lng": 33.613753,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:βασιλεως στασιοικου 1, πολις χρυσοχους, παφος, cyprus": null,
+  "google:βασιλεως στασιοικου, πολις χρυσοχους, παφος, cyprus": null,
+  "google:γριβα διγενη 22, οροκλινη, οροκλινη, λαρνακα, cyprus": {
+    "lat": 34.918392,
+    "lng": 33.620069,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:λορδου βυρωνος και γλαδστωνος 1 παναγιωτειο μεγαρο, λαρνακα, λαρνακα, cyprus": {
+    "lat": 35.169816,
+    "lng": 33.353524,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:λορδου βυρωνος και γλαδστωνος παναγιωτειο μεγαρο, λαρνακα, λαρνακα, cyprus": {
+    "lat": 35.17109,
+    "lng": 33.354771,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αρχαγγελου & καληδονιων, εγκωμη, λευκωσια, cyprus": {
+    "lat": 35.118966,
+    "lng": 33.380254,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αρχαγγελου & καληδονιων 7, εγκωμη, λευκωσια, cyprus": {
+    "lat": 35.118966,
+    "lng": 33.380254,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:πλατεια ηρωων αρ.6β, σωτηρα, σωτηρα, αμμοχωστος, cyprus": null,
+  "google:καρυων 95α, αυγορου, αυγορου, αμμοχωστος, cyprus": null,
+  "google:αρχ. μακαριου ιιι, μεσα γειτονια, λεμεσος, cyprus": {
+    "lat": 34.758783,
+    "lng": 32.992906,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αρχ. μακαριου ιιι 82, μεσα γειτονια, λεμεσος, cyprus": null,
+  "google:λεκορπουζιε 32, νααφι, λεμεσος, λεμεσος, cyprus": null,
+  "google:λεκορπουζιε , νααφι, λεμεσος, λεμεσος, cyprus": null,
+  "google:αρχ. μακαριου iii, χλωρακας, παφος, cyprus": null,
+  "google:αρχ. μακαριου iii, 23, χλωρακας, παφος, cyprus": null,
+  "google:ανεξαρτησιας 11 & επτανησου 1, παφος, παφος, cyprus": null,
+  "google:αρχ. μακαριου ιιι & γρηγ. αυξεντιου ακαμια centre, λαρνακα, λαρνακα, cyprus": {
+    "lat": 35.111488,
+    "lng": 33.382666,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αρχ. μακαριου ιιι & γρηγ. αυξεντιου 2 ακαμια centre, λαρνακα, λαρνακα, cyprus": {
+    "lat": 35.111488,
+    "lng": 33.382666,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:ανεξαρτησιας & επτανησου, παφος, παφος, cyprus": null,
+  "google:μακαριου γ' 11, πολις χρυσοχους, παφος, cyprus": null,
+  "google:αγιου αντωνιου & λεωφ. ποσειδωνος, κατω παφος, παφος, cyprus": null,
+  "google:λεωφ. αρχ. μακαριου ιιι 30, κιτι, κιτι, λαρνακα, cyprus": {
+    "lat": 34.804937,
+    "lng": 33.491354,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφ. αρχ. μακαριου ιιι , κιτι, κιτι, λαρνακα, cyprus": {
+    "lat": 34.804937,
+    "lng": 33.491354,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:διανελλου 107, λαρνακα, λαρνακα, cyprus": null,
+  "google:αθηνων , διαμ. κ4- elmenteita complex, οροκλινη, λαρνακα, cyprus": null,
+  "google:αθηνων 1, διαμ. κ4-7 elmenteita complex, οροκλινη, λαρνακα, cyprus": null,
+  "google:γριβα διγενη 9, οροκλινη, οροκλινη, λαρνακα, cyprus": {
+    "lat": 35.017331,
+    "lng": 33.744259,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:διανελλου, λαρνακα, λαρνακα, cyprus": {
+    "lat": 35.156834,
+    "lng": 33.373127,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:λεωφορος λαρνακας 75δ, λευκωσια, λευκωσια, cyprus": null,
+  "google:λεωφ. στροβολου 48, τσερι, τσερι, λευκωσια, cyprus": {
+    "lat": 35.14787,
+    "lng": 33.345563,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:λεωφ. στροβολου , τσερι, τσερι, λευκωσια, cyprus": {
+    "lat": 35.13834,
+    "lng": 33.334059,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:στροβολου , τσερι, τσερι, λευκωσια, cyprus": {
+    "lat": 35.138399,
+    "lng": 33.333958,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:γερμανου πατρων, εγκωμη, λευκωσια, cyprus": {
+    "lat": 35.110305,
+    "lng": 33.37466,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφ. λαρνακας 24-26, λευκωσια, λευκωσια, cyprus": null,
+  "google:γερμανου πατρων 5, εγκωμη, λευκωσια, cyprus": {
+    "lat": 35.110273,
+    "lng": 33.374662,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:στροβολου 13, τσερι, τσερι, λευκωσια, cyprus": {
+    "lat": 35.151153,
+    "lng": 33.347338,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:ηνωμενων εθνων & μητερα τερεζα 1α, καλλιθεα, δαλι, λευκωσια, cyprus": null,
+  "google:πριγκιπα καρολου 16, αγιος δομετιος, λευκωσια, cyprus": null,
+  "google:πριγκιπα καρολου, αγιος δομετιος, λευκωσια, cyprus": null,
+  "google:αγιου ανδρεα, λευκωσια, λευκωσια, cyprus": null,
+  "google:λεωφ.αρχ. μακαριου ιιι 79, λακαταμεια, λευκωσια, cyprus": {
+    "lat": 35.110808,
+    "lng": 33.383511,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:λεωφ.αρχ. μακαριου ιιι, λακαταμεια, λευκωσια, cyprus": {
+    "lat": 35.17313,
+    "lng": 33.378228,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αρχ. μακαριου α&β, λευκωσια, λευκωσια, cyprus": null,
+  "google:αρχ. μακαριου 21 α&β, λευκωσια, λευκωσια, cyprus": null,
+  "google:γριβα διγενη 64 & βυρωνος, λευκωσια, λευκωσια, cyprus": null,
+  "google:αχυρωνα 2, αυγορου, αυγορου, αμμοχωστος, cyprus": null,
+  "google:αχυρωνα , αυγορου, αυγορου, αμμοχωστος, cyprus": null,
+  "google:καναρη, σωτηρα, αμμοχωστος, cyprus": null,
+  "google:καναρη 6, σωτηρα, αμμοχωστος, cyprus": null,
+  "google:πετρακη γιαλλουρου 2ε, λιοπετρι, λιοπετρι, αμμοχωστος, cyprus": null,
+  "google:αγιου ανδρεα 12, λευκωσια, λευκωσια, cyprus": null,
+  "google:αρχ. μακαριου ιιι 59α, κακοπετρια, λευκωσια, cyprus": null,
+  "google:γεροβουνου, ψημολοφου, λευκωσια, cyprus": null,
+  "google:γεροβουνου 1, ψημολοφου, λευκωσια, cyprus": null,
+  "google:αρχ. μακαριου γ΄ 25, κακοπετρια, λευκωσια, cyprus": null,
+  "google:αρχ. μακαριου γ΄, κακοπετρια, λευκωσια, cyprus": null,
+  "google:πολυκαρπου γιωρκατζη αρ., παλαιχωρι, λευκωσια, cyprus": {
+    "lat": 34.925567,
+    "lng": 33.096848,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:πολυκαρπου γιωρκατζη αρ. 40, παλαιχωρι, λευκωσια, cyprus": {
+    "lat": 34.925567,
+    "lng": 33.096848,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:νικολαου παπαγεωργιου, κατω πυργος, λευκωσια, cyprus": null,
+  "google:νικολαου παπαγεωργιου 165, κατω πυργος, λευκωσια, cyprus": null,
+  "google:αρχ. μακαριου ιιι, λακαταμεια, λευκωσια, cyprus": {
+    "lat": 35.17313,
+    "lng": 33.378228,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:νικολαου παπαγεωργιου 144, κατω πυργος, λευκωσια, cyprus": null,
+  "google:αρχ. μακαριου ιιι, 7, λακαταμεια, λευκωσια, cyprus": {
+    "lat": 35.115965,
+    "lng": 33.37916,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:παπ. παπαγαθαγγελου 5γ, αγια βαρβαρα, λευκωσια, cyprus": null,
+  "google:λεωφ. πουλιου & καποτα 24, λευκωσια, λευκωσια, cyprus": null,
+  "google:λεωφ. πουλιου & καποτα, λευκωσια, λευκωσια, cyprus": null,
+  "google:ελευθεριας 2, αστρομαριτης, λευκωσια, cyprus": {
+    "lat": 35.13686,
+    "lng": 33.038672,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:ελευθεριας, αστρομαριτης, λευκωσια, cyprus": {
+    "lat": 35.136765,
+    "lng": 33.039188,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αγιας φυλαξεως 267, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας φυλαξεως, λεμεσος, λευκωσια, cyprus": null,
+  "google:γρ.αυξεντιου & σπ. κυπριανου 6, μεσα γειτονια, λεμεσος, cyprus": null,
+  "google:γρ.αυξεντιου & σπ. κυπριανου, μεσα γειτονια, λεμεσος, cyprus": null,
+  "google:βασιλεως κωνσταντινου, λεμεσος, λευκωσια, cyprus": null,
+  "google:βασιλεως κωνσταντινου 131, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. μακαριου 284, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. μακαριου, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας ζωνης 30, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. παναγιας ελεουσης 170, τριμικλινη, λευκωσια, cyprus": null,
+  "google:λεωφ. παναγιας ελεουσης, τριμικλινη, λευκωσια, cyprus": null,
+  "google:λεοντιου a' 159, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας ζωνης, λεμεσος, λευκωσια, cyprus": null,
+  "google:θεσσαλονικης 72α, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεοντιου a', λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. γριβα διγενη 117, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. γριβα διγενη, λεμεσος, λευκωσια, cyprus": null,
+  "google:δωδεκανησου, λεμεσος, λευκωσια, cyprus": null,
+  "google:δωδεκανησου 19, λεμεσος, λευκωσια, cyprus": null,
+  "google:νικοδημου μυλωνα 34, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας σοφιας 92γ, λεμεσος, λευκωσια, cyprus": null,
+  "google:αρχ. μακαριου ιιι 93γ, μεσα γειτονια, λεμεσος, cyprus": null,
+  "google:λεωφορος σπυρου κυπριανου, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφορος σπυρου κυπριανου 40, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ.αμαθουντας 104, αγιος τυχωνας, λεμεσος, cyprus": {
+    "lat": 34.711342,
+    "lng": 33.143745,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:κρεμαστης ροδου , επισκοπη, επισκοπη, λεμεσος, cyprus": null,
+  "google:λεωφ.αμαθουντας, αγιος τυχωνας, λεμεσος, cyprus": {
+    "lat": 34.708202,
+    "lng": 33.123443,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:παφου , zavos pavillion tower, λεμεσος, λευκωσια, cyprus": null,
+  "google:παφου 50, zavos pavillion tower, λεμεσος, λευκωσια, cyprus": null,
+  "google:κρεμαστης ροδου 19, επισκοπη, επισκοπη, λεμεσος, cyprus": null,
+  "google:αγιας σοφιας, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας σοφιας 21, λεμεσος, λευκωσια, cyprus": null,
+  "google:κωνσταντινου & ευριπιδη 26α, τραχωνι, λεμεσος, cyprus": null,
+  "google:αρχ. μακαριου ιιι 18α, stamatiou center b, μεσα γειτονια, λεμεσος, cyprus": {
+    "lat": 34.758783,
+    "lng": 32.992906,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:βασιλη μιχαηλιδη 13, λεμεσος, λευκωσια, cyprus": null,
+  "google:βασιλη μιχαηλιδη, λεμεσος, λευκωσια, cyprus": null,
+  "google:πετρου τσιρου 71γ, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. μακαριου γ, αρ., λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. μακαριου γ, αρ. 75, λεμεσος, λευκωσια, cyprus": null,
+  "google:γλαδστωνος 131β, λεμεσος, λευκωσια, cyprus": null,
+  "google:ομηρου 31, λεμεσος, λευκωσια, cyprus": null,
+  "google:ομηρου, λεμεσος, λευκωσια, cyprus": null,
+  "google:ελλαδος, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας ζωνης 32α, λεμεσος, λευκωσια, cyprus": null,
+  "google:ελλαδος 168, λεμεσος, λευκωσια, cyprus": null,
+  "google:πετρου τσιρου, λεμεσος, λευκωσια, cyprus": null,
+  "google:πετρου τσιρου 35, λεμεσος, λευκωσια, cyprus": null,
+  "google:μιλτωνος 66α, λεμεσος, λευκωσια, cyprus": null,
+  "google:φραγκλινου ρουσβελτ 258 β, λεμεσος, λευκωσια, cyprus": null,
+  "google:φραγκλινου ρουσβελτ β, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. μακαριου 47, λεμεσος, λευκωσια, cyprus": {
+    "lat": 34.954314,
+    "lng": 33.625627,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:γριβα διγενη 66β, λεμεσος, λευκωσια, cyprus": null,
+  "google:δωδεκαννησου, λεμεσος, λευκωσια, cyprus": null,
+  "google:νικου παττιχη 2 – ρουμπενς, λεμεσος, λευκωσια, cyprus": null,
+  "google:νικου παττιχη – ρουμπενς, λεμεσος, λευκωσια, cyprus": null,
+  "google:δωδεκαννησου 8, λεμεσος, λευκωσια, cyprus": null,
+  "google:1ης απριλιου αρ. 30, λεμεσος, λευκωσια, cyprus": null,
+  "google:1ης απριλιου αρ., λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. φραγκλινου ρουσβελτ 255ε, λεμεσος, λευκωσια, cyprus": null,
+  "google:28ης οκτωβριου 253α, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας φυλαξεως 202α, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. 28ης οκτωβριου 353, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. 28ης οκτωβριου, λεμεσος, λευκωσια, cyprus": null,
+  "google:16ης ιουνιου, λεμεσος, λευκωσια, cyprus": null,
+  "google:16ης ιουνιου 1943, 16, λεμεσος, λευκωσια, cyprus": null,
+  "google:ομηρου 63, χαλκουτσα, αγιος νικολαος, λεμεσος, cyprus": {
+    "lat": 34.693719,
+    "lng": 33.051496,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:λεωφ. αρχ. μακαριου ιιι 8, μεσα γειτονια, λεμεσος, cyprus": {
+    "lat": 34.758783,
+    "lng": 32.992906,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφ. αρχ. μακαριου ιιι, μεσα γειτονια, λεμεσος, cyprus": {
+    "lat": 34.758783,
+    "lng": 32.992906,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:ελευθεριας 24, παλωδια, λευκωσια, cyprus": null,
+  "google:σπυρου κυπριανου, λεμεσος, λευκωσια, cyprus": null,
+  "google:ομηρου , χαλκουτσα, αγιος νικολαος, λεμεσος, cyprus": {
+    "lat": 34.691376,
+    "lng": 33.053232,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:ζωοδοχου πηγης 2, μονιατης, λεμεσος, cyprus": {
+    "lat": 34.8665,
+    "lng": 32.915623,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:ζωοδοχου πηγης, μονιατης, λεμεσος, cyprus": {
+    "lat": 34.8665,
+    "lng": 32.915623,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:λεωφορος αμαθουντος, αγιος τυχωνας, λεμεσος, cyprus": {
+    "lat": 34.708202,
+    "lng": 33.123443,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:μιχαηλ γιωργαλλα 11γ, παρεκκλησια, λεμεσος, cyprus": {
+    "lat": 34.690936,
+    "lng": 33.04581,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:λεωφ. αμαθουντος , αγιος τυχωνας, αγιος τυχωνας, λεμεσος, cyprus": {
+    "lat": 34.708202,
+    "lng": 33.123443,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφορος αμαθουντος 112, αγιος τυχωνας, λεμεσος, cyprus": {
+    "lat": 34.710511,
+    "lng": 33.129527,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:λεωφ. αμαθουντος 100, αγιος τυχωνας, αγιος τυχωνας, λεμεσος, cyprus": {
+    "lat": 34.708516,
+    "lng": 33.125033,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:παφου, ερημη, λευκωσια, cyprus": {
+    "lat": 35.175032,
+    "lng": 33.359833,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:παφου 13, ερημη, λευκωσια, cyprus": null,
+  "google:γεωργιου νεοφυτου 23, μεσα γειτονια, λεμεσος, cyprus": {
+    "lat": 34.695623,
+    "lng": 33.063954,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:γρηγορη αυξεντιου 5, μεσα γειτονια, λεμεσος, cyprus": {
+    "lat": 34.681663,
+    "lng": 33.035461,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:γρηγορη αυξεντιου, μεσα γειτονια, λεμεσος, cyprus": {
+    "lat": 34.698156,
+    "lng": 33.047989,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:γεωργιου νεοφυτου, μεσα γειτονια, λεμεσος, cyprus": {
+    "lat": 34.696877,
+    "lng": 33.060707,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφ. αμαθουντος 2, μουτταγιακα, λευκωσια, cyprus": null,
+  "google:σπυρου κυπριανου 9, λεμεσος, λευκωσια, cyprus": {
+    "lat": 35.163572,
+    "lng": 33.360749,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:λεωφ. αμαθουντος, μουτταγιακα, λευκωσια, cyprus": {
+    "lat": 35.183119,
+    "lng": 33.344842,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αγιων σαραντα 2, αμαθουντα, παρεκκλησια, λεμεσος, cyprus": null,
+  "google:αγιων σαραντα , αμαθουντα, παρεκκλησια, λεμεσος, cyprus": null,
+  "google:θεσσαλονικης & επικουρου 1, λεμεσος, λευκωσια, cyprus": null,
+  "google:θεσσαλονικης & επικουρου, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας φυλαξεως 145, λεμεσος, λευκωσια, cyprus": null,
+  "google:χαραλαμπου ευαγορου 37, αγιος αθανασιος, λεμεσος, cyprus": {
+    "lat": 34.713728,
+    "lng": 33.065602,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:χαραλαμπου ευαγορου, αγιος αθανασιος, λεμεσος, cyprus": {
+    "lat": 34.71905,
+    "lng": 33.066703,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφ. κολωνακιου 43, αγιος αθανασιος, λεμεσος, cyprus": {
+    "lat": 34.699694,
+    "lng": 33.074565,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:λεωφ. κολωνακιου, αγιος αθανασιος, λεμεσος, cyprus": {
+    "lat": 34.697176,
+    "lng": 33.070369,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:μιλτωνος 93, ζακακι, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. μακαριου ιιι, λεμεσος, λευκωσια, cyprus": null,
+  "google:μιλτωνος , ζακακι, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. μακαριου ιιι 135, λεμεσος, λευκωσια, cyprus": null,
+  "google:σπυρου κυπριανου 15, γερμασογεια, λεμεσος, cyprus": {
+    "lat": 34.701566,
+    "lng": 33.076769,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:αρχιεπισκοπου μακαριου γ', 39, μεσα γειτονια, λεμεσος, cyprus": {
+    "lat": 34.698527,
+    "lng": 33.045584,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:αρχιεπισκοπου μακαριου γ', μεσα γειτονια, λεμεσος, cyprus": {
+    "lat": 34.701553,
+    "lng": 33.04651,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:σπυρου κυπριανου, γερμασογεια, λεμεσος, cyprus": {
+    "lat": 34.703643,
+    "lng": 33.081507,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:θεσσαλονικης, λεμεσος, λευκωσια, cyprus": {
+    "lat": 35.171524,
+    "lng": 33.376937,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:θεσσαλονικης 36, λεμεσος, λευκωσια, cyprus": null,
+  "google:γεωργιου αβερωφ, λεμεσος, λευκωσια, cyprus": null,
+  "google:γεωργιου αβερωφ 26, λεμεσος, λευκωσια, cyprus": null,
+  "google:μιλτωνος 27, λεμεσος, λευκωσια, cyprus": null,
+  "google:υψωνας, ηλια κανναουρου 32, υψωνας, λεμεσος, cyprus": {
+    "lat": 34.68257,
+    "lng": 32.968165,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:μιλτωνος, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. γριβα διγενη 3β, μεγαρο πανιγιδη, λεμεσος, λευκωσια, cyprus": {
+    "lat": 35.163222,
+    "lng": 33.356164,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:υψωνας, ηλια κανναουρου, υψωνας, λεμεσος, cyprus": {
+    "lat": 34.682346,
+    "lng": 32.969968,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αγιας ζωνης 62δ, μεσα γειτονια, λεμεσος, cyprus": {
+    "lat": 34.698014,
+    "lng": 33.045283,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:λεωφ. μακαριου ιιι 228, λεμεσος, λευκωσια, cyprus": null,
+  "google:χριστακη κρανου 5, γερμασογεια, λεμεσος, cyprus": {
+    "lat": 34.696978,
+    "lng": 33.088329,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:28ης οκτωβριου 367, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. γριβα διγενη 19, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ.ομονοιας 54β, λεμεσος, λευκωσια, cyprus": null,
+  "google:28ης οκτωβριου, λεμεσος, λευκωσια, cyprus": null,
+  "google:σπυρου κυπριανου 58 (κολωνακιου), γερμασογεια, λεμεσος, cyprus": {
+    "lat": 34.70315,
+    "lng": 33.081214,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:λεωφορος σπυρου κυπριανου 69, verginia court, μεσα γειτονια, λεμεσος, cyprus": {
+    "lat": 34.698608,
+    "lng": 33.050345,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:σπυρου κυπριανου (κολωνακιου), γερμασογεια, λεμεσος, cyprus": {
+    "lat": 34.703643,
+    "lng": 33.081507,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:γριβα διγενη 2, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας φυλαξεως 236, λεμεσος, λευκωσια, cyprus": null,
+  "google:δεσποινας και νικου παττιχη 116δ, λεμεσος, λευκωσια, cyprus": null,
+  "google:γριβα διγενη, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφορος σπυρου κυπριανου , verginia court, μεσα γειτονια, λεμεσος, cyprus": {
+    "lat": 34.698376,
+    "lng": 33.049838,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:γλαδστωνος 116, λεμεσος, λευκωσια, cyprus": null,
+  "google:γλαδστωνος, λεμεσος, λευκωσια, cyprus": null,
+  "google:χαραλαμπους ευαγορου 1β, αγιος αθανασιος, λεμεσος, cyprus": {
+    "lat": 34.71119,
+    "lng": 33.059891,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:παφου, κατω πολεμιδια, λεμεσος, cyprus": {
+    "lat": 34.677055,
+    "lng": 32.99888,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:βασιλεως παυλου, λεμεσος, λευκωσια, cyprus": null,
+  "google:βασιλεως παυλου 53, λεμεσος, λευκωσια, cyprus": null,
+  "google:γεωργιου α' 99, γερμασογεια, λεμεσος, cyprus": {
+    "lat": 34.699146,
+    "lng": 33.097179,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:παφου 92, κατω πολεμιδια, λεμεσος, cyprus": {
+    "lat": 34.676255,
+    "lng": 33.007186,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:γεωργιου α', γερμασογεια, λεμεσος, cyprus": {
+    "lat": 34.697504,
+    "lng": 33.092841,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:φραγκλινου ρουσβελτ 82α, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας φυλαξεως 104α, λεμεσος, λευκωσια, cyprus": null,
+  "google:αριαδνης , μουτταγιακα, μουτταγιακα, λευκωσια, cyprus": null,
+  "google:αγιας φυλαξεως 225, λεμεσος, λευκωσια, cyprus": null,
+  "google:τροοδους, σουνι-ζανατζια, λευκωσια, cyprus": null,
+  "google:τροοδους 99, σουνι-ζανατζια, λευκωσια, cyprus": null,
+  "google:αριαδνης 7, μουτταγιακα, μουτταγιακα, λευκωσια, cyprus": null,
+  "google:σπυρου κυπριανου 76, γερμασογεια, λεμεσος, cyprus": {
+    "lat": 34.70466,
+    "lng": 33.083675,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:γεωργιου α΄, γερμασογεια, λεμεσος, cyprus": {
+    "lat": 34.697504,
+    "lng": 33.092841,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:νικου παττιχη, λεμεσος, λευκωσια, cyprus": null,
+  "google:νικου παττιχη 97, λεμεσος, λευκωσια, cyprus": null,
+  "google:θεοδωρου ποταμιανου, κατω πολεμιδια, λεμεσος, cyprus": {
+    "lat": 34.687382,
+    "lng": 33.012069,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:γεωργιου α΄ 83, γερμασογεια, λεμεσος, cyprus": {
+    "lat": 34.696296,
+    "lng": 33.08882,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:θεοδωρου ποταμιανου 52, κατω πολεμιδια, λεμεσος, cyprus": {
+    "lat": 34.688641,
+    "lng": 33.010257,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:ν. παττιχη, λεμεσος, λευκωσια, cyprus": null,
+  "google:ν. παττιχη 121, λεμεσος, λευκωσια, cyprus": null,
+  "google:γριβα διγενη β&γ, νεαπολη, λεμεσος, λευκωσια, cyprus": {
+    "lat": 35.162392,
+    "lng": 33.336373,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αγιας φυλαξεως 15, λεμεσος, λευκωσια, cyprus": null,
+  "google:γριβα διγενη 145 β&γ, νεαπολη, λεμεσος, λευκωσια, cyprus": null,
+  "google:γρηγορη αυξεντιου 96, παρεκκλησια, λεμεσος, cyprus": {
+    "lat": 34.74495,
+    "lng": 33.155756,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:γρηγορη αυξεντιου, παρεκκλησια, λεμεσος, cyprus": {
+    "lat": 34.753971,
+    "lng": 33.161499,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:ιωαννη πολεμη 29β, λεμεσος, λευκωσια, cyprus": null,
+  "google:γρηγορη αυξεντιου 58, πανω πολεμιδια, λεμεσος, cyprus": {
+    "lat": 34.703708,
+    "lng": 32.988524,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:αγιας φυλαξεως 84, λεμεσος, λευκωσια, cyprus": null,
+  "google:γρηγορη αυξεντιου, πανω πολεμιδια, λεμεσος, cyprus": {
+    "lat": 34.703451,
+    "lng": 32.988503,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφορος ομονοιας α, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφορος ομονοιας 68 α, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιων ρηγινου & ορεστη 45, φασουλα, λευκωσια, cyprus": null,
+  "google:ρηγα φεραιου 8, \"libra chambers\", λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιων ρηγινου & ορεστη, φασουλα, λευκωσια, cyprus": null,
+  "google:φραγκλινου ρουσβελτ 272, λεμεσος, λευκωσια, cyprus": null,
+  "google:ρηγα φεραιου , \"libra chambers\", λεμεσος, λευκωσια, cyprus": null,
+  "google:φραγκλινου ρουσβελτ, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. ομονοιας 37, λεμεσος, λευκωσια, cyprus": null,
+  "google:γκροπιους & βασ. κων/νου α', λεμεσος, λευκωσια, cyprus": null,
+  "google:γκροπιους & βασ. κων/νου α' 56, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. ομονοιας, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. μακαριου γ΄, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. μακαριου γ’, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. μακαριου γ΄ 48, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. μακαριου γ’ 98, λεμεσος, λευκωσια, cyprus": null,
+  "google:γλαδστωνος 88, λεμεσος, λευκωσια, cyprus": null,
+  "google:μιχαηλ ζαβου 102, λεμεσος, λευκωσια, cyprus": null,
+  "google:μιχαηλ ζαβου, λεμεσος, λευκωσια, cyprus": null,
+  "google:αθηνων 31, λεμεσος, λευκωσια, cyprus": null,
+  "google:αθηνων, λεμεσος, λευκωσια, cyprus": {
+    "lat": 35.170946,
+    "lng": 33.36687,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:νικου παττιχη,50, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας φυλαξεως 56, λεμεσος, λευκωσια, cyprus": null,
+  "google:ευγενιου βουλγαρεως 35α, κατω πολεμιδια, λεμεσος, cyprus": {
+    "lat": 34.680427,
+    "lng": 33.006625,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:παφου, λεμεσος, λευκωσια, cyprus": {
+    "lat": 35.175032,
+    "lng": 33.359833,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:παφου 5, λεμεσος, λευκωσια, cyprus": null,
+  "google:απ. βαρναβα 37, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. γριβα διγενη 7, λεμεσος, λευκωσια, cyprus": {
+    "lat": 35.1677,
+    "lng": 33.373043,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:απ. βαρναβα, λεμεσος, λευκωσια, cyprus": null,
+  "google:βασιλεως κωνσταντινου α΄ 29β, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. μακαριου γ' 225, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. μακαριου γ', λεμεσος, λευκωσια, cyprus": null,
+  "google:μισιαουλη & καβαζογλου, λεμεσος, λευκωσια, cyprus": null,
+  "google:μισιαουλη & καβαζογλου 76, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας φυλαξεως 154, λεμεσος, λευκωσια, cyprus": null,
+  "google:γριβα διγενη 93, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας ζωνης 23β, λεμεσος, λευκωσια, cyprus": null,
+  "google:παν. αναγνωστοπουλου 43, κατω πολεμιδια, λεμεσος, cyprus": {
+    "lat": 34.710571,
+    "lng": 33.034601,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:παν. αναγνωστοπουλου, κατω πολεμιδια, λεμεσος, cyprus": null,
+  "google:υψωνας, ηλια κανναουρου 50, υψωνας, λεμεσος, cyprus": {
+    "lat": 34.682132,
+    "lng": 32.969922,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:αγιας φυλαξεως , galaxia center, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας φυλαξεως 199, galaxia center, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας φυλαξεως 244 β, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας φυλαξεως β, λεμεσος, λευκωσια, cyprus": null,
+  "google:επισκοπου λαυρεντιου, λεμεσος, λευκωσια, cyprus": null,
+  "google:επισκοπου λαυρεντιου 6, λεμεσος, λευκωσια, cyprus": null,
+  "google:πετρου τσιρου 50, λεμεσος, λευκωσια, cyprus": null,
+  "google:1ης απριλιου 32β, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας ζωνης 52, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιου συλα, υψωνας, λεμεσος, cyprus": {
+    "lat": 34.691669,
+    "lng": 32.963595,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αγιου συλα 48, υψωνας, λεμεσος, cyprus": {
+    "lat": 34.693563,
+    "lng": 32.965297,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:καραισκακη 36ζ, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. κωνσταντινου & ευριπιδη 81,τραχωνι, τραχωνι, λεμεσος, cyprus": null,
+  "google:λεωφ. κωνσταντινου & ευριπιδη ,τραχωνι, τραχωνι, λεμεσος, cyprus": null,
+  "google:ναυπλιου 28, λεμεσος, λευκωσια, cyprus": null,
+  "google:πατριαρχη ιεροσολυμων αρ. 31, υψωνας, λεμεσος, cyprus": {
+    "lat": 34.70449,
+    "lng": 32.962403,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:πατριαρχη ιεροσολυμων αρ., υψωνας, λεμεσος, cyprus": {
+    "lat": 34.70449,
+    "lng": 32.962403,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:ναυπλιου, λεμεσος, λευκωσια, cyprus": null,
+  "google:δημητσανης 5, κατω πολεμιδια, λεμεσος, cyprus": {
+    "lat": 34.691892,
+    "lng": 33.002467,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:δημητσανης, κατω πολεμιδια, λεμεσος, cyprus": {
+    "lat": 34.690741,
+    "lng": 33.001544,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:γιαννου κρανιδιωτη 3, κατω πολεμιδια, λεμεσος, cyprus": {
+    "lat": 34.697397,
+    "lng": 33.01053,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:ναυπλιου 20, λεμεσος, λευκωσια, cyprus": null,
+  "google:προμαχων ελευθεριας 27 ε, αγιος αθανασιος, λεμεσος, cyprus": {
+    "lat": 34.690425,
+    "lng": 33.07392,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:προμαχων ελευθεριας ε, αγιος αθανασιος, λεμεσος, cyprus": {
+    "lat": 34.689676,
+    "lng": 33.072608,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφ. αποστολου λουκα 86, κολοσσι, λεμεσος, cyprus": {
+    "lat": 34.673251,
+    "lng": 32.939962,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:γιαννου κρανιδιωτη, κατω πολεμιδια, λεμεσος, cyprus": {
+    "lat": 34.698217,
+    "lng": 33.00952,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφ. αποστολου λουκα, κολοσσι, λεμεσος, cyprus": {
+    "lat": 34.672299,
+    "lng": 32.937731,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφ. αμαθουντος, λεμεσος, λευκωσια, cyprus": {
+    "lat": 35.183119,
+    "lng": 33.344842,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφ. αμαθουντος 139, λεμεσος, λευκωσια, cyprus": null,
+  "google:νικου παττιχη 7α, λεμεσος, λευκωσια, cyprus": null,
+  "google:ιερου λοχου 22, καψαλος, λεμεσος, λευκωσια, cyprus": null,
+  "google:ιερου λοχου , καψαλος, λεμεσος, λευκωσια, cyprus": null,
+  "google:αποστολου βαρναβα, λεμεσος, λευκωσια, cyprus": null,
+  "google:αποστολου βαρναβα 33, λεμεσος, λευκωσια, cyprus": null,
+  "google:παναγιας ευαγγελιστριας 81, κατω πολεμιδια, λεμεσος, cyprus": {
+    "lat": 34.693652,
+    "lng": 33.001224,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:κολωνακιου 3, αγιος αθανασιος, λεμεσος, cyprus": {
+    "lat": 34.696515,
+    "lng": 33.068635,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:μιλτωνος 56, λεμεσος, λευκωσια, cyprus": null,
+  "google:μονης 31, μονη, λευκωσια, cyprus": null,
+  "google:μονης, μονη, λευκωσια, cyprus": null,
+  "google:αγιου γεωργιου 66, υψωνας, λεμεσος, cyprus": {
+    "lat": 34.665402,
+    "lng": 32.932484,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:αγιου γεωργιου, υψωνας, λεμεσος, cyprus": {
+    "lat": 34.665528,
+    "lng": 32.93192,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:πετρου τσιρου 88, λεμεσος, λευκωσια, cyprus": null,
+  "google:παναγιωτη τσαγγαρη 9, γερμασογεια, λεμεσος, cyprus": {
+    "lat": 34.69473,
+    "lng": 33.080792,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:παναγιωτη τσαγγαρη, γερμασογεια, λεμεσος, cyprus": {
+    "lat": 34.700336,
+    "lng": 33.082256,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αρχιεπισκοπου λεοντιου α‘ 224, λεμεσος, λευκωσια, cyprus": null,
+  "google:αγιας φυλαξεως 140, λεμεσος, λευκωσια, cyprus": null,
+  "google:αρχιεπισκοπου λεοντιου α‘, λεμεσος, λευκωσια, cyprus": null,
+  "google:λεωφ. μακαριου ιιι 187, λεμεσος, λευκωσια, cyprus": null,
+  "google:μαρινου γερολανου 12, κατω πολεμιδια, λεμεσος, cyprus": {
+    "lat": 34.684188,
+    "lng": 33.007614,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:μαρινου γερολανου, κατω πολεμιδια, λεμεσος, cyprus": {
+    "lat": 34.684188,
+    "lng": 33.007614,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:σπυρου κυπριανου 8, μεσα γειτονια, λεμεσος, cyprus": {
+    "lat": 34.697476,
+    "lng": 33.040861,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:λεωφ. μακαριου 112, λεμεσος, λευκωσια, cyprus": {
+    "lat": 34.957858,
+    "lng": 33.626535,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:σπυρου κυπριανου, μεσα γειτονια, λεμεσος, cyprus": {
+    "lat": 34.698376,
+    "lng": 33.049838,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφορος μακαριου γ΄, λεμεσος, λευκωσια, cyprus": null,
+  "google:παφου 45, πισσουρι, λευκωσια, cyprus": {
+    "lat": 35.175032,
+    "lng": 33.359833,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφορος μακαριου γ΄, 168, λεμεσος, λευκωσια, cyprus": null,
+  "google:παφου, πισσουρι, λευκωσια, cyprus": {
+    "lat": 35.175032,
+    "lng": 33.359833,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:υψωνας, αρχ. μακαριου γ΄ 13, υψωνας, λεμεσος, cyprus": {
+    "lat": 34.685023,
+    "lng": 32.963605,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:υψωνας, αρχ. μακαριου γ΄, υψωνας, λεμεσος, cyprus": {
+    "lat": 34.689828,
+    "lng": 32.957334,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αποστολου βαρναβα 4, ψευδας, λευκωσια, cyprus": {
+    "lat": 35.10634,
+    "lng": 33.379006,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:αποστολου βαρναβα, ψευδας, λευκωσια, cyprus": {
+    "lat": 35.170568,
+    "lng": 33.382425,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:βασου κονη 2, αλεθρικο, λευκωσια, cyprus": {
+    "lat": 34.866682,
+    "lng": 33.495565,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:βασου κονη, αλεθρικο, λευκωσια, cyprus": {
+    "lat": 34.867599,
+    "lng": 33.495072,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφορος αρτεμιδος, λαρνακα, λευκωσια, cyprus": {
+    "lat": 34.899613,
+    "lng": 33.630312,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφορος αρτεμιδος 48, λαρνακα, λευκωσια, cyprus": {
+    "lat": 34.908604,
+    "lng": 33.62927,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:25η μαρτιου 1, τρουλλοι, λευκωσια, cyprus": {
+    "lat": 35.159366,
+    "lng": 33.359135,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:μαρτιου, τρουλλοι, λευκωσια, cyprus": null,
+  "google:φωτη πιττα, κοφινου, λευκωσια, cyprus": {
+    "lat": 35.164944,
+    "lng": 33.361111,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:ελευθεριας, ξυλοφαγου, λαρνακα, cyprus": {
+    "lat": 34.977505,
+    "lng": 33.849528,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:φωτη πιττα 11, κοφινου, λευκωσια, cyprus": {
+    "lat": 35.165203,
+    "lng": 33.361012,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:ελευθεριας 43, ξυλοφαγου, λαρνακα, cyprus": {
+    "lat": 34.932059,
+    "lng": 33.597001,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:αρχ. μακαριου ιιι, ξυλοτυμπου, λευκωσια, cyprus": {
+    "lat": 35.17313,
+    "lng": 33.378228,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αρχ. μακαριου ιιι 68, ξυλοτυμπου, λευκωσια, cyprus": {
+    "lat": 35.109648,
+    "lng": 33.383859,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:ηροδοτου 2, λειβαδια, λευκωσια, cyprus": {
+    "lat": 35.112671,
+    "lng": 33.309482,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:ηροδοτου, λειβαδια, λευκωσια, cyprus": {
+    "lat": 35.1809,
+    "lng": 33.381051,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:ελευθεριας, δρομολαξια, λαρνακα, cyprus": {
+    "lat": 34.93261,
+    "lng": 33.596213,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:ελευθεριας 15, δρομολαξια, λαρνακα, cyprus": {
+    "lat": 34.933046,
+    "lng": 33.595582,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:λαρνακας 3 - 4, ορμηδεια, λευκωσια, cyprus": null,
+  "google:λαρνακας -, ορμηδεια, λευκωσια, cyprus": null,
+  "google:ραφαηλ σαντη, λαρνακα, λευκωσια, cyprus": {
+    "lat": 34.933531,
+    "lng": 33.614455,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:ραφαηλ σαντη 32, λαρνακα, λευκωσια, cyprus": {
+    "lat": 34.932978,
+    "lng": 33.615062,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:αμμοχωστου 6, αλεθρικο, λευκωσια, cyprus": {
+    "lat": 34.860361,
+    "lng": 33.495042,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:αμμοχωστου, αλεθρικο, λευκωσια, cyprus": {
+    "lat": 35.168099,
+    "lng": 33.398174,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αγιας παρασκευης, χοιροκοιτια, λευκωσια, cyprus": {
+    "lat": 35.150996,
+    "lng": 33.318397,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αγιας παρασκευης 37, χοιροκοιτια, λευκωσια, cyprus": {
+    "lat": 35.149818,
+    "lng": 33.31759,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:1ης απριλιου, αθηενου, λευκωσια, cyprus": {
+    "lat": 35.062089,
+    "lng": 33.549593,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αρχ. μακαριου ιιι, ορμηδεια, λευκωσια, cyprus": {
+    "lat": 35.17313,
+    "lng": 33.378228,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:1ης απριλιου 17, αθηενου, λευκωσια, cyprus": {
+    "lat": 35.061952,
+    "lng": 33.542481,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:αρχ. μακαριου ιιι 38, ορμηδεια, λευκωσια, cyprus": {
+    "lat": 35.172965,
+    "lng": 33.380813,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:κεφαλλονιας 2, αγγλισιδες, λευκωσια, cyprus": {
+    "lat": 35.15323,
+    "lng": 33.390446,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:χριστοφη βασιλη 3, ξυλοφαγου, λαρνακα, cyprus": {
+    "lat": 34.928881,
+    "lng": 33.545876,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:χριστοφη βασιλη, ξυλοφαγου, λαρνακα, cyprus": {
+    "lat": 34.928881,
+    "lng": 33.545876,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:ιπποκρατους, ξυλοφαγου, λαρνακα, cyprus": {
+    "lat": 34.978938,
+    "lng": 33.845218,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:ιπποκρατους 1, ξυλοφαγου, λαρνακα, cyprus": {
+    "lat": 34.908819,
+    "lng": 33.632716,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:κεφαλλονιας, αγγλισιδες, λευκωσια, cyprus": {
+    "lat": 35.153248,
+    "lng": 33.389973,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφ. αμμοχωστου, καλο χωριο, λευκωσια, cyprus": {
+    "lat": 34.929046,
+    "lng": 33.532837,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφ. αμμοχωστου 49, καλο χωριο, λευκωσια, cyprus": {
+    "lat": 34.927468,
+    "lng": 33.537299,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:25ης μαρτιου, αθηενου, λευκωσια, cyprus": {
+    "lat": 35.159107,
+    "lng": 33.360316,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αρχ. μακαριου ιιι 62, ξυλοτυμπου, λευκωσια, cyprus": {
+    "lat": 35.110054,
+    "lng": 33.383569,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:λεωφορο αγιου λουκα 15β, σκαρινου, λευκωσια, cyprus": {
+    "lat": 34.82237,
+    "lng": 33.360334,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αγιου λαζαρου 50-52, λαρνακα, λευκωσια, cyprus": {
+    "lat": 34.91214,
+    "lng": 33.634646,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:αγιου λαζαρου -, λαρνακα, λευκωσια, cyprus": {
+    "lat": 34.912355,
+    "lng": 33.633954,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:25ης μαρτιου 31, αθηενου, λευκωσια, cyprus": {
+    "lat": 35.159213,
+    "lng": 33.359826,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:ανεξαρτησιας 27, ορμηδεια, λευκωσια, cyprus": {
+    "lat": 35.119655,
+    "lng": 33.321534,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:ανεξαρτησιας, ορμηδεια, λευκωσια, cyprus": {
+    "lat": 34.991132,
+    "lng": 33.785215,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:εζεκια παπαιωαννου, περβολια, λευκωσια, cyprus": {
+    "lat": 35.161499,
+    "lng": 33.361945,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αρχ. μακαριου γ', ξυλοτυμπου, λευκωσια, cyprus": {
+    "lat": 35.183879,
+    "lng": 33.379312,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:θεσσαλονικης 3α, λαρνακα, λευκωσια, cyprus": {
+    "lat": 34.91764,
+    "lng": 33.620853,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:εζεκια παπαιωαννου 3, περβολια, λευκωσια, cyprus": {
+    "lat": 35.16258,
+    "lng": 33.363137,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:δημοκρατιας, κορνος, λευκωσια, cyprus": {
+    "lat": 35.174397,
+    "lng": 33.324112,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:αρχ. μακαριου γ', 100, ξυλοτυμπου, λευκωσια, cyprus": {
+    "lat": 35.13367,
+    "lng": 33.12858,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:δημοκρατιας 2, κορνος, λευκωσια, cyprus": {
+    "lat": 35.132574,
+    "lng": 33.358181,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:πρωτη λεωφορος 11, πυλα, λευκωσια, cyprus": {
+    "lat": 35.013194,
+    "lng": 33.69212,
+    "provider": "google",
+    "precision": "RANGE_INTERPOLATED"
+  },
+  "google:νικολαου νικολαιδη, παφος, λευκωσια, cyprus": null,
+  "google:πρωτη λεωφορος, πυλα, λευκωσια, cyprus": {
+    "lat": 35.010427,
+    "lng": 33.691437,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:νικολαου νικολαιδη 3, παφος, λευκωσια, cyprus": null,
+  "google:λεωφορος ελευθεριας 81, χλωρακας, παφος, cyprus": {
+    "lat": 34.793725,
+    "lng": 32.413831,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:λεωφ. μεσογης, παφος, λευκωσια, cyprus": null,
+  "google:λεωφορος ελευθεριας, χλωρακας, παφος, cyprus": {
+    "lat": 34.79411,
+    "lng": 32.412253,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:λεωφ. μεσογης 111, παφος, λευκωσια, cyprus": null,
+  "google:μιχαλακη κυπριανου 116, πεγεια, παφος, cyprus": {
+    "lat": 34.862678,
+    "lng": 32.379621,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:μιχαλακη κυπριανου, πεγεια, παφος, cyprus": {
+    "lat": 34.872168,
+    "lng": 32.378007,
+    "provider": "google",
+    "precision": "GEOMETRIC_CENTER"
+  },
+  "google:χριστου κκελη 10, κισσονεργα, λευκωσια, cyprus": null,
+  "google:χριστου κκελη, κισσονεργα, λευκωσια, cyprus": null,
+  "google:αρχ. μακαριου ιιι, 48α, πολεμι, λευκωσια, cyprus": {
+    "lat": 35.173077,
+    "lng": 33.380958,
+    "provider": "google",
+    "precision": "ROOFTOP"
+  },
+  "google:οδος πυραμον, ταφοι των βασιλεων royal complex block 1, παφος, λευκωσια, cyprus": null,
+  "google:οδος πυραμον, ταφοι των βασιλεων royal complex block, παφος, λευκωσια, cyprus": null
 }
