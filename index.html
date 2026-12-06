@@ -103,6 +103,103 @@
       z-index: 999;
     }
 
+    /* === REVIEW MODE (TEMPORARY) === */
+    .review-bar {
+      display: none;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border-bottom: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      z-index: 999;
+    }
+    [data-theme="dark"] .review-bar {
+      background: #172554;
+      color: #dbeafe;
+      border-bottom-color: #1d4ed8;
+    }
+    .review-bar.visible { display: flex; }
+    .review-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .review-btn {
+      background: #ffffff;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .review-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .badge.done-badge {
+      background: rgba(37, 99, 235, 0.16);
+      color: #2563eb;
+    }
+    [data-theme="dark"] .badge.done-badge {
+      background: rgba(59, 130, 246, 0.25);
+      color: #93c5fd;
+    }
+    .action-btn.done-btn {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+      cursor: pointer;
+    }
+    .action-btn.done-btn.is-done {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .action-btn.move-btn {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+      cursor: pointer;
+    }
+    .pharm-pin.done-pin { background: #2563eb; }
+    .pharm-pin.done-pin.selected {
+      background: #1d4ed8;
+      box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.35), 0 3px 10px rgba(0, 0, 0, 0.5);
+    }
+    .drag-pin {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: #dc2626; border: 3px solid #ffffff;
+      box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.28), 0 4px 12px rgba(0, 0, 0, 0.5);
+      display: grid; place-items: center; color: #ffffff;
+      font-weight: 900; font-size: 18px; cursor: grab;
+    }
+    .drag-banner {
+      display: none;
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1200;
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid #dc2626;
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      width: min(92%, 380px);
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .drag-banner.visible { display: flex; }
+    /* === END REVIEW MODE CSS === */
+
     .mode-bar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -378,6 +475,15 @@
 
   <div id="night-banner" class="night-banner"></div>
 
+  <!-- === REVIEW MODE (TEMPORARY) === -->
+  <div id="review-bar" class="review-bar">
+    <span id="review-progress">Έλεγχος: 0 / 0</span>
+    <div class="review-actions">
+      <button type="button" class="review-btn" id="review-only-pending">Μόνο ανέλεγκτα</button>
+      <button type="button" class="review-btn" id="review-export">💾 Εξαγωγή overrides</button>
+    </div>
+  </div>
+
   <nav class="mode-bar">
     <button class="mode-tab active" id="mode-oncall" data-mode="oncall">🌙 Εφημερίες</button>
     <button class="mode-tab" id="mode-all" data-mode="all">🏥 Όλα τα Φαρμακεία</button>
@@ -394,6 +500,15 @@
 
   <main>
     <div id="map"></div>
+
+    <!-- === REVIEW MODE DRAG BANNER (TEMPORARY) === -->
+    <div id="drag-banner" class="drag-banner">
+      <div id="drag-label">Σύρε την κόκκινη πινέζα στο σωστό σημείο</div>
+      <div class="btn-row">
+        <button type="button" class="action-btn primary" id="drag-save">💾 Αποθήκευση θέσης</button>
+        <button type="button" class="action-btn" id="drag-cancel">Ακύρωση</button>
+      </div>
+    </div>
 
     <div id="list-view">
       <div class="search-wrap">
@@ -478,6 +593,19 @@
       dark: "https://tiles.openfreemap.org/styles/dark"
     };
 
+    /* === REVIEW MODE (TEMPORARY) === */
+    const IS_REVIEW_MODE = new URLSearchParams(window.location.search).get("review") === "1";
+
+    function loadReviewDone() {
+      try { return new Set(JSON.parse(localStorage.getItem("pharmcy_review_done") || "[]")); }
+      catch (_) { return new Set(); }
+    }
+    function loadReviewOverrides() {
+      try { return JSON.parse(localStorage.getItem("pharmcy_review_overrides") || "{}"); }
+      catch (_) { return {}; }
+    }
+    /* === END REVIEW MODE HELPERS === */
+
     function loadFavorites() {
       try {
         return new Set(JSON.parse(localStorage.getItem("pharmcy_favorites") || "[]"));
@@ -489,7 +617,7 @@
     let state = {
       lang: localStorage.getItem("pharmcy_lang") || "el",
       theme: localStorage.getItem("pharmcy_theme") || "auto",
-      mode: "oncall",
+      mode: IS_REVIEW_MODE ? "all" : "oncall",
       allSubfilter: "all",
       district: "ALL",
       view: "map",
@@ -498,6 +626,9 @@
       oncallPharmacies: [],
       allPharmacies: [],
       favorites: loadFavorites(),
+      reviewDone: loadReviewDone(),
+      reviewOverrides: loadReviewOverrides(),
+      reviewOnlyPending: false,
       activeDate: "",
       selectedMarkerEl: null,
       activeSheetPharmacy: null,
@@ -505,6 +636,8 @@
     };
 
     let currentFilteredList = [];
+    let dragMarker = null;
+    let dragTargetPharmacy = null;
 
     function getPharmacyKey(p) {
       return `${normalizeText(p.name)}|${normalizeText(p.address)}|${normalizeText(p.municipality)}`;
@@ -524,6 +657,133 @@
     }
 
     window.toggleFavorite = toggleFavorite;
+
+    /* === REVIEW MODE ACTIONS (TEMPORARY) === */
+    function toggleReviewDone(key) {
+      if (!IS_REVIEW_MODE) return;
+      if (state.reviewDone.has(key)) {
+        state.reviewDone.delete(key);
+      } else {
+        state.reviewDone.add(key);
+      }
+      localStorage.setItem("pharmcy_review_done", JSON.stringify(Array.from(state.reviewDone)));
+      if (state.activeSheetPharmacy) {
+        sheetContent.innerHTML = buildCardHTML(state.activeSheetPharmacy, state.activeSheetNearest);
+      }
+      render(true);
+    }
+
+    function startMovePin(key) {
+      if (!IS_REVIEW_MODE) return;
+      const allPool = [...state.allPharmacies, ...state.oncallPharmacies];
+      const p = allPool.find(item => getPharmacyKey(item) === key);
+      if (!p) return;
+
+      closeSheet();
+      if (state.view !== "map") {
+        document.getElementById("btn-map").click();
+      }
+
+      if (dragMarker) {
+        dragMarker.remove();
+        dragMarker = null;
+      }
+
+      dragTargetPharmacy = p;
+      const center = map.getCenter();
+      const startLng = p.lng != null ? p.lng : center.lng;
+      const startLat = p.lat != null ? p.lat : center.lat;
+
+      const el = document.createElement("div");
+      el.className = "drag-pin";
+      el.textContent = "✚";
+
+      dragMarker = new maplibregl.Marker({ element: el, draggable: true })
+        .setLngLat([startLng, startLat])
+        .addTo(map);
+
+      map.flyTo({ center: [startLng, startLat], zoom: Math.max(map.getZoom(), 16), duration: 400 });
+      document.getElementById("drag-label").textContent = `Σύρε την πινέζα για: ${p.name}`;
+      document.getElementById("drag-banner").classList.add("visible");
+    }
+
+    function cancelMovePin() {
+      if (dragMarker) {
+        dragMarker.remove();
+        dragMarker = null;
+      }
+      dragTargetPharmacy = null;
+      document.getElementById("drag-banner").classList.remove("visible");
+    }
+
+    function saveMovePin() {
+      if (!dragMarker || !dragTargetPharmacy) return;
+      const ll = dragMarker.getLngLat();
+      const lat = Number(ll.lat.toFixed(6));
+      const lng = Number(ll.lng.toFixed(6));
+      const key = getPharmacyKey(dragTargetPharmacy);
+
+      state.reviewOverrides[key] = {
+        name: dragTargetPharmacy.name || "",
+        address: dragTargetPharmacy.address || "",
+        municipality: dragTargetPharmacy.municipality || "",
+        lat,
+        lng
+      };
+      localStorage.setItem("pharmcy_review_overrides", JSON.stringify(state.reviewOverrides));
+
+      state.reviewDone.add(key);
+      localStorage.setItem("pharmcy_review_done", JSON.stringify(Array.from(state.reviewDone)));
+
+      [state.allPharmacies, state.oncallPharmacies].forEach(arr => {
+        arr.forEach(item => {
+          if (getPharmacyKey(item) === key) {
+            item.lat = lat;
+            item.lng = lng;
+            item.coord_source = "manual_override";
+          }
+        });
+      });
+
+      cancelMovePin();
+      render(true);
+    }
+
+    function exportReviewOverrides() {
+      const overridesList = Object.values(state.reviewOverrides);
+      const payload = { overrides: overridesList };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "manual_overrides.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function updateReviewBar() {
+      const bar = document.getElementById("review-bar");
+      if (!IS_REVIEW_MODE) {
+        bar.classList.remove("visible");
+        return;
+      }
+      bar.classList.add("visible");
+      const baseList = (state.mode === "oncall" ? state.oncallPharmacies : state.allPharmacies)
+        .filter(p => state.district === "ALL" || p.district === state.district);
+      const doneCount = baseList.filter(p => state.reviewDone.has(getPharmacyKey(p))).length;
+      const pct = baseList.length ? Math.round((doneCount / baseList.length) * 100) : 0;
+      const distLabel = state.district === "ALL" ? "Όλες" : state.district;
+      const ovCount = Object.keys(state.reviewOverrides).length;
+      document.getElementById("review-progress").textContent =
+        `Έλεγχος (${distLabel}): ${doneCount} / ${baseList.length} (${pct}%) • Διορθώσεις: ${ovCount}`;
+      document.getElementById("review-only-pending").classList.toggle("active", state.reviewOnlyPending);
+    }
+
+    window.toggleReviewDone = toggleReviewDone;
+    window.startMovePin = startMovePin;
+    /* === END REVIEW MODE ACTIONS === */
 
     function getEffectiveTheme() {
       if (state.theme === "auto") {
@@ -671,7 +931,9 @@
     function buildCardHTML(p, isNearest = false) {
       const t = I18N[state.lang] || I18N.el;
       const key = getPharmacyKey(p);
+      const safeKey = key.replace(/'/g, "\\'");
       const isFav = state.favorites.has(key);
+      const isDone = IS_REVIEW_MODE && state.reviewDone.has(key);
       const distBadge = p.distanceKm != null
         ? `<span class="badge dist-badge">${p.distanceKm.toFixed(1)} km</span>`
         : `<span class="badge">${t.districts[p.district] || p.district || ""}</span>`;
@@ -679,6 +941,7 @@
       const oncallBadge = (state.mode === "all" && p.is_oncall_today)
         ? `<span class="badge oncall-badge">🌙 ${t.oncallBadge}</span>`
         : "";
+      const doneBadge = isDone ? `<span class="badge done-badge">✓ Done</span>` : "";
 
       const homePrimary = state.mode === "oncall" && isNightHours() && Boolean(p.home_phone);
       const pharmPrimary = !homePrimary;
@@ -698,16 +961,24 @@
         : `https://maps.apple.com/?q=${addrQuery}`;
       const extraNote = p.address_extra && String(p.address_extra).trim() !== "0" ? p.address_extra : "";
 
+      const reviewRow = IS_REVIEW_MODE ? `
+        <div class="btn-row">
+          <button type="button" class="action-btn done-btn ${isDone ? "is-done" : ""}" onclick="toggleReviewDone('${safeKey}')">${isDone ? "✓ Done (Αναίρεση)" : "☐ Done"}</button>
+          <button type="button" class="action-btn move-btn" onclick="startMovePin('${safeKey}')">📍 ${p.lat != null ? "Μετακίνηση" : "Ορισμός θέσης"}</button>
+        </div>
+      ` : "";
+
       return `
         <div class="card-top">
           <div class="card-header-row">
             <div class="card-title">${p.name || "Φαρμακείο"}</div>
-            <button type="button" class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFavorite('${key.replace(/'/g, "\\'")}')" title="Favorite">${isFav ? "★" : "☆"}</button>
+            <button type="button" class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFavorite('${safeKey}')" title="Favorite">${isFav ? "★" : "☆"}</button>
           </div>
-          <div class="badges">${nearestBadge}${oncallBadge}${distBadge}</div>
+          <div class="badges">${nearestBadge}${oncallBadge}${doneBadge}${distBadge}</div>
         </div>
         <div class="card-addr">${p.address || ""}${p.municipality ? `, ${p.municipality}` : ""}</div>
         ${extraNote ? `<div class="card-extra">${extraNote}</div>` : ""}
+        ${reviewRow}
         <div class="btn-row">
           ${p.pharmacy_phone ? `<a class="action-btn ${pharmPrimary ? "primary" : ""}" href="tel:${p.pharmacy_phone}">📞 ${t.pharmPhone}</a>` : ""}
           ${p.home_phone ? `<a class="action-btn ${homePrimary ? "primary" : ""}" href="tel:${p.home_phone}">🏠 ${t.homePhone}</a>` : ""}
@@ -818,17 +1089,20 @@
       const selectedKey = state.activeSheetPharmacy ? getPharmacyKey(state.activeSheetPharmacy) : "";
 
       candidateItems.slice(0, maxMarkers).forEach((p, idx) => {
+        const key = getPharmacyKey(p);
+        const isDone = IS_REVIEW_MODE && state.reviewDone.has(key);
         const isNearest = Boolean(state.userLoc && idx === 0 && p.distanceKm != null);
         const isOncallPin = state.mode === "all" && Boolean(p.is_oncall_today);
-        const isSelected = Boolean(selectedKey && getPharmacyKey(p) === selectedKey);
+        const isSelected = Boolean(selectedKey && key === selectedKey);
 
         const wrap = document.createElement("div");
         wrap.className = "pharm-pin-wrap";
         wrap.style.zIndex = isSelected ? "20" : (isNearest ? "10" : "1");
 
         const pin = document.createElement("div");
-        pin.className = `pharm-pin ${isNearest ? "nearest-pin" : (isOncallPin ? "oncall-pin" : "")} ${isSelected ? "selected" : ""}`;
-        pin.textContent = "+";
+        const colorClass = isDone ? "done-pin" : (isNearest ? "nearest-pin" : (isOncallPin ? "oncall-pin" : ""));
+        pin.className = `pharm-pin ${colorClass} ${isSelected ? "selected" : ""}`;
+        pin.textContent = isDone ? "✓" : "+";
         wrap.appendChild(pin);
 
         if (isSelected) state.selectedMarkerEl = pin;
@@ -850,6 +1124,8 @@
       document.getElementById("lang-btn").textContent = state.lang.toUpperCase();
       document.getElementById("mode-oncall").textContent = t.oncallTab;
       document.getElementById("mode-all").textContent = t.allTab;
+      document.getElementById("mode-oncall").classList.toggle("active", state.mode === "oncall");
+      document.getElementById("mode-all").classList.toggle("active", state.mode === "all");
       document.getElementById("btn-map").textContent = t.map;
       document.getElementById("btn-list").textContent = t.list;
       document.getElementById("search-input").placeholder = t.searchPlaceholder;
@@ -866,6 +1142,7 @@
       }
 
       updateNightBanner();
+      updateReviewBar();
       renderChips();
       applyTheme();
       updateUserMarker();
@@ -880,6 +1157,10 @@
       }
 
       let list = sourceList.filter(p => state.district === "ALL" || p.district === state.district);
+
+      if (IS_REVIEW_MODE && state.reviewOnlyPending) {
+        list = list.filter(p => !state.reviewDone.has(getPharmacyKey(p)));
+      }
 
       if (state.userLoc) {
         list = list.map(p => ({
@@ -936,6 +1217,14 @@
         render();
       };
     });
+
+    document.getElementById("review-only-pending").onclick = () => {
+      state.reviewOnlyPending = !state.reviewOnlyPending;
+      render(true);
+    };
+    document.getElementById("review-export").onclick = exportReviewOverrides;
+    document.getElementById("drag-save").onclick = saveMovePin;
+    document.getElementById("drag-cancel").onclick = cancelMovePin;
 
     document.getElementById("search-input").addEventListener("input", (e) => {
       state.search = e.target.value;
@@ -1015,6 +1304,17 @@
       }));
     }
 
+    function applySavedReviewOverrides(list) {
+      if (!IS_REVIEW_MODE) return list;
+      return list.map(p => {
+        const ov = state.reviewOverrides[getPharmacyKey(p)];
+        if (ov && ov.lat != null && ov.lng != null) {
+          return { ...p, lat: ov.lat, lng: ov.lng, coord_source: "manual_override" };
+        }
+        return p;
+      });
+    }
+
     async function init() {
       let allItems = [];
       try {
@@ -1033,7 +1333,7 @@
         } else {
           state.activeDate = targetDate;
         }
-        state.oncallPharmacies = active;
+        state.oncallPharmacies = applySavedReviewOverrides(active);
       } catch (e) {
         console.error(e);
       }
@@ -1043,12 +1343,12 @@
         if (allRes.ok) {
           const allData = await allRes.json();
           const baseAll = Array.isArray(allData.pharmacies) ? allData.pharmacies : [];
-          state.allPharmacies = markOncallInAll(baseAll, state.oncallPharmacies);
+          state.allPharmacies = applySavedReviewOverrides(markOncallInAll(baseAll, state.oncallPharmacies));
         } else {
-          state.allPharmacies = markOncallInAll(buildUniquePharmacies(allItems), state.oncallPharmacies);
+          state.allPharmacies = applySavedReviewOverrides(markOncallInAll(buildUniquePharmacies(allItems), state.oncallPharmacies));
         }
       } catch (_) {
-        state.allPharmacies = markOncallInAll(buildUniquePharmacies(allItems), state.oncallPharmacies);
+        state.allPharmacies = applySavedReviewOverrides(markOncallInAll(buildUniquePharmacies(allItems), state.oncallPharmacies));
       }
 
       render();
