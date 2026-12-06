@@ -1,8 +1,6 @@
-import concurrent.futures
 import io
 import json
 import math
-import os
 import re
 import urllib.parse
 import urllib.request
@@ -20,8 +18,6 @@ OUT_FILE = DATA_DIR / "all_pharmacies.json"
 CACHE_FILE = DATA_DIR / "geocode_cache.json"
 
 GOV_PAGE_URL = "https://www.gov.cy/moh-phs/documents/diimereyonta-farmakeia/"
-GOOGLE_MAPS_API_KEY = os.environ.get("GOOGLE_MAPS_API_KEY", "").strip()
-MAX_GOOGLE_REQUESTS = 400
 
 DISTRICT_CENTERS = {
     "Λευκωσία": (35.1667, 33.3667),
@@ -32,57 +28,97 @@ DISTRICT_CENTERS = {
 }
 
 MUNI_TO_DISTRICT = [
-    ("στροβολ", "Λευκωσία"), ("εγκωμ", "Λευκωσία"), ("λακαταμ", "Λευκωσία"), ("αγλαντζ", "Λευκωσία"),
-    ("δαλ", "Λευκωσία"), ("αγιος δομετι", "Λευκωσία"), ("λατσι", "Λευκωσία"), ("τσερ", "Λευκωσία"),
-    ("λυμπ", "Λευκωσία"), ("γερι", "Λευκωσία"), ("κακοπετρι", "Λευκωσία"), ("παλαιοχωρ", "Λευκωσία"),
-    ("κατω πυργ", "Λευκωσία"), ("αστρομαριτ", "Λευκωσία"), ("πανω δευτερ", "Λευκωσία"),
-    ("μεσα γειτον", "Λεμεσός"), ("γερμασογ", "Λεμεσός"), ("πολεμιδ", "Λεμεσός"), ("αγιος αθανασ", "Λεμεσός"),
-    ("υψων", "Λεμεσός"), ("κολοσσ", "Λεμεσός"), ("επισκοπ", "Λεμεσός"), ("παρεκκλησ", "Λεμεσός"),
-    ("τραχων", "Λεμεσός"), ("παραμυθ", "Λεμεσός"), ("παλωδει", "Λεμεσός"), ("μονιατ", "Λεμεσός"),
+    # Λεμεσός
+    ("λεμεσ", "Λεμεσός"), ("limassol", "Λεμεσός"),
+    ("μεσα γειτον", "Λεμεσός"), ("γερμασογ", "Λεμεσός"), ("πολεμιδ", "Λεμεσός"),
+    ("αγιος αθανασ", "Λεμεσός"), ("υψων", "Λεμεσός"), ("κολοσσ", "Λεμεσός"),
+    ("επισκοπ", "Λεμεσός"), ("παρεκκλησ", "Λεμεσός"), ("τραχων", "Λεμεσός"),
+    ("παραμυθ", "Λεμεσός"), ("παλωδει", "Λεμεσός"), ("μονιατ", "Λεμεσός"),
     ("αγιος τυχων", "Λεμεσός"), ("χαλκουτσ", "Λεμεσός"), ("αγιος νικολα", "Λεμεσός"),
-    ("αραδιππ", "Λάρνακα"), ("οροκλιν", "Λάρνακα"), ("λιβαδ", "Λάρνακα"), ("αθηαιν", "Λάρνακα"),
-    ("λευκαρ", "Λάρνακα"), ("κιτι", "Λάρνακα"), ("δρομολαξ", "Λάρνακα"), ("ξυλοφαγ", "Λάρνακα"),
-    ("γεροσκηπ", "Πάφος"), ("χρυσοχ", "Πάφος"), ("χλωρακ", "Πάφος"), ("πεγει", "Πάφος"),
-    ("πολις", "Πάφος"), ("εμπα", "Πάφος"),
+    ("καψαλ", "Λεμεσός"), ("νεαπολ", "Λεμεσός"), ("ζακακ", "Λεμεσός"),
+    ("μουτταγιακ", "Λεμεσός"), ("ερυμ", "Λεμεσός"), ("ερημ", "Λεμεσός"),
+    ("σουν", "Λεμεσός"), ("φασουλ", "Λεμεσός"), ("μον", "Λεμεσός"),
+    ("σπιταλ", "Λεμεσός"), ("απεσι", "Λεμεσός"), ("μαθηκωλ", "Λεμεσός"),
+
+    # Λευκωσία
+    ("λευκωσι", "Λευκωσία"), ("nicosia", "Λευκωσία"),
+    ("στροβολ", "Λευκωσία"), ("εγκωμ", "Λευκωσία"), ("λακαταμ", "Λευκωσία"),
+    ("αγλαντζ", "Λευκωσία"), ("δαλ", "Λευκωσία"), ("αγιος δομετι", "Λευκωσία"),
+    ("λατσι", "Λευκωσία"), ("τσερ", "Λευκωσία"), ("λυμπ", "Λευκωσία"),
+    ("γερι", "Λευκωσία"), ("κακοπετρι", "Λευκωσία"), ("παλαιοχωρ", "Λευκωσία"),
+    ("κατω πυργ", "Λευκωσία"), ("αστρομαριτ", "Λευκωσία"), ("πανω δευτερ", "Λευκωσία"),
+
+    # Λάρνακα
+    ("λαρνακ", "Λάρνακα"), ("larnaca", "Λάρνακα"),
+    ("αραδιππ", "Λάρνακα"), ("οροκλιν", "Λάρνακα"), ("λιβαδ", "Λάρνακα"),
+    ("αθηαιν", "Λάρνακα"), ("λευκαρ", "Λάρνακα"), ("κιτι", "Λάρνακα"),
+    ("δρομολαξ", "Λάρνακα"), ("ξυλοφαγ", "Λάρνακα"),
+
+    # Πάφος
+    ("παφ", "Πάφος"), ("paphos", "Πάφος"), ("pafos", "Πάφος"),
+    ("γεροσκηπ", "Πάφος"), ("χρυσοχ", "Πάφος"), ("χλωρακ", "Πάφος"),
+    ("πεγει", "Πάφος"), ("πολις", "Πάφος"), ("εμπα", "Πάφος"),
+    ("κισσονεργ", "Πάφος"),
+
+    # Αμμόχωστος
+    ("αμμοχωστ", "Αμμόχωστος"), ("famagusta", "Αμμόχωστος"),
     ("παραλιμν", "Αμμόχωστος"), ("σωτηρ", "Αμμόχωστος"), ("φρεναρ", "Αμμόχωστος"),
     ("δερυν", "Αμμόχωστος"), ("αγια ναπ", "Αμμόχωστος"), ("λιοπετρ", "Αμμόχωστος"),
 ]
 
-MUNI_CENTERS = {
-    "μεσα γειτον": (34.7000, 33.0480),
-    "αγιος αθανασ": (34.7130, 33.0580),
-    "γερμασογ": (34.7000, 33.0830),
-    "πολεμιδ": (34.6960, 33.0050),
-    "υψων": (34.6880, 32.9630),
-    "κολοσσ": (34.6810, 32.9360),
-    "επισκοπ": (34.6710, 32.8990),
-    "παρεκκλησ": (34.7250, 33.1530),
-    "τραχων": (34.6750, 32.9760),
-    "παραμυθ": (34.7490, 32.9870),
-    "παλωδει": (34.7340, 32.9960),
-    "στροβολ": (35.1480, 33.3420),
-    "εγκωμ": (35.1610, 33.3140),
-    "λακαταμ": (35.1180, 33.3070),
-    "αγλαντζ": (35.1510, 33.3950),
-    "δαλ": (35.0250, 33.4220),
-    "αγιος δομετι": (35.1740, 33.3370),
-    "λατσι": (35.1050, 33.3820),
-    "τσερ": (35.0750, 33.3180),
-    "γερι": (35.1060, 33.4180),
-    "αραδιππ": (34.9520, 33.5910),
-    "οροκλιν": (34.9780, 33.6550),
-    "λιβαδ": (34.9510, 33.6270),
-    "κιτι": (34.8470, 33.5730),
-    "δρομολαξ": (34.8770, 33.5880),
-    "γεροσκηπ": (34.7610, 32.4530),
-    "χλωρακ": (34.7980, 32.4110),
-    "πεγει": (34.8830, 32.3820),
-    "πολις": (35.0350, 32.4250),
-    "παραλιμν": (35.0390, 33.9810),
-    "σωτηρ": (35.0270, 33.9520),
-    "φρεναρ": (35.0420, 33.9230),
-    "δερυν": (35.0650, 33.9610),
-    "αγια ναπ": (34.9820, 34.0010),
+# Κέντρα δήμων/κοινοτήτων και μέγιστη αποδεκτή απόσταση σε km
+MUNI_AREA_RULES: dict[str, tuple[tuple[float, float], float]] = {
+    "λεμεσ": ((34.6851, 33.0442), 22.0),
+    "μεσα γειτον": ((34.7000, 33.0480), 15.0),
+    "αγιος αθανασ": ((34.7130, 33.0580), 15.0),
+    "γερμασογ": ((34.7000, 33.0830), 15.0),
+    "πολεμιδ": ((34.6960, 33.0050), 15.0),
+    "υψων": ((34.6880, 32.9630), 15.0),
+    "κολοσσ": ((34.6810, 32.9360), 15.0),
+    "επισκοπ": ((34.6710, 32.8990), 15.0),
+    "παρεκκλησ": ((34.7250, 33.1530), 15.0),
+    "τραχων": ((34.6750, 32.9760), 15.0),
+    "παραμυθ": ((34.7490, 32.9870), 15.0),
+    "παλωδει": ((34.7340, 32.9960), 15.0),
+    "μονιατ": ((34.7410, 33.1200), 15.0),
+    "αγιος τυχων": ((34.7160, 33.1400), 15.0),
+    "μουτταγιακ": ((34.7210, 33.1030), 15.0),
+    "ερυμ": ((34.6810, 32.9170), 15.0),
+    "ερημ": ((34.6810, 32.9170), 15.0),
+    "σουν": ((34.7350, 32.8800), 15.0),
+    "φασουλ": ((34.7560, 33.0480), 15.0),
+    "μον": ((34.7390, 33.1970), 15.0),
+
+    "λευκωσι": ((35.1667, 33.3667), 22.0),
+    "στροβολ": ((35.1480, 33.3420), 15.0),
+    "εγκωμ": ((35.1610, 33.3140), 15.0),
+    "λακαταμ": ((35.1180, 33.3070), 15.0),
+    "αγλαντζ": ((35.1510, 33.3950), 15.0),
+    "δαλ": ((35.0250, 33.4220), 15.0),
+    "αγιος δομετι": ((35.1740, 33.3370), 15.0),
+    "λατσι": ((35.1050, 33.3820), 15.0),
+    "τσερ": ((35.0750, 33.3180), 15.0),
+    "γερι": ((35.1060, 33.4180), 15.0),
+
+    "λαρνακ": ((34.9220, 33.6233), 22.0),
+    "αραδιππ": ((34.9520, 33.5910), 15.0),
+    "οροκλιν": ((34.9780, 33.6550), 15.0),
+    "λιβαδ": ((34.9510, 33.6270), 15.0),
+    "κιτι": ((34.8470, 33.5730), 15.0),
+    "δρομολαξ": ((34.8770, 33.5880), 15.0),
+
+    "παφ": ((34.7768, 32.4245), 22.0),
+    "γεροσκηπ": ((34.7610, 32.4530), 15.0),
+    "χλωρακ": ((34.7980, 32.4110), 15.0),
+    "πεγει": ((34.8830, 32.3820), 15.0),
+    "πολις": ((35.0350, 32.4250), 15.0),
+    "κισσονεργ": ((34.8230, 32.4010), 15.0),
+
+    "παραλιμν": ((35.0390, 33.9810), 22.0),
+    "σωτηρ": ((35.0270, 33.9520), 15.0),
+    "φρεναρ": ((35.0420, 33.9230), 15.0),
+    "δερυν": ((35.0650, 33.9610), 15.0),
+    "αγια ναπ": ((34.9820, 34.0010), 15.0),
 }
 
 CY_TZ = timezone(timedelta(hours=2))
@@ -147,27 +183,22 @@ def is_in_cyprus(lat: float, lon: float) -> bool:
     return 34.55 <= lat <= 35.75 and 32.25 <= lon <= 34.65
 
 
-def find_muni_center(muni: str) -> tuple[str, tuple[float, float]] | None:
-    mn = norm_text(muni)
-    for key, coords in MUNI_CENTERS.items():
-        if key in mn:
-            return key, coords
-    return None
-
-
 def within_expected_area(lat: float, lon: float, district: str, muni: str) -> tuple[bool, str]:
-    muni_match = find_muni_center(muni)
-    if muni_match:
-        m_key, (m_lat, m_lon) = muni_match
-        dist_km = haversine_km(lat, lon, m_lat, m_lon)
-        if dist_km > 14.0:
-            return False, f"far_from_muni({m_key}:{dist_km:.1f}km)"
-        return True, "ok"
+    if not is_in_cyprus(lat, lon):
+        return False, "outside_cyprus"
+
+    mn = norm_text(muni)
+    for key, ((m_lat, m_lon), max_km) in MUNI_AREA_RULES.items():
+        if key in mn:
+            dist_km = haversine_km(lat, lon, m_lat, m_lon)
+            if dist_km > max_km:
+                return False, f"far_from_muni({key}:{dist_km:.1f}km)"
+            return True, "ok"
 
     d_center = DISTRICT_CENTERS.get(district)
     if d_center:
         dist_km = haversine_km(lat, lon, d_center[0], d_center[1])
-        if dist_km > 45.0:
+        if dist_km > 55.0:
             return False, f"far_from_district({district}:{dist_km:.1f}km)"
     return True, "ok"
 
@@ -184,11 +215,6 @@ def fetch_bytes(url: str, data: bytes | None = None, headers: dict | None = None
     req = urllib.request.Request(safe_url, data=data, headers=req_headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
-
-
-def fetch_json(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 8):
-    raw = fetch_bytes(url, data=data, headers=headers, timeout=timeout)
-    return json.loads(raw.decode("utf-8"))
 
 
 def parse_xlsx_rows(raw_bytes: bytes) -> list[list[str]]:
@@ -448,188 +474,64 @@ def load_cache() -> dict:
     return {}
 
 
-def save_cache(cache: dict) -> None:
-    CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
-
-
 def clean_address_for_geocode(addr: str) -> str:
     s = (addr or "").replace("\n", " ").strip()
-    s = re.split(r",?\s*(?:κατ\.?|καταστημα|shop|apt\.?|building|μεγαρο|πολυκατοικια|παρα\s+την|πλησιον|απεναντι)", s, maxsplit=1, flags=re.I)[0]
+    s = re.split(
+        r",?\s*(?:κατ\.?|καταστημα|shop|apt\.?|building|μεγαρο|πολυκατοικια|παρα\s+την|πλησιον|απεναντι)",
+        s,
+        maxsplit=1,
+        flags=re.I,
+    )[0]
     s = re.sub(r"\s+", " ", s).strip(" ,")
     return s
 
 
-def build_google_queries(item: dict) -> list[str]:
+def candidate_keys_for_item(item: dict) -> list[str]:
     district = (item.get("district") or "").strip()
     clean_addr = clean_address_for_geocode(item.get("address") or "")
     muni = (item.get("municipality") or "").strip()
-    queries: list[str] = []
+    keys: list[str] = []
 
     if clean_addr:
         q1 = ", ".join(p for p in [clean_addr, muni, district, "Cyprus"] if p)
-        queries.append(q1)
+        keys.append(norm_text(q1))
 
         street_only = re.sub(r"\b\d+[α-ωa-zA-Z]?\b", "", clean_addr)
         street_only = re.sub(r"\s+", " ", street_only).strip(" ,")
         if street_only and len(street_only) >= 3 and street_only != clean_addr:
             q2 = ", ".join(p for p in [street_only, muni, district, "Cyprus"] if p)
-            if q2 not in queries:
-                queries.append(q2)
-    return queries
-
-
-def query_google_geocode(query_str: str, district: str = "", muni: str = "", label: str = ""):
-    url = "https://maps.googleapis.com/maps/api/geocode/json?" + urllib.parse.urlencode({
-        "address": query_str,
-        "components": "country:CY",
-        "language": "el",
-        "key": GOOGLE_MAPS_API_KEY,
-    })
-    res = fetch_json(url, timeout=8)
-    if res.get("status") != "OK":
-        return None
-    results = res.get("results") or []
-    if not results:
-        return None
-
-    for cand in results[:3]:
-        geom = cand.get("geometry") or {}
-        loc = geom.get("location") or {}
-        loc_type = geom.get("location_type") or ""
-        lat, lon = loc.get("lat"), loc.get("lng")
-
-        if lat is None or lon is None:
-            continue
-        if loc_type not in {"ROOFTOP", "RANGE_INTERPOLATED", "GEOMETRIC_CENTER"}:
-            continue
-        lat_f, lon_f = float(lat), float(lon)
-        if not is_in_cyprus(lat_f, lon_f):
-            continue
-
-        ok_area, reason = within_expected_area(lat_f, lon_f, district, muni)
-        if not ok_area:
-            print(f"[skip-outlier] {label} | q='{query_str}' -> {reason}", flush=True)
-            continue
-
-        return {
-            "lat": round(lat_f, 6),
-            "lng": round(lon_f, 6),
-            "provider": "google",
-            "precision": loc_type,
-        }
-
-    return None
-
-
-def geocode_with_google(items: list[dict]) -> list[dict]:
-    cache = load_cache()
-    # Καθαρίζουμε μόνο null ή εκτός περιοχής cached εγγραφές Google
-    for k, val in list(cache.items()):
-        if str(k).startswith("google:") and isinstance(val, dict) and val.get("lat") is not None:
-            pass
-        elif str(k).startswith("google:"):
-            del cache[k]
-
-    queries_to_run: dict[str, tuple[str, str, str, str]] = {}
-
-    for item in items:
-        district = (item.get("district") or "").strip()
-        muni = (item.get("municipality") or "").strip()
-        label = f"{item.get('name', '')} ({muni})"
-        for q_str in build_google_queries(item):
-            cache_key = "google:" + norm_text(q_str)
-            existing = cache.get(cache_key)
-            if existing and existing.get("lat") is not None:
-                ok_area, _ = within_expected_area(float(existing["lat"]), float(existing["lng"]), district, muni)
-                if ok_area:
-                    break
-            if cache_key not in cache and len(queries_to_run) < MAX_GOOGLE_REQUESTS:
-                queries_to_run[cache_key] = (q_str, district, muni, label)
-
-    total_q = len(queries_to_run)
-    print(f"[info] Geocoding {total_q} missing queries via Google Maps API (hard cap: {MAX_GOOGLE_REQUESTS})...", flush=True)
-
-    done_count = 0
-    found_count = 0
-
-    if queries_to_run:
-        pool = concurrent.futures.ThreadPoolExecutor(max_workers=8)
-        try:
-            future_map = {
-                pool.submit(query_google_geocode, q_str, dist, m, lbl): k
-                for k, (q_str, dist, m, lbl) in queries_to_run.items()
-            }
-            for fut in concurrent.futures.as_completed(future_map):
-                k = future_map[fut]
-                done_count += 1
-                try:
-                    coords = fut.result(timeout=10)
-                except Exception:
-                    coords = None
-                cache[k] = coords
-                if coords:
-                    found_count += 1
-                if done_count % 150 == 0 or done_count == total_q:
-                    print(f"[info] Google Geocoding progress: {done_count}/{total_q} ({found_count} valid matches)", flush=True)
-        finally:
-            pool.shutdown(wait=False, cancel_futures=True)
-
-    google_applied = 0
-    missing_coords = 0
-    for item in items:
-        district = (item.get("district") or "").strip()
-        muni = (item.get("municipality") or "").strip()
-        matched_coords = None
-        for q_str in build_google_queries(item):
-            c = cache.get("google:" + norm_text(q_str))
-            if c and c.get("lat") is not None and c.get("lng") is not None:
-                ok_area, _ = within_expected_area(float(c["lat"]), float(c["lng"]), district, muni)
-                if ok_area:
-                    matched_coords = c
-                    break
-
-        if matched_coords:
-            item["lat"], item["lng"] = matched_coords["lat"], matched_coords["lng"]
-            item["coord_source"] = "google_exact"
-            google_applied += 1
-        else:
-            item["lat"] = None
-            item["lng"] = None
-            item["coord_source"] = None
-            missing_coords += 1
-
-    print(f"[info] Google valid pins applied: {google_applied}, list-only: {missing_coords}", flush=True)
-    save_cache(cache)
-    return items
+            k2 = norm_text(q2)
+            if k2 not in keys:
+                keys.append(k2)
+    return keys
 
 
 def apply_cached_coords(items: list[dict]) -> list[dict]:
     cache = load_cache()
     applied = 0
+    skipped = 0
+
     for item in items:
         district = (item.get("district") or "").strip()
         muni = (item.get("municipality") or "").strip()
         matched = None
         source_label = None
 
-        for q_str in build_google_queries(item):
-            g_c = cache.get("google:" + norm_text(q_str))
-            if g_c and g_c.get("lat") is not None and g_c.get("lng") is not None:
-                ok_area, _ = within_expected_area(float(g_c["lat"]), float(g_c["lng"]), district, muni)
-                if ok_area:
-                    matched = g_c
-                    source_label = "google_exact"
-                    break
-
-        if matched is None:
-            for q_str in build_google_queries(item):
-                a_c = cache.get("arcgis:" + norm_text(q_str))
-                if a_c and a_c.get("lat") is not None and a_c.get("lng") is not None:
-                    ok_area, _ = within_expected_area(float(a_c["lat"]), float(a_c["lng"]), district, muni)
+        for q_key in candidate_keys_for_item(item):
+            for prefix, src in [("google:", "google_exact"), ("arcgis:", "exact")]:
+                entry = cache.get(prefix + q_key)
+                if isinstance(entry, dict) and entry.get("lat") is not None and entry.get("lng") is not None:
+                    lat_f, lon_f = float(entry["lat"]), float(entry["lng"])
+                    ok_area, reason = within_expected_area(lat_f, lon_f, district, muni)
                     if ok_area:
-                        matched = a_c
-                        source_label = "exact"
+                        matched = {"lat": round(lat_f, 6), "lng": round(lon_f, 6)}
+                        source_label = src
                         break
+                    else:
+                        skipped += 1
+                        print(f"[skip-outlier] {item.get('name', '')} ({muni}/{district}) -> {reason}", flush=True)
+            if matched:
+                break
 
         if matched:
             item["lat"], item["lng"] = matched["lat"], matched["lng"]
@@ -639,7 +541,8 @@ def apply_cached_coords(items: list[dict]) -> list[dict]:
             item["lat"] = None
             item["lng"] = None
             item["coord_source"] = None
-    print(f"[info] Applied {applied} cached coordinates (no API key active)", flush=True)
+
+    print(f"[info] Cache-only mode: applied {applied} valid coordinates, skipped {skipped} outliers (0 API calls)", flush=True)
     return items
 
 
@@ -767,12 +670,7 @@ def main() -> None:
 
     candidates.extend(fetch_gov_spreadsheets())
     unique_list = deduplicate_pharmacies(candidates)
-
-    if GOOGLE_MAPS_API_KEY:
-        unique_list = geocode_with_google(unique_list)
-    else:
-        unique_list = apply_cached_coords(unique_list)
-
+    unique_list = apply_cached_coords(unique_list)
     unique_list = apply_manual_overrides(unique_list)
 
     now_cy = datetime.now(NICOSIA_TZ)
