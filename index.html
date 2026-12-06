@@ -683,11 +683,19 @@
       const homePrimary = state.mode === "oncall" && isNightHours() && Boolean(p.home_phone);
       const pharmPrimary = !homePrimary;
 
-      const addrQuery = encodeURIComponent(`${p.address || ""}, ${p.municipality || ""}, Cyprus`);
-      const gmapsQuery = encodeURIComponent(`Φαρμακείο ${p.name || ""}, ${p.address || ""}, ${p.municipality || ""}, Cyprus`);
-      const wazeUrl = `https://waze.com/ul?q=${addrQuery}&navigate=yes`;
-      const gmapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${gmapsQuery}`;
-      const appleUrl = `https://maps.apple.com/?q=${addrQuery}`;
+      const hasExactCoords = p.lat != null && p.lng != null && p.coord_source !== "locality_fallback";
+      const cleanName = (p.name || "").replace(/^Φαρμακείο\s+/i, "").trim();
+      const addrQuery = encodeURIComponent([p.address, p.municipality, p.district, "Cyprus"].filter(Boolean).join(", "));
+      const gmapsText = encodeURIComponent([cleanName ? `Φαρμακείο ${cleanName}` : "", p.address, p.municipality, "Cyprus"].filter(Boolean).join(", "));
+      const wazeUrl = hasExactCoords
+        ? `https://waze.com/ul?ll=${p.lat},${p.lng}&navigate=yes`
+        : `https://waze.com/ul?q=${addrQuery}&navigate=yes`;
+      const gmapsUrl = hasExactCoords
+        ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`
+        : `https://www.google.com/maps/dir/?api=1&destination=${gmapsText}`;
+      const appleUrl = hasExactCoords
+        ? `https://maps.apple.com/?ll=${p.lat},${p.lng}&q=${encodeURIComponent(p.name || "Pharmacy")}`
+        : `https://maps.apple.com/?q=${addrQuery}`;
       const extraNote = p.address_extra && String(p.address_extra).trim() !== "0" ? p.address_extra : "";
 
       return `
