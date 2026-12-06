@@ -4,7 +4,6 @@ import json
 import math
 import os
 import re
-import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -384,12 +383,17 @@ def save_cache(cache: dict) -> None:
 
 def clean_address_for_geocode(addr: str) -> str:
     s = (addr or "").replace("\n", " ").strip()
-    s = re.sub(r",?\s*(?:κατ\.?|καταστημα|shop|apt\.?|building|μεγαρο|πολυκατοικια)\b.*$", "", s, flags=re.I)
-    s = re.sub(r"\bΛεωφ\.?\s*", "Λεωφόρος ", s, flags=re.I)
-    s = re.sub(r"\bΑρχ\.?\s*", "Αρχιεπισκόπου ", s, flags=re.I)
-    s = re.sub(r"\bΑγ\.?\s*", "Αγίου ", s, flags=re.I)
+    s = re.sub(r",?\s*(?:κατ\.?|καταστημα|shop|apt\.?|building|μεγαρο|πολυκατοικια|παρα\s+την|πλησιον|απεναντι)\b.*$", "", s, flags=re.I)
     s = re.sub(r"\s+", " ", s).strip(" ,")
     return s
+
+
+def build_google_query(item: dict) -> str:
+    district = (item.get("district") or "").strip()
+    clean_addr = clean_address_for_geocode(item.get("address") or "")
+    muni = (item.get("municipality") or "").strip()
+    parts = [p for p in [clean_addr, muni, district, "Cyprus"] if p]
+    return ", ".join(parts)
 
 
 def query_google_geocode(query_str: str):
@@ -421,16 +425,18 @@ def query_google_geocode(query_str: str):
 
 def geocode_with_google(items: list[dict]) -> list[dict]:
     cache = load_cache()
+    # Καθαρίζουμε προηγούμενες εγγραφές Google ώστε να ξαναγίνει καθαρή γεωκωδικοποίηση
+    stale_google_keys = [k for k in cache.keys() if str(k).startswith("google:")]
+    for k in stale_google_keys:
+        del cache[k]
+
     queries_to_run: dict[str, str] = {}
 
     for item in items:
-        district = item.get("district") or "Λευκωσία"
         clean_addr = clean_address_for_geocode(item.get("address") or "")
-        muni = (item.get("municipality") or "").strip()
         if not clean_addr:
             continue
-
-        full_q = f"{clean_addr}, {muni}, {district}, Cyprus".strip(" ,")
+        full_q = build_google_query(item)
         cache_key = "google:" + norm_text(full_q)
         if cache_key not in cache and len(queries_to_run) < MAX_GOOGLE_REQUESTS:
             queries_to_run[cache_key] = full_q
@@ -461,29 +467,24 @@ def geocode_with_google(items: list[dict]) -> list[dict]:
             pool.shutdown(wait=False, cancel_futures=True)
 
     google_applied = 0
-    fallback_kept = 0
     missing_coords = 0
     for item in items:
-        district = item.get("district") or "Λευκωσία"
         clean_addr = clean_address_for_geocode(item.get("address") or "")
-        muni = (item.get("municipality") or "").strip()
-        full_q = f"{clean_addr}, {muni}, {district}, Cyprus".strip(" ,")
+        full_q = build_google_query(item)
         g_key = "google:" + norm_text(full_q)
+        c = cache.get(g_key) if clean_addr else None
 
-        c = cache.get(g_key)
         if c and c.get("lat") is not None and c.get("lng") is not None:
             item["lat"], item["lng"] = c["lat"], c["lng"]
             item["coord_source"] = "google_exact"
             google_applied += 1
-        elif item.get("lat") is not None and item.get("lng") is not None:
-            fallback_kept += 1
         else:
             item["lat"] = None
             item["lng"] = None
             item["coord_source"] = None
             missing_coords += 1
 
-    print(f"[info] Google exact applied: {google_applied}, previous exact kept: {fallback_kept}, list-only: {missing_coords}", flush=True)
+    print(f"[info] Google exact applied: {google_applied}, list-only (no false pins): {missing_coords}", flush=True)
     save_cache(cache)
     return items
 
@@ -492,11 +493,8 @@ def apply_cached_coords(items: list[dict]) -> list[dict]:
     cache = load_cache()
     applied = 0
     for item in items:
-        district = item.get("district") or "Λευκωσία"
         clean_addr = clean_address_for_geocode(item.get("address") or "")
-        muni = (item.get("municipality") or "").strip()
-        full_q = f"{clean_addr}, {muni}, {district}, Cyprus".strip(" ,")
-
+        full_q = build_google_query(item)
         g_c = cache.get("google:" + norm_text(full_q))
         a_c = cache.get("arcgis:" + norm_text(full_q))
         c = g_c if (g_c and g_c.get("lat") is not None) else a_c
@@ -504,6 +502,10 @@ def apply_cached_coords(items: list[dict]) -> list[dict]:
             item["lat"], item["lng"] = c["lat"], c["lng"]
             item["coord_source"] = "google_exact" if c is g_c else "exact"
             applied += 1
+        else:
+            item["lat"] = None
+            item["lng"] = None
+            item["coord_source"] = None
     print(f"[info] Applied {applied} cached coordinates (no API key active)", flush=True)
     return items
 
@@ -546,11 +548,6 @@ def deduplicate_pharmacies(candidates: list[dict]) -> list[dict]:
                 if val is not None and str(val).strip() not in ("", "0", "None"):
                     if not matched.get(field) or str(matched.get(field)).strip() in ("", "0"):
                         matched[field] = val
-            if cand.get("lat") is not None and cand.get("lng") is not None and cand.get("coord_source") in ("google_exact", "exact"):
-                if matched.get("lat") is None or matched.get("coord_source") != "google_exact":
-                    matched["lat"] = cand["lat"]
-                    matched["lng"] = cand["lng"]
-                    matched["coord_source"] = cand.get("coord_source")
 
     for idx, p in enumerate(merged, start=1):
         p["id"] = f"cy-pharm-{idx:04d}"
@@ -568,27 +565,15 @@ def main() -> None:
             oncall_items = oncall_payload.get("pharmacies", [])
             for p in oncall_items:
                 row = dict(p)
-                row["district"] = infer_district(p.get("lat"), p.get("lng"), p.get("district", ""), p.get("municipality", ""))
+                row["district"] = infer_district(None, None, p.get("district", ""), p.get("municipality", ""))
                 row["source"] = row.get("source") or "oncall"
-                if row.get("lat") is not None and row.get("lng") is not None:
-                    row["coord_source"] = "exact"
+                row["lat"] = None
+                row["lng"] = None
+                row["coord_source"] = None
                 candidates.append(row)
             print(f"[info] Loaded {len(oncall_items)} rows from {ONCALL_FILE.name}", flush=True)
         except Exception as exc:
             print(f"[warn] Could not read {ONCALL_FILE}: {exc}", flush=True)
-
-    if OUT_FILE.exists():
-        try:
-            prev_payload = json.loads(OUT_FILE.read_text(encoding="utf-8"))
-            prev_items = prev_payload.get("pharmacies", [])
-            kept = 0
-            for p in prev_items:
-                if p.get("lat") is not None and p.get("lng") is not None and p.get("coord_source") in ("google_exact", "exact"):
-                    candidates.append(dict(p))
-                    kept += 1
-            print(f"[info] Preserved {kept} existing exact rows from {OUT_FILE.name}", flush=True)
-        except Exception as exc:
-            print(f"[warn] Could not read previous {OUT_FILE}: {exc}", flush=True)
 
     if SEED_FILE.exists():
         try:
@@ -596,8 +581,11 @@ def main() -> None:
             seed_items = seed_payload.get("pharmacies", seed_payload if isinstance(seed_payload, list) else [])
             for p in seed_items:
                 row = dict(p)
-                row["district"] = infer_district(p.get("lat"), p.get("lng"), p.get("district", ""), p.get("municipality", ""))
+                row["district"] = infer_district(None, None, p.get("district", ""), p.get("municipality", ""))
                 row["source"] = row.get("source") or "seed"
+                row["lat"] = None
+                row["lng"] = None
+                row["coord_source"] = None
                 candidates.append(row)
             print(f"[info] Loaded {len(seed_items)} rows from {SEED_FILE.name}", flush=True)
         except Exception as exc:
