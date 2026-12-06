@@ -28,7 +28,6 @@ DISTRICT_CENTERS = {
 }
 
 MUNI_TO_DISTRICT = [
-    # Λεμεσός
     ("λεμεσ", "Λεμεσός"), ("limassol", "Λεμεσός"),
     ("μεσα γειτον", "Λεμεσός"), ("γερμασογ", "Λεμεσός"), ("πολεμιδ", "Λεμεσός"),
     ("αγιος αθανασ", "Λεμεσός"), ("υψων", "Λεμεσός"), ("κολοσσ", "Λεμεσός"),
@@ -40,7 +39,6 @@ MUNI_TO_DISTRICT = [
     ("σουν", "Λεμεσός"), ("φασουλ", "Λεμεσός"), ("μον", "Λεμεσός"),
     ("σπιταλ", "Λεμεσός"), ("απεσι", "Λεμεσός"), ("μαθηκωλ", "Λεμεσός"),
 
-    # Λευκωσία
     ("λευκωσι", "Λευκωσία"), ("nicosia", "Λευκωσία"),
     ("στροβολ", "Λευκωσία"), ("εγκωμ", "Λευκωσία"), ("λακαταμ", "Λευκωσία"),
     ("αγλαντζ", "Λευκωσία"), ("δαλ", "Λευκωσία"), ("αγιος δομετι", "Λευκωσία"),
@@ -48,25 +46,21 @@ MUNI_TO_DISTRICT = [
     ("γερι", "Λευκωσία"), ("κακοπετρι", "Λευκωσία"), ("παλαιοχωρ", "Λευκωσία"),
     ("κατω πυργ", "Λευκωσία"), ("αστρομαριτ", "Λευκωσία"), ("πανω δευτερ", "Λευκωσία"),
 
-    # Λάρνακα
     ("λαρνακ", "Λάρνακα"), ("larnaca", "Λάρνακα"),
     ("αραδιππ", "Λάρνακα"), ("οροκλιν", "Λάρνακα"), ("λιβαδ", "Λάρνακα"),
     ("αθηαιν", "Λάρνακα"), ("λευκαρ", "Λάρνακα"), ("κιτι", "Λάρνακα"),
     ("δρομολαξ", "Λάρνακα"), ("ξυλοφαγ", "Λάρνακα"),
 
-    # Πάφος
     ("παφ", "Πάφος"), ("paphos", "Πάφος"), ("pafos", "Πάφος"),
     ("γεροσκηπ", "Πάφος"), ("χρυσοχ", "Πάφος"), ("χλωρακ", "Πάφος"),
     ("πεγει", "Πάφος"), ("πολις", "Πάφος"), ("εμπα", "Πάφος"),
     ("κισσονεργ", "Πάφος"),
 
-    # Αμμόχωστος
     ("αμμοχωστ", "Αμμόχωστος"), ("famagusta", "Αμμόχωστος"),
     ("παραλιμν", "Αμμόχωστος"), ("σωτηρ", "Αμμόχωστος"), ("φρεναρ", "Αμμόχωστος"),
     ("δερυν", "Αμμόχωστος"), ("αγια ναπ", "Αμμόχωστος"), ("λιοπετρ", "Αμμόχωστος"),
 ]
 
-# Κέντρα δήμων/κοινοτήτων και μέγιστη αποδεκτή απόσταση σε km
 MUNI_AREA_RULES: dict[str, tuple[tuple[float, float], float]] = {
     "λεμεσ": ((34.6851, 33.0442), 22.0),
     "μεσα γειτον": ((34.7000, 33.0480), 15.0),
@@ -138,6 +132,16 @@ def norm_text(s: str) -> str:
         "ϊ": "ι", "ΐ": "ι", "ϋ": "υ", "ΰ": "υ"
     }
     return "".join(replacements.get(ch, ch) for ch in s)
+
+
+def clean_card_hint(raw: str | None) -> str:
+    """Καθαρίζει συμπληρωματικά στοιχεία προσανατολισμού μόνο για εμφάνιση στην καρτέλα."""
+    if raw is None:
+        return ""
+    s = re.sub(r"\s+", " ", str(raw).replace("\n", " ")).strip()
+    if not s or s.lower() in {"0", "0.0", "none", "null", "nan", "-"}:
+        return ""
+    return s
 
 
 def encode_url_safe(url: str) -> str:
@@ -363,7 +367,7 @@ def extract_pharmacies_from_rows(rows: list[list[str]], fallback_district: str =
         raw_name = get_col("name") or full_person
 
         address = get_col("address")
-        address_extra = get_col("address_extra")
+        address_extra = clean_card_hint(get_col("address_extra"))
         muni = get_col("muni")
         raw_dist = get_col("district")
         pharm_phone = normalize_phone(get_col("pharm_phone"))
@@ -402,7 +406,7 @@ def extract_pharmacies_from_rows(rows: list[list[str]], fallback_district: str =
                 address = text_cells[0]
                 text_cells = text_cells[1:]
             if not address_extra and len(text_cells) >= 2:
-                address_extra = text_cells[0]
+                address_extra = clean_card_hint(text_cells[0])
                 text_cells = text_cells[1:]
             if not muni and text_cells:
                 muni = text_cells[-1]
@@ -419,7 +423,7 @@ def extract_pharmacies_from_rows(rows: list[list[str]], fallback_district: str =
 
         found.append({
             "name": display_name,
-            "address": address,
+            "address": re.sub(r"\s+", " ", (address or "").replace("\n", " ")).strip(),
             "address_extra": address_extra,
             "municipality": muni,
             "district": district,
@@ -618,13 +622,18 @@ def deduplicate_pharmacies(candidates: list[dict]) -> list[dict]:
                 break
 
         if matched is None:
-            merged.append(dict(cand))
+            row = dict(cand)
+            row["address_extra"] = clean_card_hint(row.get("address_extra"))
+            merged.append(row)
         else:
-            for field in ["address", "address_extra", "municipality", "district", "pharmacy_phone", "home_phone"]:
+            for field in ["address", "municipality", "district", "pharmacy_phone", "home_phone"]:
                 val = cand.get(field)
                 if val is not None and str(val).strip() not in ("", "0", "None"):
                     if not matched.get(field) or str(matched.get(field)).strip() in ("", "0"):
                         matched[field] = val
+            extra_clean = clean_card_hint(cand.get("address_extra"))
+            if extra_clean and not clean_card_hint(matched.get("address_extra")):
+                matched["address_extra"] = extra_clean
 
     for idx, p in enumerate(merged, start=1):
         p["id"] = f"cy-pharm-{idx:04d}"
@@ -643,6 +652,7 @@ def main() -> None:
             for p in oncall_items:
                 row = dict(p)
                 row["district"] = infer_district(None, None, p.get("district", ""), p.get("municipality", ""))
+                row["address_extra"] = clean_card_hint(p.get("address_extra"))
                 row["source"] = row.get("source") or "oncall"
                 row["lat"] = None
                 row["lng"] = None
@@ -659,6 +669,7 @@ def main() -> None:
             for p in seed_items:
                 row = dict(p)
                 row["district"] = infer_district(None, None, p.get("district", ""), p.get("municipality", ""))
+                row["address_extra"] = clean_card_hint(p.get("address_extra"))
                 row["source"] = row.get("source") or "seed"
                 row["lat"] = None
                 row["lng"] = None
