@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T22:18:44.388365+02:00",
+  "updated_at": "2026-12-06T07:31:48.228174+02:00",
   "count": 692,
   "pharmacies": [
     {
@@ -818,8 +818,8 @@
       "district": "Πάφος",
       "pharmacy_phone": "+35726652110",
       "home_phone": "+35797678977",
-      "lat": null,
-      "lng": null,
+      "lat": 35.025216,
+      "lng": 32.410516,
       "source": "gov_oncall_list",
       "id": "cy-pharm-0059"
     },
@@ -831,8 +831,8 @@
       "district": "Πάφος",
       "pharmacy_phone": "+35726932999",
       "home_phone": "+35797852115",
-      "lat": 34.774399,
-      "lng": 32.423159,
+      "lat": 34.787222,
+      "lng": 32.438803,
       "source": "gov_oncall_list",
       "id": "cy-pharm-0060"
     },
@@ -844,8 +844,8 @@
       "district": "Πάφος",
       "pharmacy_phone": "+35726321745",
       "home_phone": "+35799214260",
-      "lat": null,
-      "lng": null,
+      "lat": 35.035604,
+      "lng": 32.428177,
       "source": "gov_oncall_list",
       "id": "cy-pharm-0061"
     },
@@ -974,8 +974,8 @@
       "district": "Πάφος",
       "pharmacy_phone": "+35726271616",
       "home_phone": "+35726271616",
-      "lat": null,
-      "lng": null,
+      "lat": 34.79959,
+      "lng": 32.40792,
       "source": "gov_oncall_list",
       "id": "cy-pharm-0071"
     },
@@ -1195,8 +1195,8 @@
       "district": "Πάφος",
       "pharmacy_phone": "+35726935300",
       "home_phone": "+35796409630",
-      "lat": null,
-      "lng": null,
+      "lat": 34.79959,
+      "lng": 32.40792,
       "source": "gov_oncall_list",
       "id": "cy-pharm-0088"
     },
@@ -8397,8 +8397,8 @@
       "district": "Πάφος",
       "pharmacy_phone": "+35726270120",
       "home_phone": "+35726812612",
-      "lat": null,
-      "lng": null,
+      "lat": 34.79959,
+      "lng": 32.40792,
       "source": "gov_private",
       "id": "cy-pharm-0642"
     },
@@ -8462,8 +8462,8 @@
       "district": "Πάφος",
       "pharmacy_phone": "+35726220022",
       "home_phone": "+35726270063",
-      "lat": null,
-      "lng": null,
+      "lat": 34.79959,
+      "lng": 32.40792,
       "source": "gov_private",
       "id": "cy-pharm-0647"
     },
@@ -8527,8 +8527,8 @@
       "district": "Πάφος",
       "pharmacy_phone": "+35726271707",
       "home_phone": "+35726953505",
-      "lat": null,
-      "lng": null,
+      "lat": 34.79959,
+      "lng": 32.40792,
       "source": "gov_private",
       "id": "cy-pharm-0652"
     },
