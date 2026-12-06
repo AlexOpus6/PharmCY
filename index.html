@@ -1025,7 +1025,13 @@
     }
 
     document.getElementById("sheet-close").onclick = closeSheet;
-    map.on("click", closeSheet);
+    map.on("click", (e) => {
+      if (dragMarker) {
+        dragMarker.setLngLat(e.lngLat);
+        return;
+      }
+      closeSheet();
+    });
 
     function renderChips() {
       const t = I18N[state.lang] || I18N.el;
