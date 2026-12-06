@@ -2,6 +2,7 @@ import io
 import json
 import math
 import re
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -20,10 +21,8 @@ OSM_CACHE_FILE = DATA_DIR / "osm_pharmacies_cache.json"
 REPORT_FILE = DATA_DIR / "address_report.txt"
 
 GOV_PAGE_URL = "https://www.gov.cy/moh-phs/documents/diimereyonta-farmakeia/"
-OVERPASS_URLS = [
-    "https://overpass-api.de/api/interpreter",
-    "https://overpass.kumi.systems/api/interpreter",
-]
+ARCGIS_URL = "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates"
+ARCGIS_MAX_QUERIES_PER_RUN = 350
 
 DISTRICT_CENTERS = {
     "Λευκωσία": (35.1667, 33.3667),
@@ -552,6 +551,10 @@ def load_cache() -> dict:
     return {}
 
 
+def save_cache(cache: dict) -> None:
+    CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def clean_address_for_geocode(addr: str) -> str:
     s = (addr or "").replace("\n", " ").strip()
     s = re.split(
@@ -564,28 +567,35 @@ def clean_address_for_geocode(addr: str) -> str:
     return s
 
 
-def candidate_keys_for_item(item: dict) -> list[str]:
+def candidate_queries_for_item(item: dict) -> list[tuple[str, str]]:
+    """Επιστρέφει ζεύγη (raw_query, normalized_key) για cache & δωρεάν ArcGIS."""
     district = (item.get("district") or "").strip()
     clean_addr = clean_address_for_geocode(item.get("address") or "")
     muni = (item.get("municipality") or "").strip()
-    keys: list[str] = []
+    pairs: list[tuple[str, str]] = []
+    seen_keys: set[str] = set()
 
     if clean_addr:
-        q1 = ", ".join(p for p in [clean_addr, muni, district, "Cyprus"] if p)
-        keys.append(norm_text(q1))
+        parts1 = [p for p in [clean_addr, muni, district, "Cyprus"] if p]
+        q1 = ", ".join(parts1)
+        k1 = norm_text(q1)
+        if k1 not in seen_keys:
+            pairs.append((q1, k1))
+            seen_keys.add(k1)
 
         street_only = re.sub(r"\b\d+[α-ωa-zA-Z]?\b", "", clean_addr)
         street_only = re.sub(r"\s+", " ", street_only).strip(" ,")
         if street_only and len(street_only) >= 3 and street_only != clean_addr:
-            q2 = ", ".join(p for p in [street_only, muni, district, "Cyprus"] if p)
+            parts2 = [p for p in [street_only, muni, district, "Cyprus"] if p]
+            q2 = ", ".join(parts2)
             k2 = norm_text(q2)
-            if k2 not in keys:
-                keys.append(k2)
-    return keys
+            if k2 not in seen_keys:
+                pairs.append((q2, k2))
+                seen_keys.add(k2)
+    return pairs
 
 
-def apply_cached_coords(items: list[dict]) -> list[dict]:
-    cache = load_cache()
+def apply_cached_coords(items: list[dict], cache: dict) -> list[dict]:
     applied = 0
     skipped = 0
 
@@ -595,8 +605,8 @@ def apply_cached_coords(items: list[dict]) -> list[dict]:
         matched = None
         source_label = None
 
-        for q_key in candidate_keys_for_item(item):
-            for prefix, src in [("google:", "google_exact"), ("arcgis:", "exact")]:
+        for _, q_key in candidate_queries_for_item(item):
+            for prefix, src in [("google:", "google_exact"), ("arcgis:", "arcgis")]:
                 entry = cache.get(prefix + q_key)
                 if isinstance(entry, dict) and entry.get("lat") is not None and entry.get("lng") is not None:
                     lat_f, lon_f = float(entry["lat"]), float(entry["lng"])
@@ -619,70 +629,93 @@ def apply_cached_coords(items: list[dict]) -> list[dict]:
             item["lng"] = None
             item["coord_source"] = None
 
-    print(f"[info] Cache-only mode: applied {applied} valid coordinates, skipped {skipped} outliers", flush=True)
+    print(f"[info] Cache lookup: applied {applied} valid coordinates, skipped {skipped} outliers", flush=True)
     return items
 
 
-def fetch_osm_pharmacies() -> list[dict]:
-    """Κατεβάζει δωρεάν όλα τα amenity=pharmacy της Κύπρου από OpenStreetMap (Overpass)."""
-    query = """
-    [out:json][timeout:35];
-    (
-      node["amenity"="pharmacy"](34.55,32.25,35.75,34.65);
-      way["amenity"="pharmacy"](34.55,32.25,35.75,34.65);
-    );
-    out center tags;
-    """
-    payload = urllib.parse.urlencode({"data": query}).encode("utf-8")
+def query_arcgis_free(single_line: str) -> list[dict]:
+    params = urllib.parse.urlencode({
+        "f": "json",
+        "SingleLine": single_line,
+        "sourceCountry": "CYP",
+        "maxLocations": 3,
+        "outFields": "Addr_type,Match_addr",
+    })
+    url = f"{ARCGIS_URL}?{params}"
+    raw = fetch_bytes(url, timeout=15)
+    data = json.loads(raw.decode("utf-8"))
+    return data.get("candidates") or []
 
-    for url in OVERPASS_URLS:
-        try:
-            raw = fetch_bytes(url, data=payload, timeout=40)
-            data = json.loads(raw.decode("utf-8"))
-            elements = data.get("elements") or []
-            osm_items: list[dict] = []
-            for el in elements:
-                tags = el.get("tags") or {}
-                lat = el.get("lat") or (el.get("center") or {}).get("lat")
-                lon = el.get("lon") or (el.get("center") or {}).get("lon")
-                if lat is None or lon is None:
+
+def geocode_missing_via_arcgis(items: list[dict], cache: dict) -> list[dict]:
+    missing = [it for it in items if it.get("lat") is None or it.get("lng") is None]
+    if not missing:
+        return items
+
+    queries_sent = 0
+    filled = 0
+    cache_dirty = False
+
+    print(f"[info] ArcGIS free geocoding for up to {len(missing)} missing pharmacies (cap: {ARCGIS_MAX_QUERIES_PER_RUN} queries)...", flush=True)
+
+    for item in missing:
+        if queries_sent >= ARCGIS_MAX_QUERIES_PER_RUN:
+            break
+
+        district = (item.get("district") or "").strip()
+        muni = (item.get("municipality") or "").strip()
+
+        for raw_q, q_key in candidate_queries_for_item(item):
+            if queries_sent >= ARCGIS_MAX_QUERIES_PER_RUN:
+                break
+
+            cache_key = "arcgis:" + q_key
+            if cache_key in cache:
+                # Ήδη δοκιμασμένο (είτε miss είτε outlier)
+                continue
+
+            try:
+                candidates = query_arcgis_free(raw_q)
+                queries_sent += 1
+                time.sleep(0.12)
+            except Exception as exc:
+                print(f"[warn] ArcGIS error for '{raw_q}': {exc}", flush=True)
+                continue
+
+            valid_match = None
+            for cand in candidates:
+                score = float(cand.get("score") or 0)
+                loc = cand.get("location") or {}
+                lat = loc.get("y")
+                lon = loc.get("x")
+                if score < 75 or lat is None or lon is None:
                     continue
-                phones = set()
-                for p_key in ("phone", "contact:phone", "mobile", "contact:mobile"):
-                    val = tags.get(p_key, "")
-                    for part in re.split(r"[;,/]", val):
-                        p8 = phone_last8(part)
-                        if p8:
-                            phones.add(p8)
-                names = [
-                    tags.get("name", ""),
-                    tags.get("name:el", ""),
-                    tags.get("name:en", ""),
-                    tags.get("alt_name", ""),
-                ]
-                osm_items.append({
-                    "lat": round(float(lat), 6),
-                    "lng": round(float(lon), 6),
-                    "phones": sorted(phones),
-                    "names_norm": norm_text(" ".join(n for n in names if n)),
-                    "street_norm": norm_text(tags.get("addr:street", "")),
-                    "housenumber": norm_text(tags.get("addr:housenumber", "")),
-                })
-            if osm_items:
-                OSM_CACHE_FILE.write_text(json.dumps(osm_items, ensure_ascii=False, indent=2), encoding="utf-8")
-                print(f"[info] Fetched {len(osm_items)} Cyprus pharmacies from OpenStreetMap", flush=True)
-                return osm_items
-        except Exception as exc:
-            print(f"[warn] Overpass mirror failed ({url}): {exc}", flush=True)
+                lat_f, lon_f = float(lat), float(lon)
+                ok_area, _ = within_expected_area(lat_f, lon_f, district, muni)
+                if ok_area:
+                    valid_match = {"lat": round(lat_f, 6), "lng": round(lon_f, 6)}
+                    break
 
-    if OSM_CACHE_FILE.exists():
-        try:
-            cached = json.loads(OSM_CACHE_FILE.read_text(encoding="utf-8"))
-            print(f"[info] Loaded {len(cached)} pharmacies from local OSM cache", flush=True)
-            return cached
-        except Exception:
-            pass
-    return []
+            if valid_match:
+                cache[cache_key] = valid_match
+                cache_dirty = True
+                item["lat"] = valid_match["lat"]
+                item["lng"] = valid_match["lng"]
+                item["coord_source"] = "arcgis"
+                filled += 1
+                break
+            else:
+                cache[cache_key] = {"miss": True}
+                cache_dirty = True
+
+        if queries_sent > 0 and queries_sent % 50 == 0:
+            print(f"[info] ArcGIS progress: {queries_sent} queries sent, {filled} valid pins added", flush=True)
+
+    if cache_dirty:
+        save_cache(cache)
+
+    print(f"[info] ArcGIS free geocoding done: {filled} new valid pins added ({queries_sent} queries)", flush=True)
+    return items
 
 
 def significant_name_tokens(name: str) -> list[str]:
@@ -692,13 +725,17 @@ def significant_name_tokens(name: str) -> list[str]:
     return [t for t in cleaned.split() if len(t) >= 4 and t not in stop]
 
 
-def match_with_osm_pharmacies(items: list[dict]) -> list[dict]:
+def match_with_local_osm_cache(items: list[dict]) -> list[dict]:
+    """Εφαρμόζει τοπική OSM cache μόνο αν υπάρχει ήδη το data/osm_pharmacies_cache.json."""
+    if not OSM_CACHE_FILE.exists():
+        return items
     missing = [it for it in items if it.get("lat") is None or it.get("lng") is None]
     if not missing:
         return items
 
-    osm_items = fetch_osm_pharmacies()
-    if not osm_items:
+    try:
+        osm_items = json.loads(OSM_CACHE_FILE.read_text(encoding="utf-8"))
+    except Exception:
         return items
 
     by_phone: dict[str, list[dict]] = {}
@@ -706,14 +743,10 @@ def match_with_osm_pharmacies(items: list[dict]) -> list[dict]:
         for p8 in o.get("phones", []):
             by_phone.setdefault(p8, []).append(o)
 
-    matched_phone = 0
-    matched_name = 0
-
+    matched = 0
     for item in missing:
         district = (item.get("district") or "").strip()
         muni = (item.get("municipality") or "").strip()
-
-        # 1. Ταίριασμα με τηλέφωνο (υψηλότερη ακρίβεια)
         item_phones = {
             p for p in (phone_last8(item.get("pharmacy_phone", "")), phone_last8(item.get("home_phone", ""))) if p
         }
@@ -730,39 +763,10 @@ def match_with_osm_pharmacies(items: list[dict]) -> list[dict]:
         if found_osm:
             item["lat"], item["lng"] = found_osm["lat"], found_osm["lng"]
             item["coord_source"] = "osm_phone"
-            matched_phone += 1
-            continue
+            matched += 1
 
-        # 2. Ταίριασμα με επώνυμο/όνομα εντός της αναμενόμενης περιοχής
-        tokens = significant_name_tokens(item.get("name", ""))
-        if not tokens:
-            continue
-
-        best_cand = None
-        best_score = 0
-        for cand in osm_items:
-            ok_area, _ = within_expected_area(cand["lat"], cand["lng"], district, muni)
-            if not ok_area:
-                continue
-            o_name = cand.get("names_norm", "")
-            if not o_name:
-                continue
-            hits = sum(1 for t in tokens if t in o_name)
-            if hits >= 2 or (len(tokens) == 1 and hits == 1 and len(tokens[0]) >= 6):
-                if hits > best_score:
-                    best_score = hits
-                    best_cand = cand
-
-        if best_cand:
-            item["lat"], item["lng"] = best_cand["lat"], best_cand["lng"]
-            item["coord_source"] = "osm_name"
-            matched_name += 1
-
-    print(
-        f"[info] OpenStreetMap matching filled {matched_phone + matched_name} missing pins "
-        f"(phone: {matched_phone}, name: {matched_name})",
-        flush=True,
-    )
+    if matched:
+        print(f"[info] Local OSM cache filled {matched} missing pins", flush=True)
     return items
 
 
@@ -956,8 +960,10 @@ def main() -> None:
 
     candidates.extend(fetch_gov_spreadsheets())
     unique_list = deduplicate_pharmacies(candidates)
-    unique_list = apply_cached_coords(unique_list)
-    unique_list = match_with_osm_pharmacies(unique_list)
+    cache = load_cache()
+    unique_list = apply_cached_coords(unique_list, cache)
+    unique_list = geocode_missing_via_arcgis(unique_list, cache)
+    unique_list = match_with_local_osm_cache(unique_list)
     unique_list = apply_manual_overrides(unique_list)
     build_address_quality_report(unique_list)
 
