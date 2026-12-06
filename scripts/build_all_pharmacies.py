@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 ONCALL_FILE = DATA_DIR / "pharmacies.json"
 SEED_FILE = DATA_DIR / "cyprus_pharmacies_seed.json"
+OVERRIDES_FILE = DATA_DIR / "manual_overrides.json"
 OUT_FILE = DATA_DIR / "all_pharmacies.json"
 CACHE_FILE = DATA_DIR / "geocode_cache.json"
 
@@ -28,6 +29,14 @@ DISTRICT_CENTERS = {
     "Λάρνακα": (34.9220, 33.6233),
     "Πάφος": (34.7768, 32.4245),
     "Αμμόχωστος": (35.0390, 33.9810),
+}
+
+DISTRICT_ALIASES = {
+    "Λευκωσία": ["λευκωσι", "nicosia"],
+    "Λεμεσός": ["λεμεσ", "limassol"],
+    "Λάρνακα": ["λαρνακ", "larnaca"],
+    "Πάφος": ["παφ", "paphos", "pafos"],
+    "Αμμόχωστος": ["αμμοχωστ", "famagusta"],
 }
 
 CY_TZ = timezone(timedelta(hours=2))
@@ -383,20 +392,49 @@ def save_cache(cache: dict) -> None:
 
 def clean_address_for_geocode(addr: str) -> str:
     s = (addr or "").replace("\n", " ").strip()
-    s = re.sub(r",?\s*(?:κατ\.?|καταστημα|shop|apt\.?|building|μεγαρο|πολυκατοικια|παρα\s+την|πλησιον|απεναντι)\b.*$", "", s, flags=re.I)
+    s = re.split(r",?\s*(?:κατ\.?|καταστημα|shop|apt\.?|building|μεγαρο|πολυκατοικια|παρα\s+την|πλησιον|απεναντι)", s, maxsplit=1, flags=re.I)[0]
     s = re.sub(r"\s+", " ", s).strip(" ,")
     return s
 
 
-def build_google_query(item: dict) -> str:
+def build_google_queries(item: dict) -> list[str]:
     district = (item.get("district") or "").strip()
     clean_addr = clean_address_for_geocode(item.get("address") or "")
     muni = (item.get("municipality") or "").strip()
-    parts = [p for p in [clean_addr, muni, district, "Cyprus"] if p]
-    return ", ".join(parts)
+    queries: list[str] = []
+
+    if clean_addr:
+        q1 = ", ".join(p for p in [clean_addr, muni, district, "Cyprus"] if p)
+        queries.append(q1)
+        # Εναλλακτικό query χωρίς πιθανούς κωδικούς κτιρίων/καταστημάτων (π.χ. 18Α, Block B)
+        street_only = re.sub(r"\b\d+[α-ωa-zA-Z]?\b", "", clean_addr)
+        street_only = re.sub(r"\s+", " ", street_only).strip(" ,")
+        if street_only and len(street_only) >= 3 and street_only != clean_addr:
+            q2 = ", ".join(p for p in [street_only, muni, district, "Cyprus"] if p)
+            if q2 not in queries:
+                queries.append(q2)
+    return queries
 
 
-def query_google_geocode(query_str: str):
+def result_matches_area(formatted_addr: str, district: str, muni: str) -> bool:
+    fa_norm = norm_text(formatted_addr)
+    if not fa_norm:
+        return False
+
+    m_norm = norm_text(muni)
+    if m_norm and len(m_norm) >= 4:
+        m_tokens = [tok for tok in re.split(r"[\s\-/]+", m_norm) if len(tok) >= 4]
+        if m_tokens and any(tok in fa_norm for tok in m_tokens):
+            return True
+
+    d_aliases = DISTRICT_ALIASES.get(district, [])
+    if d_aliases and any(alias in fa_norm for alias in d_aliases):
+        return True
+
+    return not bool(m_norm or d_aliases)
+
+
+def query_google_geocode(query_str: str, district: str = "", muni: str = ""):
     url = "https://maps.googleapis.com/maps/api/geocode/json?" + urllib.parse.urlencode({
         "address": query_str,
         "components": "country:CY",
@@ -404,45 +442,57 @@ def query_google_geocode(query_str: str):
         "key": GOOGLE_MAPS_API_KEY,
     })
     res = fetch_json(url, timeout=8)
-    status = res.get("status")
-    if status != "OK":
+    if res.get("status") != "OK":
         return None
     results = res.get("results") or []
     if not results:
         return None
-    best = results[0]
-    geom = best.get("geometry") or {}
-    loc = geom.get("location") or {}
-    loc_type = geom.get("location_type") or ""
-    lat, lon = loc.get("lat"), loc.get("lng")
 
-    if lat is not None and lon is not None and loc_type in {"ROOFTOP", "RANGE_INTERPOLATED", "GEOMETRIC_CENTER"}:
+    for cand in results[:3]:
+        geom = cand.get("geometry") or {}
+        loc = geom.get("location") or {}
+        loc_type = geom.get("location_type") or ""
+        formatted = cand.get("formatted_address") or ""
+        lat, lon = loc.get("lat"), loc.get("lng")
+
+        if lat is None or lon is None:
+            continue
+        if loc_type not in {"ROOFTOP", "RANGE_INTERPOLATED", "GEOMETRIC_CENTER"}:
+            continue
         lat_f, lon_f = float(lat), float(lon)
-        if is_in_cyprus(lat_f, lon_f):
-            return {"lat": round(lat_f, 6), "lng": round(lon_f, 6), "provider": "google", "precision": loc_type}
+        if not is_in_cyprus(lat_f, lon_f):
+            continue
+        if not result_matches_area(formatted, district, muni):
+            continue
+
+        return {
+            "lat": round(lat_f, 6),
+            "lng": round(lon_f, 6),
+            "provider": "google",
+            "precision": loc_type,
+        }
+
     return None
 
 
 def geocode_with_google(items: list[dict]) -> list[dict]:
     cache = load_cache()
-    # Καθαρίζουμε προηγούμενες εγγραφές Google ώστε να ξαναγίνει καθαρή γεωκωδικοποίηση
     stale_google_keys = [k for k in cache.keys() if str(k).startswith("google:")]
     for k in stale_google_keys:
         del cache[k]
 
-    queries_to_run: dict[str, str] = {}
+    queries_to_run: dict[str, tuple[str, str, str]] = {}
 
     for item in items:
-        clean_addr = clean_address_for_geocode(item.get("address") or "")
-        if not clean_addr:
-            continue
-        full_q = build_google_query(item)
-        cache_key = "google:" + norm_text(full_q)
-        if cache_key not in cache and len(queries_to_run) < MAX_GOOGLE_REQUESTS:
-            queries_to_run[cache_key] = full_q
+        district = (item.get("district") or "").strip()
+        muni = (item.get("municipality") or "").strip()
+        for q_str in build_google_queries(item):
+            cache_key = "google:" + norm_text(q_str)
+            if cache_key not in cache and len(queries_to_run) < MAX_GOOGLE_REQUESTS:
+                queries_to_run[cache_key] = (q_str, district, muni)
 
     total_q = len(queries_to_run)
-    print(f"[info] Geocoding {total_q} addresses via Google Maps API (hard cap: {MAX_GOOGLE_REQUESTS})...", flush=True)
+    print(f"[info] Geocoding {total_q} queries via Google Maps API (hard cap: {MAX_GOOGLE_REQUESTS})...", flush=True)
 
     done_count = 0
     found_count = 0
@@ -450,7 +500,10 @@ def geocode_with_google(items: list[dict]) -> list[dict]:
     if queries_to_run:
         pool = concurrent.futures.ThreadPoolExecutor(max_workers=8)
         try:
-            future_map = {pool.submit(query_google_geocode, q_str): k for k, q_str in queries_to_run.items()}
+            future_map = {
+                pool.submit(query_google_geocode, q_str, dist, m): k
+                for k, (q_str, dist, m) in queries_to_run.items()
+            }
             for fut in concurrent.futures.as_completed(future_map):
                 k = future_map[fut]
                 done_count += 1
@@ -462,20 +515,22 @@ def geocode_with_google(items: list[dict]) -> list[dict]:
                 if coords:
                     found_count += 1
                 if done_count % 100 == 0 or done_count == total_q:
-                    print(f"[info] Google Geocoding progress: {done_count}/{total_q} ({found_count} exact matches)", flush=True)
+                    print(f"[info] Google Geocoding progress: {done_count}/{total_q} ({found_count} verified matches)", flush=True)
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 
     google_applied = 0
     missing_coords = 0
     for item in items:
-        clean_addr = clean_address_for_geocode(item.get("address") or "")
-        full_q = build_google_query(item)
-        g_key = "google:" + norm_text(full_q)
-        c = cache.get(g_key) if clean_addr else None
+        matched_coords = None
+        for q_str in build_google_queries(item):
+            c = cache.get("google:" + norm_text(q_str))
+            if c and c.get("lat") is not None and c.get("lng") is not None:
+                matched_coords = c
+                break
 
-        if c and c.get("lat") is not None and c.get("lng") is not None:
-            item["lat"], item["lng"] = c["lat"], c["lng"]
+        if matched_coords:
+            item["lat"], item["lng"] = matched_coords["lat"], matched_coords["lng"]
             item["coord_source"] = "google_exact"
             google_applied += 1
         else:
@@ -484,7 +539,7 @@ def geocode_with_google(items: list[dict]) -> list[dict]:
             item["coord_source"] = None
             missing_coords += 1
 
-    print(f"[info] Google exact applied: {google_applied}, list-only (no false pins): {missing_coords}", flush=True)
+    print(f"[info] Google verified applied: {google_applied}, list-only (no false pins): {missing_coords}", flush=True)
     save_cache(cache)
     return items
 
@@ -493,20 +548,72 @@ def apply_cached_coords(items: list[dict]) -> list[dict]:
     cache = load_cache()
     applied = 0
     for item in items:
-        clean_addr = clean_address_for_geocode(item.get("address") or "")
-        full_q = build_google_query(item)
-        g_c = cache.get("google:" + norm_text(full_q))
-        a_c = cache.get("arcgis:" + norm_text(full_q))
-        c = g_c if (g_c and g_c.get("lat") is not None) else a_c
-        if c and c.get("lat") is not None and c.get("lng") is not None:
-            item["lat"], item["lng"] = c["lat"], c["lng"]
-            item["coord_source"] = "google_exact" if c is g_c else "exact"
+        matched = None
+        source_label = None
+        for q_str in build_google_queries(item):
+            g_c = cache.get("google:" + norm_text(q_str))
+            if g_c and g_c.get("lat") is not None and g_c.get("lng") is not None:
+                matched = g_c
+                source_label = "google_exact"
+                break
+        if matched is None:
+            for q_str in build_google_queries(item):
+                a_c = cache.get("arcgis:" + norm_text(q_str))
+                if a_c and a_c.get("lat") is not None and a_c.get("lng") is not None:
+                    matched = a_c
+                    source_label = "exact"
+                    break
+
+        if matched:
+            item["lat"], item["lng"] = matched["lat"], matched["lng"]
+            item["coord_source"] = source_label
             applied += 1
         else:
             item["lat"] = None
             item["lng"] = None
             item["coord_source"] = None
     print(f"[info] Applied {applied} cached coordinates (no API key active)", flush=True)
+    return items
+
+
+def apply_manual_overrides(items: list[dict]) -> list[dict]:
+    if not OVERRIDES_FILE.exists():
+        return items
+    try:
+        raw = json.loads(OVERRIDES_FILE.read_text(encoding="utf-8"))
+        overrides = raw.get("overrides", raw if isinstance(raw, list) else [])
+    except Exception as exc:
+        print(f"[warn] Could not read {OVERRIDES_FILE}: {exc}", flush=True)
+        return items
+
+    applied = 0
+    for item in items:
+        i_name = norm_text(item.get("name", "")).replace("φαρμακειο", "").strip()
+        i_addr = norm_text(item.get("address", ""))
+        i_muni = norm_text(item.get("municipality", ""))
+
+        for ov in overrides:
+            ov_name = norm_text(ov.get("name", "")).replace("φαρμακειο", "").strip()
+            ov_addr = norm_text(ov.get("address", ""))
+            ov_muni = norm_text(ov.get("municipality", ""))
+            lat = ov.get("lat")
+            lng = ov.get("lng")
+            if lat is None or lng is None:
+                continue
+
+            name_match = bool(ov_name and ov_name in i_name)
+            addr_match = bool(ov_addr and ov_addr in i_addr)
+            muni_match = (not ov_muni) or (ov_muni in i_muni)
+
+            if muni_match and (name_match or addr_match):
+                item["lat"] = round(float(lat), 6)
+                item["lng"] = round(float(lng), 6)
+                item["coord_source"] = "manual_override"
+                applied += 1
+                break
+
+    if applied:
+        print(f"[info] Applied {applied} manual coordinate overrides", flush=True)
     return items
 
 
@@ -598,6 +705,8 @@ def main() -> None:
         unique_list = geocode_with_google(unique_list)
     else:
         unique_list = apply_cached_coords(unique_list)
+
+    unique_list = apply_manual_overrides(unique_list)
 
     now_cy = datetime.now(NICOSIA_TZ)
     output = {
