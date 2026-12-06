@@ -2,6 +2,7 @@ import concurrent.futures
 import io
 import json
 import math
+import os
 import re
 import time
 import urllib.parse
@@ -19,6 +20,8 @@ OUT_FILE = DATA_DIR / "all_pharmacies.json"
 CACHE_FILE = DATA_DIR / "geocode_cache.json"
 
 GOV_PAGE_URL = "https://www.gov.cy/moh-phs/documents/diimereyonta-farmakeia/"
+GOOGLE_MAPS_API_KEY = os.environ.get("GOOGLE_MAPS_API_KEY", "").strip()
+MAX_GOOGLE_REQUESTS = 800
 
 DISTRICT_CENTERS = {
     "Λευκωσία": (35.1667, 33.3667),
@@ -113,7 +116,7 @@ def fetch_bytes(url: str, data: bytes | None = None, headers: dict | None = None
         return resp.read()
 
 
-def fetch_json(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 6):
+def fetch_json(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 8):
     raw = fetch_bytes(url, data=data, headers=headers, timeout=timeout)
     return json.loads(raw.decode("utf-8"))
 
@@ -381,9 +384,7 @@ def save_cache(cache: dict) -> None:
 
 def clean_address_for_geocode(addr: str) -> str:
     s = (addr or "").replace("\n", " ").strip()
-    # Αφαίρεση "Κατ. 2", "Κατάστημα 3", "Μέγαρο...", "Πολυκατοικία..."
     s = re.sub(r",?\s*(?:κατ\.?|καταστημα|shop|apt\.?|building|μεγαρο|πολυκατοικια)\b.*$", "", s, flags=re.I)
-    # Ανάπτυξη κοινών κυπριακών συντομογραφιών
     s = re.sub(r"\bΛεωφ\.?\s*", "Λεωφόρος ", s, flags=re.I)
     s = re.sub(r"\bΑρχ\.?\s*", "Αρχιεπισκόπου ", s, flags=re.I)
     s = re.sub(r"\bΑγ\.?\s*", "Αγίου ", s, flags=re.I)
@@ -391,45 +392,38 @@ def clean_address_for_geocode(addr: str) -> str:
     return s
 
 
-def query_arcgis(query_str: str):
-    url = "https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?" + urllib.parse.urlencode({
-        "SingleLine": query_str,
-        "sourceCountry": "CYP",
-        "outFields": "Addr_type,Match_addr",
-        "maxLocations": 1,
-        "f": "pjson",
+def query_google_geocode(query_str: str):
+    url = "https://maps.googleapis.com/maps/api/geocode/json?" + urllib.parse.urlencode({
+        "address": query_str,
+        "components": "country:CY",
+        "language": "el",
+        "key": GOOGLE_MAPS_API_KEY,
     })
-    res = fetch_json(url, timeout=6)
-    candidates = res.get("candidates") or []
-    if not candidates:
+    res = fetch_json(url, timeout=8)
+    status = res.get("status")
+    if status != "OK":
         return None
-    best = candidates[0]
-    score = float(best.get("score") or 0)
-    attrs = best.get("attributes") or {}
-    addr_type = str(attrs.get("Addr_type") or "")
-    loc = best.get("location") or {}
-    lat, lon = loc.get("y"), loc.get("x")
+    results = res.get("results") or []
+    if not results:
+        return None
+    best = results[0]
+    geom = best.get("geometry") or {}
+    loc = geom.get("location") or {}
+    loc_type = geom.get("location_type") or ""
+    lat, lon = loc.get("lat"), loc.get("lng")
 
-    # Κρατάμε μόνο ακριβή αποτελέσματα οδού/κτιρίου/POI (όχι γενικό κέντρο πόλης/κοινότητας)
-    allowed_types = {
-        "PointAddress", "StreetAddress", "StreetInt", "StreetName",
-        "Subaddress", "POI", "StreetAddressExt", "DistanceMarker"
-    }
-    if lat is not None and lon is not None and score >= 75 and addr_type in allowed_types:
+    if lat is not None and lon is not None and loc_type in {"ROOFTOP", "RANGE_INTERPOLATED", "GEOMETRIC_CENTER"}:
         lat_f, lon_f = float(lat), float(lon)
         if is_in_cyprus(lat_f, lon_f):
-            return {"lat": round(lat_f, 6), "lng": round(lon_f, 6), "provider": "arcgis"}
+            return {"lat": round(lat_f, 6), "lng": round(lon_f, 6), "provider": "google", "precision": loc_type}
     return None
 
 
-def geocode_with_arcgis(items: list[dict], max_seconds: int = 120) -> list[dict]:
+def geocode_with_google(items: list[dict]) -> list[dict]:
     cache = load_cache()
     queries_to_run: dict[str, str] = {}
 
     for item in items:
-        has_exact = item.get("lat") is not None and item.get("lng") is not None and item.get("coord_source") == "exact"
-        if has_exact:
-            continue
         district = item.get("district") or "Λευκωσία"
         clean_addr = clean_address_for_geocode(item.get("address") or "")
         muni = (item.get("municipality") or "").strip()
@@ -437,64 +431,80 @@ def geocode_with_arcgis(items: list[dict], max_seconds: int = 120) -> list[dict]
             continue
 
         full_q = f"{clean_addr}, {muni}, {district}, Cyprus".strip(" ,")
-        cache_key = "arcgis:" + norm_text(full_q)
-        if cache_key not in cache:
+        cache_key = "google:" + norm_text(full_q)
+        if cache_key not in cache and len(queries_to_run) < MAX_GOOGLE_REQUESTS:
             queries_to_run[cache_key] = full_q
 
     total_q = len(queries_to_run)
-    print(f"[info] Geocoding {total_q} addresses via ArcGIS (budget: {max_seconds}s)...", flush=True)
+    print(f"[info] Geocoding {total_q} addresses via Google Maps API (hard cap: {MAX_GOOGLE_REQUESTS})...", flush=True)
 
-    start_ts = time.monotonic()
     done_count = 0
     found_count = 0
 
     if queries_to_run:
-        pool = concurrent.futures.ThreadPoolExecutor(max_workers=6)
+        pool = concurrent.futures.ThreadPoolExecutor(max_workers=8)
         try:
-            future_map = {pool.submit(query_arcgis, q_str): k for k, q_str in queries_to_run.items()}
+            future_map = {pool.submit(query_google_geocode, q_str): k for k, q_str in queries_to_run.items()}
             for fut in concurrent.futures.as_completed(future_map):
                 k = future_map[fut]
                 done_count += 1
                 try:
-                    coords = fut.result(timeout=7)
+                    coords = fut.result(timeout=10)
                 except Exception:
                     coords = None
-                cache[k] = coords  # Αποθηκεύουμε και το None για να μην ξαναρωτάμε άσκοπα
+                cache[k] = coords
                 if coords:
                     found_count += 1
                 if done_count % 100 == 0 or done_count == total_q:
-                    print(f"[info] ArcGIS progress: {done_count}/{total_q} ({found_count} exact matches)", flush=True)
-                if (time.monotonic() - start_ts) >= max_seconds:
-                    print(f"[info] Reached {max_seconds}s budget; saving progress.", flush=True)
-                    break
+                    print(f"[info] Google Geocoding progress: {done_count}/{total_q} ({found_count} exact matches)", flush=True)
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 
-    exact_applied = 0
+    google_applied = 0
+    fallback_kept = 0
     missing_coords = 0
     for item in items:
-        if item.get("lat") is not None and item.get("lng") is not None and item.get("coord_source") == "exact":
-            continue
-
         district = item.get("district") or "Λευκωσία"
         clean_addr = clean_address_for_geocode(item.get("address") or "")
         muni = (item.get("municipality") or "").strip()
         full_q = f"{clean_addr}, {muni}, {district}, Cyprus".strip(" ,")
-        cache_key = "arcgis:" + norm_text(full_q)
+        g_key = "google:" + norm_text(full_q)
 
-        c = cache.get(cache_key)
+        c = cache.get(g_key)
         if c and c.get("lat") is not None and c.get("lng") is not None:
             item["lat"], item["lng"] = c["lat"], c["lng"]
-            item["coord_source"] = "exact"
-            exact_applied += 1
+            item["coord_source"] = "google_exact"
+            google_applied += 1
+        elif item.get("lat") is not None and item.get("lng") is not None:
+            fallback_kept += 1
         else:
             item["lat"] = None
             item["lng"] = None
             item["coord_source"] = None
             missing_coords += 1
 
-    print(f"[info] ArcGIS exact applied: {exact_applied}, without exact street match (list-only): {missing_coords}", flush=True)
+    print(f"[info] Google exact applied: {google_applied}, previous exact kept: {fallback_kept}, list-only: {missing_coords}", flush=True)
     save_cache(cache)
+    return items
+
+
+def apply_cached_coords(items: list[dict]) -> list[dict]:
+    cache = load_cache()
+    applied = 0
+    for item in items:
+        district = item.get("district") or "Λευκωσία"
+        clean_addr = clean_address_for_geocode(item.get("address") or "")
+        muni = (item.get("municipality") or "").strip()
+        full_q = f"{clean_addr}, {muni}, {district}, Cyprus".strip(" ,")
+
+        g_c = cache.get("google:" + norm_text(full_q))
+        a_c = cache.get("arcgis:" + norm_text(full_q))
+        c = g_c if (g_c and g_c.get("lat") is not None) else a_c
+        if c and c.get("lat") is not None and c.get("lng") is not None:
+            item["lat"], item["lng"] = c["lat"], c["lng"]
+            item["coord_source"] = "google_exact" if c is g_c else "exact"
+            applied += 1
+    print(f"[info] Applied {applied} cached coordinates (no API key active)", flush=True)
     return items
 
 
@@ -536,11 +546,11 @@ def deduplicate_pharmacies(candidates: list[dict]) -> list[dict]:
                 if val is not None and str(val).strip() not in ("", "0", "None"):
                     if not matched.get(field) or str(matched.get(field)).strip() in ("", "0"):
                         matched[field] = val
-            if cand.get("lat") is not None and cand.get("lng") is not None and cand.get("coord_source") == "exact":
-                if matched.get("lat") is None or matched.get("coord_source") != "exact":
+            if cand.get("lat") is not None and cand.get("lng") is not None and cand.get("coord_source") in ("google_exact", "exact"):
+                if matched.get("lat") is None or matched.get("coord_source") != "google_exact":
                     matched["lat"] = cand["lat"]
                     matched["lng"] = cand["lng"]
-                    matched["coord_source"] = "exact"
+                    matched["coord_source"] = cand.get("coord_source")
 
     for idx, p in enumerate(merged, start=1):
         p["id"] = f"cy-pharm-{idx:04d}"
@@ -573,7 +583,7 @@ def main() -> None:
             prev_items = prev_payload.get("pharmacies", [])
             kept = 0
             for p in prev_items:
-                if p.get("lat") is not None and p.get("lng") is not None and p.get("coord_source") == "exact":
+                if p.get("lat") is not None and p.get("lng") is not None and p.get("coord_source") in ("google_exact", "exact"):
                     candidates.append(dict(p))
                     kept += 1
             print(f"[info] Preserved {kept} existing exact rows from {OUT_FILE.name}", flush=True)
@@ -595,7 +605,11 @@ def main() -> None:
 
     candidates.extend(fetch_gov_spreadsheets())
     unique_list = deduplicate_pharmacies(candidates)
-    unique_list = geocode_with_arcgis(unique_list, max_seconds=120)
+
+    if GOOGLE_MAPS_API_KEY:
+        unique_list = geocode_with_google(unique_list)
+    else:
+        unique_list = apply_cached_coords(unique_list)
 
     now_cy = datetime.now(NICOSIA_TZ)
     output = {
