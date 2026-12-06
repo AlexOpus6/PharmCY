@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T17:46:00.180844+02:00",
+  "updated_at": "2026-12-06T17:54:13.938541+02:00",
   "count": 693,
   "pharmacies": [
     {
@@ -1919,20 +1919,6 @@
       "id": "cy-pharm-0133"
     },
     {
-      "name": "Φαρμακείο Λάμπη Μαρία",
-      "address": "Αρχ. Μακαρίου ΙΙΙ & Γρηγ. Αυξεντίου 2 Ακάμια Centre, κατ. 9",
-      "address_extra": "Ακάμια Centre",
-      "municipality": "Λάρνακα",
-      "district": "Λάρνακα",
-      "pharmacy_phone": "+35724626447",
-      "home_phone": "+35724361185",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0134"
-    },
-    {
       "name": "Φαρμακείο Ζόππος Κωνσταντίνος",
       "address": "Λεωφ. Φανερωμένης 122",
       "address_extra": "Έναντι φούρνου Ζορπάς",
@@ -1944,7 +1930,7 @@
       "lng": 33.620458,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0135"
+      "id": "cy-pharm-0134"
     },
     {
       "name": "Φαρμακείο Αντωνίου Φλώρα",
@@ -1958,7 +1944,7 @@
       "lng": 33.588605,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0136"
+      "id": "cy-pharm-0135"
     },
     {
       "name": "Φαρμακείο Καλαϊτζή Παναγιώτα",
@@ -1972,7 +1958,7 @@
       "lng": 33.630976,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0137"
+      "id": "cy-pharm-0136"
     },
     {
       "name": "Φαρμακείο Ραμιρέζ Λύδια",
@@ -1986,7 +1972,7 @@
       "lng": 33.616688,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0138"
+      "id": "cy-pharm-0137"
     },
     {
       "name": "Φαρμακείο Τρουλλή Άννα",
@@ -2000,7 +1986,7 @@
       "lng": 33.572785,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0139"
+      "id": "cy-pharm-0138"
     },
     {
       "name": "Φαρμακείο Γιώρκας Γεώργιος",
@@ -2014,7 +2000,7 @@
       "lng": 33.633539,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0140"
+      "id": "cy-pharm-0139"
     },
     {
       "name": "Φαρμακείο Καλαϊτζή Άντρη",
@@ -2028,7 +2014,7 @@
       "lng": 33.607989,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0141"
+      "id": "cy-pharm-0140"
     },
     {
       "name": "Φαρμακείο Τσαγγάρη Νικόλας",
@@ -2042,7 +2028,7 @@
       "lng": 33.617999,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0142"
+      "id": "cy-pharm-0141"
     },
     {
       "name": "Φαρμακείο Πανούσης Ανδρέας",
@@ -2056,7 +2042,7 @@
       "lng": 33.622709,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0143"
+      "id": "cy-pharm-0142"
     },
     {
       "name": "Φαρμακείο Παπαδοπούλου Λίζα",
@@ -2070,21 +2056,7 @@
       "lng": 33.621478,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0144"
-    },
-    {
-      "name": "Φαρμακείο Τισιένκο Βικτώρια",
-      "address": "Αρχ. Μακαρίου ΙΙΙ 31, Μενεού",
-      "address_extra": "0.0",
-      "municipality": "Μενεού",
-      "district": "Λάρνακα",
-      "pharmacy_phone": "+35724427788",
-      "home_phone": "+35799864884",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0145"
+      "id": "cy-pharm-0143"
     },
     {
       "name": "Φαρμακείο Σμυρίλλη - Πύλα Χριστίνα",
@@ -2098,7 +2070,7 @@
       "lng": 33.624127,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0146"
+      "id": "cy-pharm-0144"
     },
     {
       "name": "Φαρμακείο Πασχάλης Κωνσταντίνος",
@@ -2112,7 +2084,7 @@
       "lng": 33.612987,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0147"
+      "id": "cy-pharm-0145"
     },
     {
       "name": "Φαρμακείο Ταντελές Νικόλας",
@@ -2126,7 +2098,7 @@
       "lng": 33.575661,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0148"
+      "id": "cy-pharm-0146"
     },
     {
       "name": "Φαρμακείο Συμεού Ελένη",
@@ -2140,7 +2112,7 @@
       "lng": 33.616153,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0149"
+      "id": "cy-pharm-0147"
     },
     {
       "name": "Φαρμακείο Περικλέους Ζόριτσα",
@@ -2154,7 +2126,7 @@
       "lng": 33.619208,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0150"
+      "id": "cy-pharm-0148"
     },
     {
       "name": "Φαρμακείο Κωνσταντινίδου Αναστασία",
@@ -2168,21 +2140,7 @@
       "lng": 33.625895,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0151"
-    },
-    {
-      "name": "Φαρμακείο Νικολάου Κρίστια",
-      "address": "Τάσου Μιτσόπουλου (Πιαλε Πασσια) 15, Sandy Beach A, KAT. 4",
-      "address_extra": "Πλησίον Makou",
-      "municipality": "Λάρνακα",
-      "district": "Λάρνακα",
-      "pharmacy_phone": "+35724656554",
-      "home_phone": "+35799710617",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0152"
+      "id": "cy-pharm-0149"
     },
     {
       "name": "Φαρμακείο Ορφανίδης Μισιέλ",
@@ -2196,7 +2154,7 @@
       "lng": 33.632843,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0153"
+      "id": "cy-pharm-0150"
     },
     {
       "name": "Φαρμακείο Σεργίου Σάββας",
@@ -2210,21 +2168,7 @@
       "lng": 33.623428,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0154"
-    },
-    {
-      "name": "Φαρμακείο Ευλαβής Ανδρέας",
-      "address": "Γρηγ. Αυξεντίου και Νικ. Μυλωνά, γωνία",
-      "address_extra": "Μέγαρο Κάριδερς, φώτα Αμερικανικής Ακαδημίας",
-      "municipality": "Λάρνακα",
-      "district": "Λάρνακα",
-      "pharmacy_phone": "+35724651317",
-      "home_phone": "+35724662689",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0155"
+      "id": "cy-pharm-0151"
     },
     {
       "name": "Φαρμακείο Κληρίδης Αντώνης",
@@ -2238,7 +2182,7 @@
       "lng": 33.627194,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0156"
+      "id": "cy-pharm-0152"
     },
     {
       "name": "Φαρμακείο Κωνσταντίνου Μάριος",
@@ -2252,7 +2196,7 @@
       "lng": 33.625817,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0157"
+      "id": "cy-pharm-0153"
     },
     {
       "name": "Φαρμακείο Γρηγοράς Αντώνης",
@@ -2266,7 +2210,7 @@
       "lng": 33.630961,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0158"
+      "id": "cy-pharm-0154"
     },
     {
       "name": "Φαρμακείο Καραγιάννη Άρτεμις",
@@ -2280,7 +2224,7 @@
       "lng": 33.60513,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0159"
+      "id": "cy-pharm-0155"
     },
     {
       "name": "Φαρμακείο Γεωργιάδου - Χριστοδούλου Ελένη",
@@ -2294,7 +2238,7 @@
       "lng": 33.627933,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0160"
+      "id": "cy-pharm-0156"
     },
     {
       "name": "Φαρμακείο Σεβέρης Μάριος",
@@ -2308,7 +2252,7 @@
       "lng": 33.634209,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0161"
+      "id": "cy-pharm-0157"
     },
     {
       "name": "Φαρμακείο Κουλουμά Δημητρίου Άννα",
@@ -2322,7 +2266,7 @@
       "lng": 33.612511,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0162"
+      "id": "cy-pharm-0158"
     },
     {
       "name": "Φαρμακείο Ριζέκ Ανδρέας",
@@ -2336,7 +2280,7 @@
       "lng": 33.583002,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0163"
+      "id": "cy-pharm-0159"
     },
     {
       "name": "Φαρμακείο Παπαχρίστου Ελισάβετ",
@@ -2350,7 +2294,7 @@
       "lng": 33.621599,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0164"
+      "id": "cy-pharm-0160"
     },
     {
       "name": "Φαρμακείο Μουόσα Χασάν",
@@ -2364,21 +2308,7 @@
       "lng": 33.614204,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0165"
-    },
-    {
-      "name": "Φαρμακείο Ζαχαρία Ζαχάρω",
-      "address": "Λεωφόρος 1ης Απριλίου 87, Αραδίππου",
-      "address_extra": "500m από Υπεραγορά Σπύρος",
-      "municipality": "Αραδίππου",
-      "district": "Λάρνακα",
-      "pharmacy_phone": "+35724322050",
-      "home_phone": "+35724322050",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0166"
+      "id": "cy-pharm-0161"
     },
     {
       "name": "Φαρμακείο Βέρνη Λένια",
@@ -2392,7 +2322,7 @@
       "lng": 33.615548,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0167"
+      "id": "cy-pharm-0162"
     },
     {
       "name": "Φαρμακείο Βάρδα Άντρεα",
@@ -2406,21 +2336,7 @@
       "lng": 33.655071,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0168"
-    },
-    {
-      "name": "Φαρμακείο Καίμης Κύπρος",
-      "address": "Αρχιεπισκόπου Μακαρίου ΙΙΙ 88",
-      "address_extra": "Έναντι PEUGEOT",
-      "municipality": "Λάρνακα",
-      "district": "Λάρνακα",
-      "pharmacy_phone": "+35724637044",
-      "home_phone": "+35724626339",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0169"
+      "id": "cy-pharm-0163"
     },
     {
       "name": "Φαρμακείο Χριστοδούλου Παύλος",
@@ -2434,7 +2350,7 @@
       "lng": 33.634224,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0170"
+      "id": "cy-pharm-0164"
     },
     {
       "name": "Φαρμακείο Κυπριανού Αλέξης",
@@ -2448,21 +2364,7 @@
       "lng": 33.599445,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0171"
-    },
-    {
-      "name": "Φαρμακείο Γεωργίου Λευτέρης",
-      "address": "Λεωφ. Αγίων Αναργύρων 50",
-      "address_extra": "Πλησίον Τεχνικής Σχολής",
-      "municipality": "Λάρνακα",
-      "district": "Λάρνακα",
-      "pharmacy_phone": "+35724631390",
-      "home_phone": "+35799533388",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0172"
+      "id": "cy-pharm-0165"
     },
     {
       "name": "Φαρμακείο Αποστολίδης Παύλος",
@@ -2476,7 +2378,7 @@
       "lng": 33.636844,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0173"
+      "id": "cy-pharm-0166"
     },
     {
       "name": "Φαρμακείο Πύριλλου Ηλιάνα",
@@ -2490,7 +2392,7 @@
       "lng": 33.591981,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0174"
+      "id": "cy-pharm-0167"
     },
     {
       "name": "Φαρμακείο Γιαννίτσαρου Σάββια",
@@ -2504,7 +2406,7 @@
       "lng": 33.630688,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0175"
+      "id": "cy-pharm-0168"
     },
     {
       "name": "Φαρμακείο Χρίστου Μελίνα",
@@ -2518,7 +2420,7 @@
       "lng": 33.592247,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0176"
+      "id": "cy-pharm-0169"
     },
     {
       "name": "Φαρμακείο Νίνος Ιωάννης",
@@ -2532,7 +2434,7 @@
       "lng": 33.626323,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0177"
+      "id": "cy-pharm-0170"
     },
     {
       "name": "Φαρμακείο Χριστοδούλου Μαργαρίτα",
@@ -2546,7 +2448,7 @@
       "lng": 33.635289,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0178"
+      "id": "cy-pharm-0171"
     },
     {
       "name": "Φαρμακείο Κωνσταντίνου Καλλιόπη",
@@ -2560,7 +2462,7 @@
       "lng": 33.591387,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0179"
+      "id": "cy-pharm-0172"
     },
     {
       "name": "Φαρμακείο Ιωαννίδου Χρυστάλλα",
@@ -2574,7 +2476,7 @@
       "lng": 33.617747,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0180"
+      "id": "cy-pharm-0173"
     },
     {
       "name": "Φαρμακείο Ευθυμίου Έλενα",
@@ -2588,7 +2490,7 @@
       "lng": 33.590639,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0181"
+      "id": "cy-pharm-0174"
     },
     {
       "name": "Φαρμακείο Ζαχαρίου Αδαμαντία",
@@ -2602,7 +2504,7 @@
       "lng": 33.62027,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0182"
+      "id": "cy-pharm-0175"
     },
     {
       "name": "Φαρμακείο Γεωργίου Γεωργία",
@@ -2616,7 +2518,7 @@
       "lng": 33.605425,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0183"
+      "id": "cy-pharm-0176"
     },
     {
       "name": "Φαρμακείο Σωκράτους - Κυπριανού Ελένη",
@@ -2630,21 +2532,7 @@
       "lng": 33.634045,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0184"
-    },
-    {
-      "name": "Φαρμακείο Ανδρέου Νίκη",
-      "address": "Γεωργίου Χριστοδουλίδη 5",
-      "address_extra": "Μεταξύ κυκλικού κόμβου Kleima και κυκλικου κόμβου νέου ΓΣΖ",
-      "municipality": "Λάρνακα",
-      "district": "Λάρνακα",
-      "pharmacy_phone": "+35724250900",
-      "home_phone": "+35794065505",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0185"
+      "id": "cy-pharm-0177"
     },
     {
       "name": "Φαρμακείο Ρωτή Χριστοφόρα",
@@ -2658,7 +2546,7 @@
       "lng": 33.621483,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0186"
+      "id": "cy-pharm-0178"
     },
     {
       "name": "Φαρμακείο Κυρίτσης Μάριος",
@@ -2672,7 +2560,7 @@
       "lng": 33.62728,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0187"
+      "id": "cy-pharm-0179"
     },
     {
       "name": "Φαρμακείο Περδίκη Κωνσταντίνα",
@@ -2686,7 +2574,7 @@
       "lng": 33.348265,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0188"
+      "id": "cy-pharm-0180"
     },
     {
       "name": "Φαρμακείο Χατζηαποστόλου Γεώργιος",
@@ -2700,7 +2588,7 @@
       "lng": 33.377697,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0189"
+      "id": "cy-pharm-0181"
     },
     {
       "name": "Φαρμακείο Σαριμπέκοβα Κριστίνα",
@@ -2714,7 +2602,7 @@
       "lng": 33.338474,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0190"
+      "id": "cy-pharm-0182"
     },
     {
       "name": "Φαρμακείο Αθανασιάδου Δέσποινα",
@@ -2728,7 +2616,7 @@
       "lng": 33.36652,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0191"
+      "id": "cy-pharm-0183"
     },
     {
       "name": "Φαρμακείο Κίκας Μιχάλης",
@@ -2742,7 +2630,7 @@
       "lng": 33.414434,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0192"
+      "id": "cy-pharm-0184"
     },
     {
       "name": "Φαρμακείο Αρέστη Παναγιώτης",
@@ -2756,7 +2644,7 @@
       "lng": 33.331086,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0193"
+      "id": "cy-pharm-0185"
     },
     {
       "name": "Φαρμακείο Καλλιτσιώνη Αναστασία",
@@ -2770,7 +2658,7 @@
       "lng": 33.386864,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0194"
+      "id": "cy-pharm-0186"
     },
     {
       "name": "Φαρμακείο Τοούλας Ανδρέας",
@@ -2784,7 +2672,7 @@
       "lng": 33.376599,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0195"
+      "id": "cy-pharm-0187"
     },
     {
       "name": "Φαρμακείο Κάρενου Άννα",
@@ -2798,7 +2686,7 @@
       "lng": 33.32324,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0196"
+      "id": "cy-pharm-0188"
     },
     {
       "name": "Φαρμακείο Παπαηρακλέους Ιωάννα",
@@ -2812,7 +2700,7 @@
       "lng": 33.332246,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0197"
+      "id": "cy-pharm-0189"
     },
     {
       "name": "Φαρμακείο Αντωνίου Ιωάννης",
@@ -2826,7 +2714,7 @@
       "lng": 33.379068,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0198"
+      "id": "cy-pharm-0190"
     },
     {
       "name": "Φαρμακείο Αριστοδήμου Κωνσταντίνα",
@@ -2840,7 +2728,7 @@
       "lng": 33.356471,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0199"
+      "id": "cy-pharm-0191"
     },
     {
       "name": "Φαρμακείο Χριστοδούλου Κυπρούλλα",
@@ -2854,7 +2742,7 @@
       "lng": 33.36848,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0200"
+      "id": "cy-pharm-0192"
     },
     {
       "name": "Φαρμακείο Παναγή Μαρία",
@@ -2868,7 +2756,7 @@
       "lng": 33.338388,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0201"
+      "id": "cy-pharm-0193"
     },
     {
       "name": "Φαρμακείο Κυριακούδης Μιχάλης",
@@ -2882,7 +2770,7 @@
       "lng": 33.368946,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0202"
+      "id": "cy-pharm-0194"
     },
     {
       "name": "Φαρμακείο Κουσπής Μάριος",
@@ -2896,7 +2784,7 @@
       "lng": 33.29178,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0203"
+      "id": "cy-pharm-0195"
     },
     {
       "name": "Φαρμακείο Κολιού Άννα",
@@ -2910,7 +2798,7 @@
       "lng": 33.319429,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0204"
+      "id": "cy-pharm-0196"
     },
     {
       "name": "Φαρμακείο Ιωαννίδου Φρύνη",
@@ -2924,7 +2812,7 @@
       "lng": 33.329287,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0205"
+      "id": "cy-pharm-0197"
     },
     {
       "name": "Φαρμακείο Παναγή Γρηγόριος",
@@ -2938,7 +2826,7 @@
       "lng": 33.35239,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0206"
+      "id": "cy-pharm-0198"
     },
     {
       "name": "Φαρμακείο Κόκκινος Τάσος",
@@ -2952,7 +2840,7 @@
       "lng": 33.306135,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0207"
+      "id": "cy-pharm-0199"
     },
     {
       "name": "Φαρμακείο Χριστοφόρου Στέλιος",
@@ -2966,21 +2854,7 @@
       "lng": 33.38833,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0208"
-    },
-    {
-      "name": "Φαρμακείο Κυριάκου Στυλιανού Στέλιος",
-      "address": "Αγίου Παύλου 101",
-      "address_extra": "Πλησίον Ιπποδρόμου",
-      "municipality": "Άγιος Δομέτιος",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722771122",
-      "home_phone": "+35722590272",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0209"
+      "id": "cy-pharm-0200"
     },
     {
       "name": "Φαρμακείο Σωκράτους Λουϊζα",
@@ -2994,7 +2868,7 @@
       "lng": 33.352729,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0210"
+      "id": "cy-pharm-0201"
     },
     {
       "name": "Φαρμακείο Ευθυμίου - Κούλα Μαρία",
@@ -3008,7 +2882,7 @@
       "lng": 33.374855,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0211"
+      "id": "cy-pharm-0202"
     },
     {
       "name": "Φαρμακείο Παφίτης Γιώργος",
@@ -3022,7 +2896,7 @@
       "lng": 33.311237,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0212"
+      "id": "cy-pharm-0203"
     },
     {
       "name": "Φαρμακείο Ευαγγέλου Κώστας",
@@ -3036,21 +2910,7 @@
       "lng": 33.340238,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0213"
-    },
-    {
-      "name": "Φαρμακείο Παστέλλη Ελένη",
-      "address": "Αρχ. Μακαρίου ΙΙΙ 33 I & Θ",
-      "address_extra": "Δίπλα από το Coffee Island, απέναντι από CYTACOM SOLUTIONS και AELIOTIS",
-      "municipality": "Λατσιά",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722574573",
-      "home_phone": "+35799375857",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0214"
+      "id": "cy-pharm-0204"
     },
     {
       "name": "Φαρμακείο Αντωνίου Ανδρέας",
@@ -3064,7 +2924,7 @@
       "lng": 33.380002,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0215"
+      "id": "cy-pharm-0205"
     },
     {
       "name": "Φαρμακείο Κυπριανού – Κόκκινου Δώρα",
@@ -3078,7 +2938,7 @@
       "lng": 33.37332,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0216"
+      "id": "cy-pharm-0206"
     },
     {
       "name": "Φαρμακείο Θεοφάνους - Γιαταγάνα Μαρία",
@@ -3092,7 +2952,7 @@
       "lng": 33.345003,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0217"
+      "id": "cy-pharm-0207"
     },
     {
       "name": "Φαρμακείο Παρανής Μιχάλης",
@@ -3106,7 +2966,7 @@
       "lng": 33.311118,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0218"
+      "id": "cy-pharm-0208"
     },
     {
       "name": "Φαρμακείο Αγαπίου Ελένη",
@@ -3120,7 +2980,7 @@
       "lng": 33.397406,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0219"
+      "id": "cy-pharm-0209"
     },
     {
       "name": "Φαρμακείο Κοντόπουλου Άννα",
@@ -3134,7 +2994,7 @@
       "lng": 33.346361,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0220"
+      "id": "cy-pharm-0210"
     },
     {
       "name": "Φαρμακείο Μπούλογκ Θεοδώρα",
@@ -3148,7 +3008,7 @@
       "lng": 33.386409,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0221"
+      "id": "cy-pharm-0211"
     },
     {
       "name": "Φαρμακείο Μίου Βέρα",
@@ -3162,7 +3022,7 @@
       "lng": 33.338999,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0222"
+      "id": "cy-pharm-0212"
     },
     {
       "name": "Φαρμακείο Ρωτός Σάββας",
@@ -3176,7 +3036,7 @@
       "lng": 33.380531,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0223"
+      "id": "cy-pharm-0213"
     },
     {
       "name": "Φαρμακείο Καρακώστα Αναστασία",
@@ -3190,7 +3050,7 @@
       "lng": 33.344069,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0224"
+      "id": "cy-pharm-0214"
     },
     {
       "name": "Φαρμακείο Μανουσαρίδου Ευγενία",
@@ -3204,7 +3064,7 @@
       "lng": 33.357293,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0225"
+      "id": "cy-pharm-0215"
     },
     {
       "name": "Φαρμακείο Σωφρονίου Ιωάννα",
@@ -3218,7 +3078,7 @@
       "lng": 33.374243,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0226"
+      "id": "cy-pharm-0216"
     },
     {
       "name": "Φαρμακείο Σταυρινίδης Γεώργιος",
@@ -3232,7 +3092,7 @@
       "lng": 33.383202,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0227"
+      "id": "cy-pharm-0217"
     },
     {
       "name": "Φαρμακείο Γιάγκου Κωνσταντίνος",
@@ -3246,21 +3106,7 @@
       "lng": 33.323256,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0228"
-    },
-    {
-      "name": "Φαρμακείο Μαλέα Ευδοκία",
-      "address": "Αγγέλου Τερζάκη 110, Κατ. 5",
-      "address_extra": "Πλησίον ΄Γ Δημοτικού Σχολειου Μακεδονίτισσας, Περιοχή Τύμβου",
-      "municipality": "Έγκωμη",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722315616",
-      "home_phone": "+35722315616",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0229"
+      "id": "cy-pharm-0218"
     },
     {
       "name": "Φαρμακείο Αναστασιάδου Μαρία",
@@ -3274,7 +3120,7 @@
       "lng": 33.366645,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0230"
+      "id": "cy-pharm-0219"
     },
     {
       "name": "Φαρμακείο Μουρούζη Πολυκάρπου Άννα",
@@ -3288,7 +3134,7 @@
       "lng": 33.367885,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0231"
+      "id": "cy-pharm-0220"
     },
     {
       "name": "Φαρμακείο Ραγκαβάς Ιωάννης",
@@ -3302,7 +3148,7 @@
       "lng": 33.385741,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0232"
+      "id": "cy-pharm-0221"
     },
     {
       "name": "Φαρμακείο Χαγκούδης Ανδρέας",
@@ -3316,7 +3162,7 @@
       "lng": 33.327166,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0233"
+      "id": "cy-pharm-0222"
     },
     {
       "name": "Φαρμακείο Χατζηαποστόλου Αντώνης",
@@ -3330,7 +3176,7 @@
       "lng": 33.354614,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0234"
+      "id": "cy-pharm-0223"
     },
     {
       "name": "Φαρμακείο Τσακμάκης Θεόκλητος",
@@ -3344,7 +3190,7 @@
       "lng": 33.382422,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0235"
+      "id": "cy-pharm-0224"
     },
     {
       "name": "Φαρμακείο Καρή Χριστιάνα",
@@ -3358,7 +3204,7 @@
       "lng": 33.364826,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0236"
+      "id": "cy-pharm-0225"
     },
     {
       "name": "Φαρμακείο Καγιά Κατερίνα",
@@ -3372,7 +3218,7 @@
       "lng": 33.386386,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0237"
+      "id": "cy-pharm-0226"
     },
     {
       "name": "Φαρμακείο Παστελλίδου Άντρη",
@@ -3386,7 +3232,7 @@
       "lng": 33.368768,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0238"
+      "id": "cy-pharm-0227"
     },
     {
       "name": "Φαρμακείο Κουζούπη Ανδρούλλα (Άντρη)",
@@ -3400,7 +3246,7 @@
       "lng": 33.335458,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0239"
+      "id": "cy-pharm-0228"
     },
     {
       "name": "Φαρμακείο Νουρής Νίκος",
@@ -3414,7 +3260,7 @@
       "lng": 33.371781,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0240"
+      "id": "cy-pharm-0229"
     },
     {
       "name": "Φαρμακείο Κυρίλλου Άντρεα",
@@ -3428,7 +3274,7 @@
       "lng": 33.301118,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0241"
+      "id": "cy-pharm-0230"
     },
     {
       "name": "Φαρμακείο Τσαγγαρίδης Χαράλαμπος",
@@ -3442,21 +3288,7 @@
       "lng": 33.328574,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0242"
-    },
-    {
-      "name": "Φαρμακείο Καλλιτσιώνη Μαρία",
-      "address": "Λεωφ. Δημήτρη Χρστόφια",
-      "address_extra": "Πρώην Λεωφ. Γερίου",
-      "municipality": "Γέρι",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722575226",
-      "home_phone": "+35722533447",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0243"
+      "id": "cy-pharm-0231"
     },
     {
       "name": "Φαρμακείο Αντωνίου Ελίνα",
@@ -3470,7 +3302,7 @@
       "lng": 33.385167,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0244"
+      "id": "cy-pharm-0232"
     },
     {
       "name": "Φαρμακείο Αγγελίδου Χριστίνα",
@@ -3484,7 +3316,7 @@
       "lng": 33.326466,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0245"
+      "id": "cy-pharm-0233"
     },
     {
       "name": "Φαρμακείο Φιλίππου Χλόη",
@@ -3498,21 +3330,7 @@
       "lng": 33.394038,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0246"
-    },
-    {
-      "name": "Φαρμακείο Πιέρα Ισσέγιεκ Ελένη",
-      "address": "Λεωφ. Νίκης 23 Β & Γ",
-      "address_extra": "Δίπλα από σταθμό βενζίνης ΕΚΟ",
-      "municipality": "Λευκωσία",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722490580",
-      "home_phone": "+35722499232",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0247"
+      "id": "cy-pharm-0234"
     },
     {
       "name": "Φαρμακείο Αντωνίου Δέσπω",
@@ -3526,7 +3344,7 @@
       "lng": 33.341995,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0248"
+      "id": "cy-pharm-0235"
     },
     {
       "name": "Φαρμακείο Σταματογιάννη Ελένη",
@@ -3540,7 +3358,7 @@
       "lng": 33.376648,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0249"
+      "id": "cy-pharm-0236"
     },
     {
       "name": "Φαρμακείο Γιαννή Αλεξάνδρα",
@@ -3554,7 +3372,7 @@
       "lng": 33.331137,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0250"
+      "id": "cy-pharm-0237"
     },
     {
       "name": "Φαρμακείο Γιάγκου Φρόσω",
@@ -3568,7 +3386,7 @@
       "lng": 33.345514,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0251"
+      "id": "cy-pharm-0238"
     },
     {
       "name": "Φαρμακείο Κουρουκλάρης Κωνσταντίνος",
@@ -3582,7 +3400,7 @@
       "lng": 33.352578,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0252"
+      "id": "cy-pharm-0239"
     },
     {
       "name": "Φαρμακείο Γεωργίου Σούλα",
@@ -3596,7 +3414,7 @@
       "lng": 33.374755,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0253"
+      "id": "cy-pharm-0240"
     },
     {
       "name": "Φαρμακείο Παπαβαρνάβας Βαρνάβας",
@@ -3610,7 +3428,7 @@
       "lng": 33.365186,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0254"
+      "id": "cy-pharm-0241"
     },
     {
       "name": "Φαρμακείο Παπαϊακώβου Ιάκωβος",
@@ -3624,7 +3442,7 @@
       "lng": 33.324421,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0255"
+      "id": "cy-pharm-0242"
     },
     {
       "name": "Φαρμακείο Αργυρού Παναγιώτα (Τάνια)",
@@ -3638,7 +3456,7 @@
       "lng": 33.317094,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0256"
+      "id": "cy-pharm-0243"
     },
     {
       "name": "Φαρμακείο Νικολάου Χαρά",
@@ -3652,7 +3470,7 @@
       "lng": 33.38502,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0257"
+      "id": "cy-pharm-0244"
     },
     {
       "name": "Φαρμακείο Κωνσταντοπούλου Χριστίνα",
@@ -3666,7 +3484,7 @@
       "lng": 33.357959,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0258"
+      "id": "cy-pharm-0245"
     },
     {
       "name": "Φαρμακείο Σωκράτους Ολυμπιάδα",
@@ -3680,7 +3498,7 @@
       "lng": 33.388186,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0259"
+      "id": "cy-pharm-0246"
     },
     {
       "name": "Φαρμακείο Τάππας Τήνια",
@@ -3694,7 +3512,7 @@
       "lng": 33.345909,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0260"
+      "id": "cy-pharm-0247"
     },
     {
       "name": "Φαρμακείο Ξενοφώντος Ξένιος",
@@ -3708,7 +3526,7 @@
       "lng": 33.324315,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0261"
+      "id": "cy-pharm-0248"
     },
     {
       "name": "Φαρμακείο Λιασή Μαρία",
@@ -3722,7 +3540,7 @@
       "lng": 33.371504,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0262"
+      "id": "cy-pharm-0249"
     },
     {
       "name": "Φαρμακείο Πέτρου Νικόλας",
@@ -3736,7 +3554,7 @@
       "lng": 33.369468,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0263"
+      "id": "cy-pharm-0250"
     },
     {
       "name": "Φαρμακείο Κτενά Κλεοπάτρα",
@@ -3750,21 +3568,7 @@
       "lng": 33.420812,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0264"
-    },
-    {
-      "name": "Φαρμακείο Γεωργίου Ελένη",
-      "address": "Αγίου Παύλου 69",
-      "address_extra": "Κοντά στην εκκλησία Αγίου Παύλου, προς Άγιο Δομέτιο",
-      "municipality": "Λευκωσία",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722781766",
-      "home_phone": "+35722773868",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0265"
+      "id": "cy-pharm-0251"
     },
     {
       "name": "Φαρμακείο Γρηγορίου - Παρανή Μαρία",
@@ -3778,7 +3582,7 @@
       "lng": 33.344629,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0266"
+      "id": "cy-pharm-0252"
     },
     {
       "name": "Φαρμακείο Σαλίπ Άντρη",
@@ -3792,7 +3596,7 @@
       "lng": 33.304008,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0267"
+      "id": "cy-pharm-0253"
     },
     {
       "name": "Φαρμακείο Πατάτας Αντώνιος",
@@ -3806,7 +3610,7 @@
       "lng": 33.378304,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0268"
+      "id": "cy-pharm-0254"
     },
     {
       "name": "Φαρμακείο Χατζηγεωργίου Ερρίκος",
@@ -3820,7 +3624,7 @@
       "lng": 33.386623,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0269"
+      "id": "cy-pharm-0255"
     },
     {
       "name": "Φαρμακείο Νεοφύτου Μαρίνα",
@@ -3834,7 +3638,7 @@
       "lng": 33.360632,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0270"
+      "id": "cy-pharm-0256"
     },
     {
       "name": "Φαρμακείο Πέτρου Δέσποινα",
@@ -3848,7 +3652,7 @@
       "lng": 33.339643,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0271"
+      "id": "cy-pharm-0257"
     },
     {
       "name": "Φαρμακείο Ακριτίδης Μιχαήλ",
@@ -3862,7 +3666,7 @@
       "lng": 33.386572,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0272"
+      "id": "cy-pharm-0258"
     },
     {
       "name": "Φαρμακείο Ευλογημένου Θεοδοσία",
@@ -3876,7 +3680,7 @@
       "lng": 33.347162,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0273"
+      "id": "cy-pharm-0259"
     },
     {
       "name": "Φαρμακείο Κυριακούδης Νικόλα",
@@ -3890,7 +3694,7 @@
       "lng": 33.347412,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0274"
+      "id": "cy-pharm-0260"
     },
     {
       "name": "Φαρμακείο Σάββα Χρήστος",
@@ -3904,7 +3708,7 @@
       "lng": 33.369551,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0275"
+      "id": "cy-pharm-0261"
     },
     {
       "name": "Φαρμακείο Σιαλή Ειρήνη",
@@ -3918,7 +3722,7 @@
       "lng": 33.329322,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0276"
+      "id": "cy-pharm-0262"
     },
     {
       "name": "Φαρμακείο Κιουρτσίδου Αφροδίτη",
@@ -3932,7 +3736,7 @@
       "lng": 33.373715,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0277"
+      "id": "cy-pharm-0263"
     },
     {
       "name": "Φαρμακείο Μακρίδου Στέλλα",
@@ -3946,7 +3750,7 @@
       "lng": 33.420097,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0278"
+      "id": "cy-pharm-0264"
     },
     {
       "name": "Φαρμακείο Βαρέλια Λίζα",
@@ -3960,7 +3764,7 @@
       "lng": 33.347044,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0279"
+      "id": "cy-pharm-0265"
     },
     {
       "name": "Φαρμακείο Θεοφάνους Θέκλα",
@@ -3974,7 +3778,7 @@
       "lng": 33.372804,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0280"
+      "id": "cy-pharm-0266"
     },
     {
       "name": "Φαρμακείο Ασσιώτη Εύα",
@@ -3988,7 +3792,7 @@
       "lng": 33.306134,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0281"
+      "id": "cy-pharm-0267"
     },
     {
       "name": "Φαρμακείο Κυριάζου Άννα Μαρία",
@@ -4002,21 +3806,7 @@
       "lng": 33.06538,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0282"
-    },
-    {
-      "name": "Φαρμακείο Παπαλλή Ελένη",
-      "address": "Λεωφ. Αγίου Ανδρέου 77",
-      "address_extra": "500 μ. από την Εκκλησία Παλλουριώτισσας",
-      "municipality": "Λευκωσία",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722430143",
-      "home_phone": "+35722782626",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0283"
+      "id": "cy-pharm-0268"
     },
     {
       "name": "Φαρμακείο Δαυίδ Αλέξανδρος",
@@ -4030,7 +3820,7 @@
       "lng": 33.311054,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0284"
+      "id": "cy-pharm-0269"
     },
     {
       "name": "Φαρμακείο Χριστοφόρου-Παπαπροδρόμου Βέρα",
@@ -4044,7 +3834,7 @@
       "lng": 33.36661,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0285"
+      "id": "cy-pharm-0270"
     },
     {
       "name": "Φαρμακείο Μαλλούπα Τασούλα",
@@ -4058,7 +3848,7 @@
       "lng": 33.323256,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0286"
+      "id": "cy-pharm-0271"
     },
     {
       "name": "Φαρμακείο Μαρκίδου Μικαέλλα",
@@ -4072,7 +3862,7 @@
       "lng": 33.369468,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0287"
+      "id": "cy-pharm-0272"
     },
     {
       "name": "Φαρμακείο Γεωργίου -Τίφα Κατερίνα",
@@ -4086,7 +3876,7 @@
       "lng": 33.390792,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0288"
+      "id": "cy-pharm-0273"
     },
     {
       "name": "Φαρμακείο Ιακωβίδης Κωνσταντίνος",
@@ -4100,7 +3890,7 @@
       "lng": 33.365126,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0289"
+      "id": "cy-pharm-0274"
     },
     {
       "name": "Φαρμακείο Χριστοφίδης Χάρης",
@@ -4114,7 +3904,7 @@
       "lng": 33.349672,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0290"
+      "id": "cy-pharm-0275"
     },
     {
       "name": "Φαρμακείο Γεωργίου Χάρις",
@@ -4128,7 +3918,7 @@
       "lng": 33.318507,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0291"
+      "id": "cy-pharm-0276"
     },
     {
       "name": "Φαρμακείο Μπαλανάσιος Άνη",
@@ -4142,21 +3932,7 @@
       "lng": 33.466117,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0292"
-    },
-    {
-      "name": "Φαρμακείο Παπαδοπούλου Μαγδαληνή",
-      "address": "Πρίγκιπα Καρόλου 16",
-      "address_extra": "Δίπλα από το ξενοδοχείο ΑΣΤΥ",
-      "municipality": "Άγιος Δομέτιος",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722270770",
-      "home_phone": "+35722270770",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0293"
+      "id": "cy-pharm-0277"
     },
     {
       "name": "Φαρμακείο Χαραλάμπους Ματθαίος",
@@ -4170,7 +3946,7 @@
       "lng": 33.36727,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0294"
+      "id": "cy-pharm-0278"
     },
     {
       "name": "Φαρμακείο Νιούλικος Θεοδόσης",
@@ -4184,7 +3960,7 @@
       "lng": 33.355651,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0295"
+      "id": "cy-pharm-0279"
     },
     {
       "name": "Φαρμακείο Κωνσταντίνου Γεώργιος",
@@ -4198,7 +3974,7 @@
       "lng": 33.352329,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0296"
+      "id": "cy-pharm-0280"
     },
     {
       "name": "Φαρμακείο Κυριάκου Εύα",
@@ -4212,7 +3988,7 @@
       "lng": 33.384458,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0297"
+      "id": "cy-pharm-0281"
     },
     {
       "name": "Φαρμακείο Αγγελής Πέτρος",
@@ -4226,7 +4002,7 @@
       "lng": 33.334588,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0298"
+      "id": "cy-pharm-0282"
     },
     {
       "name": "Φαρμακείο Κωνσταντινίδου Αγγελική",
@@ -4240,7 +4016,7 @@
       "lng": 33.336799,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0299"
+      "id": "cy-pharm-0283"
     },
     {
       "name": "Φαρμακείο Κακουλλή - Ντίσκου Μαρία",
@@ -4254,7 +4030,7 @@
       "lng": 33.355304,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0300"
+      "id": "cy-pharm-0284"
     },
     {
       "name": "Φαρμακείο Πετρίδης Μιχάλης",
@@ -4268,7 +4044,7 @@
       "lng": 33.38952,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0301"
+      "id": "cy-pharm-0285"
     },
     {
       "name": "Φαρμακείο Νικολάου - Πήτερ Ανδρέας",
@@ -4282,21 +4058,7 @@
       "lng": 33.337918,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0302"
-    },
-    {
-      "name": "Φαρμακείο Πέτσα Άγγελος",
-      "address": "Λεωφόρος Τσερίου 150 Β&Γ",
-      "address_extra": "0.0",
-      "municipality": "Στρόβολος",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722590595",
-      "home_phone": "+35799562445",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0303"
+      "id": "cy-pharm-0286"
     },
     {
       "name": "Φαρμακείο Μένοικος Κυριάκος",
@@ -4310,21 +4072,7 @@
       "lng": 33.397892,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0304"
-    },
-    {
-      "name": "Φαρμακείο Γκομπριάλ Ναμπίλ Γιάννης",
-      "address": "28ης Οκτωβρίου 28 Β&Γ",
-      "address_extra": "Έναντι Κινηματογράφου \"ΟΘΕΛΛΟΣ\"",
-      "municipality": "Έγκωμη",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722590447",
-      "home_phone": "+35722819910",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0305"
+      "id": "cy-pharm-0287"
     },
     {
       "name": "Φαρμακείο Χατζηγιάννη Κλειώ",
@@ -4338,7 +4086,7 @@
       "lng": 33.383044,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0306"
+      "id": "cy-pharm-0288"
     },
     {
       "name": "Φαρμακείο Σολωμού Ουρανία",
@@ -4352,7 +4100,7 @@
       "lng": 33.340624,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0307"
+      "id": "cy-pharm-0289"
     },
     {
       "name": "Φαρμακείο Τριανταφύλλου Φραγκίσκος Μάριος",
@@ -4366,7 +4114,7 @@
       "lng": 33.348532,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0308"
+      "id": "cy-pharm-0290"
     },
     {
       "name": "Φαρμακείο Κωνσταντίνου Δημήτρης",
@@ -4380,21 +4128,7 @@
       "lng": 33.361182,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0309"
-    },
-    {
-      "name": "Φαρμακείο Κίτσα Μαρίνα",
-      "address": "Λεωφ. Κυρ. Μάτση 21Γ & Σάμου",
-      "address_extra": "Στα φώτα τροχαίας, Άγιοι Ομολογητές",
-      "municipality": "Λευκωσία",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722441780",
-      "home_phone": "+35722420506",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0310"
+      "id": "cy-pharm-0291"
     },
     {
       "name": "Φαρμακείο Αντωνίου Μαργαρίτα",
@@ -4408,7 +4142,7 @@
       "lng": 33.325045,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0311"
+      "id": "cy-pharm-0292"
     },
     {
       "name": "Φαρμακείο Μένοικος Μιχάλης",
@@ -4422,21 +4156,7 @@
       "lng": 33.377458,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0312"
-    },
-    {
-      "name": "Φαρμακείο Κόκκινος Σταύρος",
-      "address": "Αρχ. Μακαρίου 21 Α&Β",
-      "address_extra": "Απέναντι ΄ZARA΄ στο κέντρο",
-      "municipality": "Λευκωσία",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722758900",
-      "home_phone": "+35722758900",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0313"
+      "id": "cy-pharm-0293"
     },
     {
       "name": "Φαρμακείο Λάμπρου Κτενά Σταυρούλα",
@@ -4450,7 +4170,7 @@
       "lng": 33.371422,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0314"
+      "id": "cy-pharm-0294"
     },
     {
       "name": "Φαρμακείο Κουράτου Γιώργος",
@@ -4464,7 +4184,7 @@
       "lng": 33.421206,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0315"
+      "id": "cy-pharm-0295"
     },
     {
       "name": "Φαρμακείο Μαρνέρου Άννα",
@@ -4478,7 +4198,7 @@
       "lng": 33.304199,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0316"
+      "id": "cy-pharm-0296"
     },
     {
       "name": "Φαρμακείο Δημητρίου Αναστασία",
@@ -4492,21 +4212,7 @@
       "lng": 33.344785,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0317"
-    },
-    {
-      "name": "Φαρμακείο Κοκκίνου Ελένη",
-      "address": "Κυριάκου Μάτση 5 Γ&Δ",
-      "address_extra": "0.0",
-      "municipality": "Παλλουριώτισσα",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722522242",
-      "home_phone": "+35722522242",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0318"
+      "id": "cy-pharm-0297"
     },
     {
       "name": "Φαρμακείο Αλ Χαταχτά Αμίνα",
@@ -4520,7 +4226,7 @@
       "lng": 33.324446,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0319"
+      "id": "cy-pharm-0298"
     },
     {
       "name": "Φαρμακείο Ριζάκου Μαρία",
@@ -4534,7 +4240,7 @@
       "lng": 33.373535,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0320"
+      "id": "cy-pharm-0299"
     },
     {
       "name": "Φαρμακείο Καγκελλάρη Χριστίνα",
@@ -4548,7 +4254,7 @@
       "lng": 33.329957,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0321"
+      "id": "cy-pharm-0300"
     },
     {
       "name": "Φαρμακείο Κραμβής Σ. Κλεάνθης",
@@ -4562,7 +4268,7 @@
       "lng": 33.371133,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0322"
+      "id": "cy-pharm-0301"
     },
     {
       "name": "Φαρμακείο Οικονομίδου - Κεφάλα Μάρλεν",
@@ -4576,7 +4282,7 @@
       "lng": 33.319429,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0323"
+      "id": "cy-pharm-0302"
     },
     {
       "name": "Φαρμακείο Περίσσιου Βασιλική",
@@ -4590,7 +4296,7 @@
       "lng": 33.368281,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0324"
+      "id": "cy-pharm-0303"
     },
     {
       "name": "Φαρμακείο Μιχαηλίδου (Πήτερ) Χλόη",
@@ -4604,7 +4310,7 @@
       "lng": 33.373657,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0325"
+      "id": "cy-pharm-0304"
     },
     {
       "name": "Φαρμακείο Παντελή Αντωνία",
@@ -4618,21 +4324,7 @@
       "lng": 33.354703,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0326"
-    },
-    {
-      "name": "Φαρμακείο Κουσίδης Γιώργος",
-      "address": "Λεωφόρο Αγίου Παύλου 30Α",
-      "address_extra": "300μ από δημοτικό σχολείο Αγ. Ανδρέα και ψαροταβέρνα Λατσί προς ιππόδρομο",
-      "municipality": "Λευκωσία",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722107057",
-      "home_phone": "+35796356292",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0327"
+      "id": "cy-pharm-0305"
     },
     {
       "name": "Φαρμακείο Ρουβήμ Φιλίππα",
@@ -4646,7 +4338,7 @@
       "lng": 33.34255,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0328"
+      "id": "cy-pharm-0306"
     },
     {
       "name": "Φαρμακείο Τσοπανή Μιχαέλλα",
@@ -4660,7 +4352,7 @@
       "lng": 33.32821,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0329"
+      "id": "cy-pharm-0307"
     },
     {
       "name": "Φαρμακείο Besher Karmel",
@@ -4674,7 +4366,7 @@
       "lng": 33.358877,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0330"
+      "id": "cy-pharm-0308"
     },
     {
       "name": "Φαρμακείο Σπιρίτου Μαρία",
@@ -4688,7 +4380,7 @@
       "lng": 33.338891,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0331"
+      "id": "cy-pharm-0309"
     },
     {
       "name": "Φαρμακείο Καπούλα Χρυσούλλα",
@@ -4702,7 +4394,7 @@
       "lng": 33.391417,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0332"
+      "id": "cy-pharm-0310"
     },
     {
       "name": "Φαρμακείο Μάλαμα Βασιλική",
@@ -4716,7 +4408,7 @@
       "lng": 33.034073,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0333"
+      "id": "cy-pharm-0311"
     },
     {
       "name": "Φαρμακείο Θεοδούλου Μάριος",
@@ -4730,7 +4422,7 @@
       "lng": 33.324315,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0334"
+      "id": "cy-pharm-0312"
     },
     {
       "name": "Φαρμακείο Χαραλαμπίδης Γιώργος",
@@ -4744,7 +4436,7 @@
       "lng": 33.313535,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0335"
+      "id": "cy-pharm-0313"
     },
     {
       "name": "Φαρμακείο Τσαγγάρη Χριστίνα",
@@ -4758,7 +4450,7 @@
       "lng": 33.331805,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0336"
+      "id": "cy-pharm-0314"
     },
     {
       "name": "Φαρμακείο Μήτση Μάγδα",
@@ -4772,7 +4464,7 @@
       "lng": 33.367563,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0337"
+      "id": "cy-pharm-0315"
     },
     {
       "name": "Φαρμακείο Τρακκούδη - Κυπριανού Μαρία",
@@ -4786,7 +4478,7 @@
       "lng": 33.360881,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0338"
+      "id": "cy-pharm-0316"
     },
     {
       "name": "Φαρμακείο Δασκαλάκης Ηλίας",
@@ -4800,7 +4492,7 @@
       "lng": 33.313372,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0339"
+      "id": "cy-pharm-0317"
     },
     {
       "name": "Φαρμακείο Παπαναστασίου Σοφία",
@@ -4814,7 +4506,7 @@
       "lng": 33.298974,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0340"
+      "id": "cy-pharm-0318"
     },
     {
       "name": "Φαρμακείο Ζαβρού Ειρήνη",
@@ -4828,7 +4520,7 @@
       "lng": 33.329875,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0341"
+      "id": "cy-pharm-0319"
     },
     {
       "name": "Φαρμακείο Ηλιάδου - Ιωαννίδου Ντίνα",
@@ -4842,7 +4534,7 @@
       "lng": 33.362078,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0342"
+      "id": "cy-pharm-0320"
     },
     {
       "name": "Φαρμακείο Προεστός Κωνσταντίνος",
@@ -4856,21 +4548,7 @@
       "lng": 33.419563,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0343"
-    },
-    {
-      "name": "Φαρμακείο Τσαγκάρης Λούκας",
-      "address": "Γρίβα Διγενή 64 & Βύρωνος",
-      "address_extra": "Bridge House",
-      "municipality": "Λευκωσία",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722671531",
-      "home_phone": "+35722439014",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0344"
+      "id": "cy-pharm-0321"
     },
     {
       "name": "Φαρμακείο Γέρημου Δέσποινα",
@@ -4884,21 +4562,7 @@
       "lng": 33.982946,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0345"
-    },
-    {
-      "name": "Φαρμακείο Μάστρου Ανδρούλα",
-      "address": "Πετράκη Γιάλλουρου 2Ε, Λιοπέτρι",
-      "address_extra": "Πλατεία Λιοπετριου, δίπλα από τα φώτα τροχαίας",
-      "municipality": "Λιοπέτρι",
-      "district": "Αμμόχωστος",
-      "pharmacy_phone": "+35723942028",
-      "home_phone": "+35799524643",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0346"
+      "id": "cy-pharm-0322"
     },
     {
       "name": "Φαρμακείο Κύζα Ελένη",
@@ -4912,35 +4576,7 @@
       "lng": 33.943343,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0347"
-    },
-    {
-      "name": "Φαρμακείο Λοΐζου Δέσποινα",
-      "address": "1ης Απριλίου 228 (ΦΩΤΙΑΝΑ COMPLEX)",
-      "address_extra": "0.0",
-      "municipality": "Παραλίμνι",
-      "district": "Αμμόχωστος",
-      "pharmacy_phone": "+35723250061",
-      "home_phone": "+35797553997",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0348"
-    },
-    {
-      "name": "Φαρμακείο Προκοπίου Άνδρη - Παναγιώτα",
-      "address": "Μακαρίου Γ', 36",
-      "address_extra": "0.0",
-      "municipality": "Δερύνεια",
-      "district": "Αμμόχωστος",
-      "pharmacy_phone": "+35723730725",
-      "home_phone": "+35723730725",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0349"
+      "id": "cy-pharm-0323"
     },
     {
       "name": "Φαρμακείο Κιαγιάς Γιώργος",
@@ -4954,7 +4590,7 @@
       "lng": 33.977899,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0350"
+      "id": "cy-pharm-0324"
     },
     {
       "name": "Φαρμακείο Πιττάτζης Ισαάκ",
@@ -4968,21 +4604,7 @@
       "lng": 33.964447,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0351"
-    },
-    {
-      "name": "Φαρμακείο Μαυρόγιαννου - Νικολάου Άντρη",
-      "address": "Λεωφ. Γεωργίου Γουρουνά 216",
-      "address_extra": "Απέναντι από τη CYTA",
-      "municipality": "Παραλίμνι",
-      "district": "Αμμόχωστος",
-      "pharmacy_phone": "+35723828880",
-      "home_phone": "+35723829202",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0352"
+      "id": "cy-pharm-0325"
     },
     {
       "name": "Φαρμακείο Μαρίνου Παρασκευή",
@@ -4996,7 +4618,7 @@
       "lng": 33.946866,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0353"
+      "id": "cy-pharm-0326"
     },
     {
       "name": "Φαρμακείο Κούρτη-Στυλιανού Γρηγορία",
@@ -5010,7 +4632,7 @@
       "lng": 33.881624,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0354"
+      "id": "cy-pharm-0327"
     },
     {
       "name": "Φαρμακείο Χριστοδούλου Ανδρέας",
@@ -5024,7 +4646,7 @@
       "lng": 33.978137,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0355"
+      "id": "cy-pharm-0328"
     },
     {
       "name": "Φαρμακείο Γερολέμου Πετρούλα",
@@ -5038,7 +4660,7 @@
       "lng": 33.840901,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0356"
+      "id": "cy-pharm-0329"
     },
     {
       "name": "Φαρμακείο Αλαπαή Χριστίνα",
@@ -5052,7 +4674,7 @@
       "lng": 33.9811,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0357"
+      "id": "cy-pharm-0330"
     },
     {
       "name": "Φαρμακείο Λίλη Γ. Νίκος",
@@ -5066,7 +4688,7 @@
       "lng": 33.962104,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0358"
+      "id": "cy-pharm-0331"
     },
     {
       "name": "Φαρμακείο Πογιατζή Ειρήνη",
@@ -5080,21 +4702,7 @@
       "lng": 33.987634,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0359"
-    },
-    {
-      "name": "Φαρμακείο Δασκαλάκη Μαρία",
-      "address": "Μακαρίου Γ' 34, Σωτήρα",
-      "address_extra": "Πλησίον Δημαρχείου Σωτήρας",
-      "municipality": "Σωτήρα",
-      "district": "Αμμόχωστος",
-      "pharmacy_phone": "+35723300740",
-      "home_phone": "+35799864749",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0360"
+      "id": "cy-pharm-0332"
     },
     {
       "name": "Φαρμακείο Πιττάτζιη Κορνηλία",
@@ -5108,7 +4716,7 @@
       "lng": 33.977616,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0361"
+      "id": "cy-pharm-0333"
     },
     {
       "name": "Φαρμακείο Στυλιανού Στέλλα",
@@ -5122,21 +4730,7 @@
       "lng": 33.982022,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0362"
-    },
-    {
-      "name": "Φαρμακείο Μουρκάκης Απόστολος",
-      "address": "Κανάρη 6",
-      "address_extra": "Απέναντι από υπεραγορά MAS Βοσκού",
-      "municipality": "Σωτήρα",
-      "district": "Αμμόχωστος",
-      "pharmacy_phone": "+35723828831",
-      "home_phone": "+35799621962",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_oncall_list",
-      "id": "cy-pharm-0363"
+      "id": "cy-pharm-0334"
     },
     {
       "name": "Φαρμακείο Καμηλάρης Ανδρέας",
@@ -5150,7 +4744,7 @@
       "lng": 33.979644,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0364"
+      "id": "cy-pharm-0335"
     },
     {
       "name": "Φαρμακείο Κουτσού Παναγιώτα",
@@ -5164,7 +4758,7 @@
       "lng": 33.929269,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0365"
+      "id": "cy-pharm-0336"
     },
     {
       "name": "Φαρμακείο Μαυρίδη Έλενα",
@@ -5178,7 +4772,7 @@
       "lng": 33.96738,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0366"
+      "id": "cy-pharm-0337"
     },
     {
       "name": "Φαρμακείο Λοϊζου Παναγιώτης",
@@ -5192,7 +4786,7 @@
       "lng": 33.977573,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0367"
+      "id": "cy-pharm-0338"
     },
     {
       "name": "Φαρμακείο Γιάλλουρος Πανίκος",
@@ -5206,21 +4800,7 @@
       "lng": 33.979444,
       "coord_source": "exact",
       "source": "gov_oncall_list",
-      "id": "cy-pharm-0368"
-    },
-    {
-      "name": "Φαρμακείο Ανδρέου Άντρεα",
-      "address": "Αγίου Γενναδίου 58Β, Αρχάγγελος",
-      "address_extra": "",
-      "municipality": "Στρόβολος",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722000360",
-      "home_phone": "+35722000360",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0369"
+      "id": "cy-pharm-0339"
     },
     {
       "name": "Φαρμακείο Βαρέλιας Παύλος",
@@ -5234,7 +4814,7 @@
       "lng": 32.903885,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0370"
+      "id": "cy-pharm-0340"
     },
     {
       "name": "Φαρμακείο Γεωργίου Ντίνος",
@@ -5248,21 +4828,7 @@
       "lng": 32.903718,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0371"
-    },
-    {
-      "name": "Φαρμακείο Γεωργίου Γεώργιος",
-      "address": "Αρχ. Μακαρίου ΙΙΙ & Αθηνών 1",
-      "address_extra": "Πάροδος Αρχ. Μακαρίου",
-      "municipality": "Κάτω Δευτερά",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722455058",
-      "home_phone": "+35722624625",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0372"
+      "id": "cy-pharm-0341"
     },
     {
       "name": "Φαρμακείο Γεωργίου Νικόλας",
@@ -5276,7 +4842,7 @@
       "lng": 33.379581,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0373"
+      "id": "cy-pharm-0342"
     },
     {
       "name": "Φαρμακείο Δημητρόπουλος Κωνσταντίνος",
@@ -5290,7 +4856,7 @@
       "lng": 33.273881,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0374"
+      "id": "cy-pharm-0343"
     },
     {
       "name": "Φαρμακείο Ελ Ασί Μωχάμετ",
@@ -5304,21 +4870,7 @@
       "lng": 33.130322,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0375"
-    },
-    {
-      "name": "Φαρμακείο Ζιντίλης Γιώργος",
-      "address": "Λεωφόρος Λευκωσίας 32",
-      "address_extra": "",
-      "municipality": "Περιστερώνα",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722061108",
-      "home_phone": "+35722061108",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0376"
+      "id": "cy-pharm-0344"
     },
     {
       "name": "Φαρμακείο Ιωαννίδου Μαρία",
@@ -5332,7 +4884,7 @@
       "lng": 33.333309,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0377"
+      "id": "cy-pharm-0345"
     },
     {
       "name": "Φαρμακείο Ιωάννου Μαρία",
@@ -5346,7 +4898,7 @@
       "lng": 33.142779,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0378"
+      "id": "cy-pharm-0346"
     },
     {
       "name": "Φαρμακείο Κάκουρος Ανδρέας",
@@ -5360,7 +4912,7 @@
       "lng": 33.381452,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0379"
+      "id": "cy-pharm-0347"
     },
     {
       "name": "Φαρμακείο Καουρής Αλέξανδρος",
@@ -5374,7 +4926,7 @@
       "lng": 33.216507,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0380"
+      "id": "cy-pharm-0348"
     },
     {
       "name": "Φαρμακείο Κορωνίδου Αναστασία",
@@ -5388,7 +4940,7 @@
       "lng": 32.903718,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0381"
+      "id": "cy-pharm-0349"
     },
     {
       "name": "Φαρμακείο Κότσαπας Παύλος",
@@ -5402,21 +4954,7 @@
       "lng": 33.36756,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0382"
-    },
-    {
-      "name": "Φαρμακείο Κουρουφέξη Φεβρωνία",
-      "address": "Πολυκάρπου Γιωρκάτζη αρ. 40",
-      "address_extra": "",
-      "municipality": "Παλαιχώρι",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722312488",
-      "home_phone": "+35722312488",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0383"
+      "id": "cy-pharm-0350"
     },
     {
       "name": "Φαρμακείο Κρητιώτου Ιωάννα",
@@ -5430,7 +4968,7 @@
       "lng": 33.129351,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0384"
+      "id": "cy-pharm-0351"
     },
     {
       "name": "Φαρμακείο Κτενάς Γεώργιος",
@@ -5444,7 +4982,7 @@
       "lng": 33.36091,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0385"
+      "id": "cy-pharm-0352"
     },
     {
       "name": "Φαρμακείο Λεβέντη Ευφροσύνη",
@@ -5458,7 +4996,7 @@
       "lng": 33.393104,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0386"
+      "id": "cy-pharm-0353"
     },
     {
       "name": "Φαρμακείο Λοϊζίδου Έλενα",
@@ -5472,7 +5010,7 @@
       "lng": 33.375957,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0387"
+      "id": "cy-pharm-0354"
     },
     {
       "name": "Φαρμακείο Μάρκου Λευκή",
@@ -5486,7 +5024,7 @@
       "lng": 33.298174,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0388"
+      "id": "cy-pharm-0355"
     },
     {
       "name": "Φαρμακείο Μάρκου Γιώργος",
@@ -5500,7 +5038,7 @@
       "lng": 33.204213,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0389"
+      "id": "cy-pharm-0356"
     },
     {
       "name": "Φαρμακείο Μαυρομμάτη Λένα (Χρυσταλλένη)",
@@ -5514,7 +5052,7 @@
       "lng": 33.359829,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0390"
+      "id": "cy-pharm-0357"
     },
     {
       "name": "Φαρμακείο Μαυρομμάτης Σταύρος",
@@ -5528,21 +5066,7 @@
       "lng": 33.25994,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0391"
-    },
-    {
-      "name": "Φαρμακείο Μενελάου Γιάγκος",
-      "address": "Νικολάου Παπαγεωργίου 165, Κατ. Α",
-      "address_extra": "",
-      "municipality": "Κάτω Πύργος",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722000882",
-      "home_phone": "+35722000882",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0392"
+      "id": "cy-pharm-0358"
     },
     {
       "name": "Φαρμακείο Μουσκίδης Νεκτάριος",
@@ -5556,7 +5080,7 @@
       "lng": 33.358254,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0393"
+      "id": "cy-pharm-0359"
     },
     {
       "name": "Φαρμακείο Νεοφύτου Ραφαήλ",
@@ -5570,7 +5094,7 @@
       "lng": 33.374365,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0394"
+      "id": "cy-pharm-0360"
     },
     {
       "name": "Φαρμακείο Νικολοπούλου Χαρούλα",
@@ -5584,7 +5108,7 @@
       "lng": 33.182128,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0395"
+      "id": "cy-pharm-0361"
     },
     {
       "name": "Φαρμακείο Νόβακ Μάρτα",
@@ -5598,21 +5122,7 @@
       "lng": 33.413413,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0396"
-    },
-    {
-      "name": "Φαρμακείο Παπά Έλενα",
-      "address": "Παπ. Παπαγαθαγγέλου 5Γ",
-      "address_extra": "",
-      "municipality": "Αγία Βαρβάρα",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722527525",
-      "home_phone": "+35722522535",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0397"
+      "id": "cy-pharm-0362"
     },
     {
       "name": "Φαρμακείο Παπαγεωργίου Αναστασία",
@@ -5626,7 +5136,7 @@
       "lng": 33.369468,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0398"
+      "id": "cy-pharm-0363"
     },
     {
       "name": "Φαρμακείο Παπαδόπουλος Ηλίας",
@@ -5640,7 +5150,7 @@
       "lng": 33.374365,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0399"
+      "id": "cy-pharm-0364"
     },
     {
       "name": "Φαρμακείο Παπαδοπούλου Μαίρη",
@@ -5654,7 +5164,7 @@
       "lng": 33.377925,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0400"
+      "id": "cy-pharm-0365"
     },
     {
       "name": "Φαρμακείο Παπαδούρη Αννίτα",
@@ -5668,21 +5178,7 @@
       "lng": 33.359027,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0401"
-    },
-    {
-      "name": "Φαρμακείο Παπανδρέου Ανδριανή",
-      "address": "Νικολάου Παπαγεωργίου 144, Κατ. 3",
-      "address_extra": "",
-      "municipality": "Κάτω Πύργος",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35726220748",
-      "home_phone": "+35726220748",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0402"
+      "id": "cy-pharm-0366"
     },
     {
       "name": "Φαρμακείο Πατσαλή Μαρίνα",
@@ -5696,7 +5192,7 @@
       "lng": 33.039284,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0403"
+      "id": "cy-pharm-0367"
     },
     {
       "name": "Φαρμακείο Πατσαλίδου Ευδοκία",
@@ -5710,7 +5206,7 @@
       "lng": 33.343333,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0404"
+      "id": "cy-pharm-0368"
     },
     {
       "name": "Φαρμακείο Παύλου Χρυσταλλένη",
@@ -5724,7 +5220,7 @@
       "lng": 33.340771,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0405"
+      "id": "cy-pharm-0369"
     },
     {
       "name": "Φαρμακείο Πέτρου Έλενα",
@@ -5738,7 +5234,7 @@
       "lng": 33.197081,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0406"
+      "id": "cy-pharm-0370"
     },
     {
       "name": "Φαρμακείο Πολυκάρπου Αννίτα",
@@ -5752,7 +5248,7 @@
       "lng": 33.349663,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0407"
+      "id": "cy-pharm-0371"
     },
     {
       "name": "Φαρμακείο Σαββίδης Κύπρος",
@@ -5766,7 +5262,7 @@
       "lng": 33.362452,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0408"
+      "id": "cy-pharm-0372"
     },
     {
       "name": "Φαρμακείο Σαντουριάν Λούση",
@@ -5780,7 +5276,7 @@
       "lng": 33.356894,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0409"
+      "id": "cy-pharm-0373"
     },
     {
       "name": "Φαρμακείο Σκουμπρής Χαράλαμπος",
@@ -5794,7 +5290,7 @@
       "lng": 33.343863,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0410"
+      "id": "cy-pharm-0374"
     },
     {
       "name": "Φαρμακείο Σολωμού Κύπρος",
@@ -5808,7 +5304,7 @@
       "lng": 32.420476,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0411"
+      "id": "cy-pharm-0375"
     },
     {
       "name": "Φαρμακείο Σπανού -Χατζηχαραλάμπους Χριστιάνα",
@@ -5822,21 +5318,7 @@
       "lng": 33.38542,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0412"
-    },
-    {
-      "name": "Φαρμακείο Στεφανίδης Ανδρέας",
-      "address": "Λεωφ.1ης Απριλίου 4",
-      "address_extra": "",
-      "municipality": "Μοσφιλωτή",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722532277",
-      "home_phone": "+35722435901",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0413"
+      "id": "cy-pharm-0376"
     },
     {
       "name": "Φαρμακείο Τσαγγάρη Ρένα",
@@ -5850,7 +5332,7 @@
       "lng": 33.385045,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0414"
+      "id": "cy-pharm-0377"
     },
     {
       "name": "Φαρμακείο Τσαγγαρίδης Παναγιώτης",
@@ -5864,7 +5346,7 @@
       "lng": 33.272745,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0415"
+      "id": "cy-pharm-0378"
     },
     {
       "name": "Φαρμακείο Τσακνάκη Αγαθή - Ηρώ",
@@ -5878,21 +5360,7 @@
       "lng": 33.358529,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0416"
-    },
-    {
-      "name": "Φαρμακείο Φερεκύδης Αντώνης",
-      "address": "Λεωφ. Πουλίου & Καποτά 24",
-      "address_extra": "Έναντι Ψησταριάς \"Κομήτη\" Παλουριώτισσα",
-      "municipality": "Λευκωσία",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722431643",
-      "home_phone": "+35722438679",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0417"
+      "id": "cy-pharm-0379"
     },
     {
       "name": "Φαρμακείο Χατζηιωάννου Αννίτα",
@@ -5906,7 +5374,7 @@
       "lng": 33.367386,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0418"
+      "id": "cy-pharm-0380"
     },
     {
       "name": "Φαρμακείο Χατζηκυριάκου Γεώργιος",
@@ -5920,7 +5388,7 @@
       "lng": 33.20338,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0419"
+      "id": "cy-pharm-0381"
     },
     {
       "name": "Φαρμακείο Χατζηχριστοδούλου Αθηνά",
@@ -5934,7 +5402,7 @@
       "lng": 33.365906,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0420"
+      "id": "cy-pharm-0382"
     },
     {
       "name": "Φαρμακείο Χριστοδούλου Ανδρέας",
@@ -5948,7 +5416,7 @@
       "lng": 33.338791,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0421"
+      "id": "cy-pharm-0383"
     },
     {
       "name": "Φαρμακείο Χρίστου Μαρία",
@@ -5962,7 +5430,7 @@
       "lng": 33.20338,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0422"
+      "id": "cy-pharm-0384"
     },
     {
       "name": "Φαρμακείο Χρίστου Ελένη",
@@ -5976,21 +5444,7 @@
       "lng": 33.386825,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0423"
-    },
-    {
-      "name": "Φαρμακείο Χριστοφή Παντελίτσα",
-      "address": "25ης Μαρτίου 62",
-      "address_extra": "",
-      "municipality": "Παλαιομέτοχο",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35722833786",
-      "home_phone": "+35722833786",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0424"
+      "id": "cy-pharm-0385"
     },
     {
       "name": "Φαρμακείο Χριστοφορίδου Ανθή",
@@ -6004,7 +5458,7 @@
       "lng": 33.429688,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0425"
+      "id": "cy-pharm-0386"
     },
     {
       "name": "Φαρμακείο Χρυσοστόμου - Σωτηρίου Γκέλη",
@@ -6018,7 +5472,7 @@
       "lng": 33.358823,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0426"
+      "id": "cy-pharm-0387"
     },
     {
       "name": "Φαρμακείο Popa Ana-Catalina",
@@ -6032,7 +5486,7 @@
       "lng": 33.027879,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0427"
+      "id": "cy-pharm-0388"
     },
     {
       "name": "Φαρμακείο Αγαθοκλέους Μάριος",
@@ -6046,21 +5500,7 @@
       "lng": 32.994535,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0428"
-    },
-    {
-      "name": "Φαρμακείο Αγαθοκλέους Όλγα",
-      "address": "Αγίας Φυλάξεως 267",
-      "address_extra": "300μ. Από το roundabout Αγ. Φύλας προς Αγία Φύλα απέναντι από το γυμναστήριο Μαχαλλεκίδη.",
-      "municipality": "Λεμεσός",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35725386221",
-      "home_phone": "+35725330209",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0429"
+      "id": "cy-pharm-0389"
     },
     {
       "name": "Φαρμακείο Αγαθοκλέους Παντελής",
@@ -6074,7 +5514,7 @@
       "lng": 33.014519,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0430"
+      "id": "cy-pharm-0390"
     },
     {
       "name": "Φαρμακείο Αγαμέμνονος Χαρούλα",
@@ -6088,21 +5528,7 @@
       "lng": 33.021068,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0431"
-    },
-    {
-      "name": "Φαρμακείο Αγγελόπουλος Τάκης",
-      "address": "Γρ.Αυξεντίου & Σπ. Κυπριανού 6",
-      "address_extra": "200μ από Δημ. Σχολείο Χαλκούτσας",
-      "municipality": "Μέσα Γειτονιά",
-      "district": "Λεμεσός",
-      "pharmacy_phone": "+35725751900",
-      "home_phone": "+35725328511",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0432"
+      "id": "cy-pharm-0391"
     },
     {
       "name": "Φαρμακείο Αθανασοπούλου Ηλέκτρα",
@@ -6116,21 +5542,7 @@
       "lng": 33.057968,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0433"
-    },
-    {
-      "name": "Φαρμακείο Αθηνοδώρου Αθηνόδωρος",
-      "address": "Λεωφ. Γ. Νεοφύτου 49",
-      "address_extra": "Βόρεια ξενοδοχείου AJAX",
-      "municipality": "Μέσα Γειτονιά",
-      "district": "Λεμεσός",
-      "pharmacy_phone": "+35725583303",
-      "home_phone": "+35725382106",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0434"
+      "id": "cy-pharm-0392"
     },
     {
       "name": "Φαρμακείο Αλεξάνδρου Θεονίτσα",
@@ -6144,7 +5556,7 @@
       "lng": 33.380288,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0435"
+      "id": "cy-pharm-0393"
     },
     {
       "name": "Φαρμακείο Αντωνιάδης Πόλυς",
@@ -6158,7 +5570,7 @@
       "lng": 33.376727,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0436"
+      "id": "cy-pharm-0394"
     },
     {
       "name": "Φαρμακείο Αντωνίου Μάριος",
@@ -6172,7 +5584,7 @@
       "lng": 33.384152,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0437"
+      "id": "cy-pharm-0395"
     },
     {
       "name": "Φαρμακείο Άσπρος Ανδρέας",
@@ -6186,7 +5598,7 @@
       "lng": 33.038299,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0438"
+      "id": "cy-pharm-0396"
     },
     {
       "name": "Φαρμακείο Άσπρος Δημήτρης",
@@ -6200,7 +5612,7 @@
       "lng": 33.374961,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0439"
+      "id": "cy-pharm-0397"
     },
     {
       "name": "Φαρμακείο Βακανά Δέσποινα",
@@ -6214,7 +5626,7 @@
       "lng": 33.373005,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0440"
+      "id": "cy-pharm-0398"
     },
     {
       "name": "Φαρμακείο Βασιλείου Άριστος",
@@ -6228,7 +5640,7 @@
       "lng": 33.059276,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0441"
+      "id": "cy-pharm-0399"
     },
     {
       "name": "Φαρμακείο Βασιλείου Ιωάννα",
@@ -6242,7 +5654,7 @@
       "lng": 33.065209,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0442"
+      "id": "cy-pharm-0400"
     },
     {
       "name": "Φαρμακείο Βασιλείου Πέτρος",
@@ -6256,7 +5668,7 @@
       "lng": 32.97432,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0443"
+      "id": "cy-pharm-0401"
     },
     {
       "name": "Φαρμακείο Βασιλοπούλου Φωτεινή",
@@ -6270,7 +5682,7 @@
       "lng": 33.376727,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0444"
+      "id": "cy-pharm-0402"
     },
     {
       "name": "Φαρμακείο Βότσης Άγγελος",
@@ -6284,7 +5696,7 @@
       "lng": 33.034605,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0445"
+      "id": "cy-pharm-0403"
     },
     {
       "name": "Φαρμακείο Βρακά Αγγέλα",
@@ -6298,7 +5710,7 @@
       "lng": 33.033807,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0446"
+      "id": "cy-pharm-0404"
     },
     {
       "name": "Φαρμακείο Βρυώνη Δέσποινα",
@@ -6312,7 +5724,7 @@
       "lng": 33.049441,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0447"
+      "id": "cy-pharm-0405"
     },
     {
       "name": "Φαρμακείο Γαβριήλ Θουκιδίδου Αλεξία",
@@ -6326,7 +5738,7 @@
       "lng": 33.317806,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0448"
+      "id": "cy-pharm-0406"
     },
     {
       "name": "Φαρμακείο Γερολέμου Ανδρονίκη",
@@ -6340,7 +5752,7 @@
       "lng": 33.381434,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0449"
+      "id": "cy-pharm-0407"
     },
     {
       "name": "Φαρμακείο Γεωργίου Στανισλάβα",
@@ -6354,7 +5766,7 @@
       "lng": 33.076168,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0450"
+      "id": "cy-pharm-0408"
     },
     {
       "name": "Φαρμακείο Γεωργίου Ελένη",
@@ -6368,7 +5780,7 @@
       "lng": 32.897267,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0451"
+      "id": "cy-pharm-0409"
     },
     {
       "name": "Φαρμακείο Γεωργίου Αγγελική",
@@ -6382,7 +5794,7 @@
       "lng": 33.011235,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0452"
+      "id": "cy-pharm-0410"
     },
     {
       "name": "Φαρμακείο Γεωργούδης Αντρέας",
@@ -6396,7 +5808,7 @@
       "lng": 33.317737,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0453"
+      "id": "cy-pharm-0411"
     },
     {
       "name": "Φαρμακείο Γιαννακού Ελένη",
@@ -6410,7 +5822,7 @@
       "lng": 32.996579,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0454"
+      "id": "cy-pharm-0412"
     },
     {
       "name": "Φαρμακείο Γκάρφορθ Παύλος",
@@ -6424,7 +5836,7 @@
       "lng": 32.936157,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0455"
+      "id": "cy-pharm-0413"
     },
     {
       "name": "Φαρμακείο Γκρίτζαλη Ιφιγένεια",
@@ -6438,7 +5850,7 @@
       "lng": 33.347268,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0456"
+      "id": "cy-pharm-0414"
     },
     {
       "name": "Φαρμακείο Γρηγορίου Γρηγόρης",
@@ -6452,7 +5864,7 @@
       "lng": 33.051423,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0457"
+      "id": "cy-pharm-0415"
     },
     {
       "name": "Φαρμακείο Γρηγορίου Μιλτιάδης",
@@ -6466,7 +5878,7 @@
       "lng": 33.03394,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0458"
+      "id": "cy-pharm-0416"
     },
     {
       "name": "Φαρμακείο Ρότσου Ανδρέας",
@@ -6480,7 +5892,7 @@
       "lng": 33.04489,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0459"
+      "id": "cy-pharm-0417"
     },
     {
       "name": "Φαρμακείο Δάρβης Γεώργιος",
@@ -6494,7 +5906,7 @@
       "lng": 33.264548,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0460"
+      "id": "cy-pharm-0418"
     },
     {
       "name": "Φαρμακείο Δημητρίου Μάριος",
@@ -6508,7 +5920,7 @@
       "lng": 33.030963,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0461"
+      "id": "cy-pharm-0419"
     },
     {
       "name": "Φαρμακείο Δήμου Έλενα",
@@ -6522,7 +5934,7 @@
       "lng": 33.356302,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0462"
+      "id": "cy-pharm-0420"
     },
     {
       "name": "Φαρμακείο Δημοφάνους Ιωάννα",
@@ -6536,7 +5948,7 @@
       "lng": 33.39276,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0463"
+      "id": "cy-pharm-0421"
     },
     {
       "name": "Φαρμακείο Δρουσιώτης Ονούφριος",
@@ -6550,7 +5962,7 @@
       "lng": 33.050725,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0464"
+      "id": "cy-pharm-0422"
     },
     {
       "name": "Φαρμακείο Έρεφιτς Συλβάνα",
@@ -6564,7 +5976,7 @@
       "lng": 33.37495,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0465"
+      "id": "cy-pharm-0423"
     },
     {
       "name": "Φαρμακείο Ευαγόρου Αντωνία",
@@ -6578,7 +5990,7 @@
       "lng": 33.376727,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0466"
+      "id": "cy-pharm-0424"
     },
     {
       "name": "Φαρμακείο Ευσταθίου Χαράλαμπος",
@@ -6592,7 +6004,7 @@
       "lng": 33.041338,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0467"
+      "id": "cy-pharm-0425"
     },
     {
       "name": "Φαρμακείο Ζαϊμη Μαριάννα",
@@ -6606,7 +6018,7 @@
       "lng": 33.03132,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0468"
+      "id": "cy-pharm-0426"
     },
     {
       "name": "Φαρμακείο Ζαφειρίου Μαργαρίτα",
@@ -6620,7 +6032,7 @@
       "lng": 33.003902,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0469"
+      "id": "cy-pharm-0427"
     },
     {
       "name": "Φαρμακείο Ζηνοβίου Σπύρος",
@@ -6634,7 +6046,7 @@
       "lng": 33.008382,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0470"
+      "id": "cy-pharm-0428"
     },
     {
       "name": "Φαρμακείο Ζήνωνος Ανδρέας",
@@ -6648,7 +6060,7 @@
       "lng": 33.003298,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0471"
+      "id": "cy-pharm-0429"
     },
     {
       "name": "Φαρμακείο Θεοδώρου Πάμπος",
@@ -6662,7 +6074,7 @@
       "lng": 33.391047,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0472"
+      "id": "cy-pharm-0430"
     },
     {
       "name": "Φαρμακείο Θεοδώρου Δήμητρα",
@@ -6676,7 +6088,7 @@
       "lng": 32.966678,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0473"
+      "id": "cy-pharm-0431"
     },
     {
       "name": "Φαρμακείο Θεοφίλου Δώρα",
@@ -6690,7 +6102,7 @@
       "lng": 33.071525,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0474"
+      "id": "cy-pharm-0432"
     },
     {
       "name": "Φαρμακείο Θεοχαρίδου Μαρία",
@@ -6704,7 +6116,7 @@
       "lng": 33.061814,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0475"
+      "id": "cy-pharm-0433"
     },
     {
       "name": "Φαρμακείο Ιασονίδης Κωνσταντίνος",
@@ -6718,7 +6130,7 @@
       "lng": 33.077537,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0476"
+      "id": "cy-pharm-0434"
     },
     {
       "name": "Φαρμακείο Ιερείδης Μιχαλάκης",
@@ -6732,7 +6144,7 @@
       "lng": 33.030215,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0477"
+      "id": "cy-pharm-0435"
     },
     {
       "name": "Φαρμακείο Ιωάννου Αλέξανδρος",
@@ -6746,7 +6158,7 @@
       "lng": 33.042654,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0478"
+      "id": "cy-pharm-0436"
     },
     {
       "name": "Φαρμακείο Ιωάννου Λούης",
@@ -6760,7 +6172,7 @@
       "lng": 33.035297,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0479"
+      "id": "cy-pharm-0437"
     },
     {
       "name": "Φαρμακείο Καζαμίας Μάρκος",
@@ -6774,7 +6186,7 @@
       "lng": 33.376727,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0480"
+      "id": "cy-pharm-0438"
     },
     {
       "name": "Φαρμακείο Καλαϊτζίδη Ίρμα",
@@ -6788,7 +6200,7 @@
       "lng": 33.091571,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0481"
+      "id": "cy-pharm-0439"
     },
     {
       "name": "Φαρμακείο Καμανέτς Αναστασία",
@@ -6802,7 +6214,7 @@
       "lng": 33.051758,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0482"
+      "id": "cy-pharm-0440"
     },
     {
       "name": "Φαρμακείο Καμενίδου Γιάννα",
@@ -6816,7 +6228,7 @@
       "lng": 33.000911,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0483"
+      "id": "cy-pharm-0441"
     },
     {
       "name": "Φαρμακείο Καρδιακίδου Μαριάννα",
@@ -6830,7 +6242,7 @@
       "lng": 33.063916,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0484"
+      "id": "cy-pharm-0442"
     },
     {
       "name": "Φαρμακείο Κέκκος Χαράλαμπος",
@@ -6844,7 +6256,7 @@
       "lng": 33.374676,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0485"
+      "id": "cy-pharm-0443"
     },
     {
       "name": "Φαρμακείο Κετσιμπάσης Αναγνώστης",
@@ -6858,21 +6270,7 @@
       "lng": 33.047615,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0486"
-    },
-    {
-      "name": "Φαρμακείο Κιννή Άντρη",
-      "address": "Αγίας Παρασκευής 1",
-      "address_extra": "250m από τον κυκλικό κόμβο προς το χωριό της Γερμασόγειας",
-      "municipality": "Γερμασόγεια",
-      "district": "Λεμεσός",
-      "pharmacy_phone": "+35725324030",
-      "home_phone": "+35725329797",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0487"
+      "id": "cy-pharm-0444"
     },
     {
       "name": "Φαρμακείο Κίρκοβα-Ανδρέου Σάσια",
@@ -6886,7 +6284,7 @@
       "lng": 33.053853,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0488"
+      "id": "cy-pharm-0445"
     },
     {
       "name": "Φαρμακείο Κλεάνθους Χρυστάλλα",
@@ -6900,7 +6298,7 @@
       "lng": 33.039459,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0489"
+      "id": "cy-pharm-0446"
     },
     {
       "name": "Φαρμακείο Κοϊτσεβα Μποζάνα",
@@ -6914,7 +6312,7 @@
       "lng": 32.965944,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0490"
+      "id": "cy-pharm-0447"
     },
     {
       "name": "Φαρμακείο Κολοκοτρώνη Δέσποινα",
@@ -6928,7 +6326,7 @@
       "lng": 33.314672,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0491"
+      "id": "cy-pharm-0448"
     },
     {
       "name": "Φαρμακείο Κονναρής Μάριος",
@@ -6942,7 +6340,7 @@
       "lng": 33.071905,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0492"
+      "id": "cy-pharm-0449"
     },
     {
       "name": "Φαρμακείο Κονναρής Κωνσταντίνος",
@@ -6956,7 +6354,7 @@
       "lng": 32.905021,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0493"
+      "id": "cy-pharm-0450"
     },
     {
       "name": "Φαρμακείο Κοσκινάς Σάββας",
@@ -6970,7 +6368,7 @@
       "lng": 33.034226,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0494"
+      "id": "cy-pharm-0451"
     },
     {
       "name": "Φαρμακείο Κοτζιαμάνη Μόρφω",
@@ -6984,7 +6382,7 @@
       "lng": 33.360583,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0495"
+      "id": "cy-pharm-0452"
     },
     {
       "name": "Φαρμακείο Κουπέπας Ανδρέας",
@@ -6998,21 +6396,7 @@
       "lng": 33.05649,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0496"
-    },
-    {
-      "name": "Φαρμακείο Κούρτελλου Χρυστάλλα",
-      "address": "Σπύρ. Κυπριανού & Βασ. Κωνσταντίνου 84",
-      "address_extra": "Φώτα Σπύρου Κυπριανού & δρόμος Τσιρείου Δημοτικού",
-      "municipality": "Λεμεσός",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35725870288",
-      "home_phone": "+35725737455",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0497"
+      "id": "cy-pharm-0453"
     },
     {
       "name": "Φαρμακείο Κρητικός Νίκος",
@@ -7026,7 +6410,7 @@
       "lng": 32.999615,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0498"
+      "id": "cy-pharm-0454"
     },
     {
       "name": "Φαρμακείο Κυπρίδημου-Παπαευθυμίου Νίκη",
@@ -7040,7 +6424,7 @@
       "lng": 33.378364,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0499"
+      "id": "cy-pharm-0455"
     },
     {
       "name": "Φαρμακείο Κυριαζής Ανδρέας",
@@ -7054,7 +6438,7 @@
       "lng": 33.333225,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0500"
+      "id": "cy-pharm-0456"
     },
     {
       "name": "Φαρμακείο Κυριάκου Κυριάκος",
@@ -7068,7 +6452,7 @@
       "lng": 33.159303,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0501"
+      "id": "cy-pharm-0457"
     },
     {
       "name": "Φαρμακείο Κωνσταντινίδου Ιωάννα",
@@ -7082,7 +6466,7 @@
       "lng": 33.385753,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0502"
+      "id": "cy-pharm-0458"
     },
     {
       "name": "Φαρμακείο Κωνσταντινίδου Έλλη",
@@ -7096,7 +6480,7 @@
       "lng": 33.012484,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0503"
+      "id": "cy-pharm-0459"
     },
     {
       "name": "Φαρμακείο Κωνσταντίνου Γεωργία",
@@ -7110,7 +6494,7 @@
       "lng": 33.385818,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0504"
+      "id": "cy-pharm-0460"
     },
     {
       "name": "Φαρμακείο Κωνσταντίνου Μάρω",
@@ -7124,7 +6508,7 @@
       "lng": 33.3369,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0505"
+      "id": "cy-pharm-0461"
     },
     {
       "name": "Φαρμακείο Κωνσταντίνου Γεωργία",
@@ -7138,7 +6522,7 @@
       "lng": 32.996324,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0506"
+      "id": "cy-pharm-0462"
     },
     {
       "name": "Φαρμακείο Κωνσταντίνου Λουϊζα",
@@ -7152,7 +6536,7 @@
       "lng": 33.063277,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0507"
+      "id": "cy-pharm-0463"
     },
     {
       "name": "Φαρμακείο Κωνσταντίνου Μαρία",
@@ -7166,7 +6550,7 @@
       "lng": 33.137806,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0508"
+      "id": "cy-pharm-0464"
     },
     {
       "name": "Φαρμακείο Κωνσταντίνου Κωστάκης",
@@ -7180,21 +6564,7 @@
       "lng": 33.385724,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0509"
-    },
-    {
-      "name": "Φαρμακείο Κωνσταντίνου Στέλλα",
-      "address": "Αγίων Σαράντα 2, Αμαθούντα",
-      "address_extra": "",
-      "municipality": "Παρεκκλησιά",
-      "district": "Λεμεσός",
-      "pharmacy_phone": "+35725636320",
-      "home_phone": "+35725636320",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0510"
+      "id": "cy-pharm-0465"
     },
     {
       "name": "Φαρμακείο Κωνσταντόπουλος Χρίστος",
@@ -7208,7 +6578,7 @@
       "lng": 32.922002,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0511"
+      "id": "cy-pharm-0466"
     },
     {
       "name": "Φαρμακείο Λάμπρου Ιωάννα",
@@ -7222,7 +6592,7 @@
       "lng": 33.374961,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0512"
+      "id": "cy-pharm-0467"
     },
     {
       "name": "Φαρμακείο Λεφτερίδη Μαρίνα",
@@ -7236,7 +6606,7 @@
       "lng": 33.065386,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0513"
+      "id": "cy-pharm-0468"
     },
     {
       "name": "Φαρμακείο Λεωνίδου-Γιασκουρή Αθηνούλα",
@@ -7250,7 +6620,7 @@
       "lng": 33.073316,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0514"
+      "id": "cy-pharm-0469"
     },
     {
       "name": "Φαρμακείο Λουκά Μήνα",
@@ -7264,7 +6634,7 @@
       "lng": 33.003901,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0515"
+      "id": "cy-pharm-0470"
     },
     {
       "name": "Φαρμακείο Λουκαϊδου – Πετράκη Ελεάνα",
@@ -7278,7 +6648,7 @@
       "lng": 33.39276,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0516"
+      "id": "cy-pharm-0471"
     },
     {
       "name": "Φαρμακείο Λουκούμη Μαριάννα",
@@ -7292,21 +6662,7 @@
       "lng": 33.05352,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0517"
-    },
-    {
-      "name": "Φαρμακείο Λυσιώτης Βαγγέλης",
-      "address": "Σπύρου Κυπριανού 15",
-      "address_extra": "Δίπλα από Σκλαβενίτη Columbia",
-      "municipality": "Γερμασόγεια",
-      "district": "Λεμεσός",
-      "pharmacy_phone": "+35725311234",
-      "home_phone": "+35725811818",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0518"
+      "id": "cy-pharm-0472"
     },
     {
       "name": "Φαρμακείο Λυσιώτου Μαρία Λώρη",
@@ -7320,35 +6676,7 @@
       "lng": 33.040529,
       "coord_source": "exact",
       "source": "gov_private",
-      "id": "cy-pharm-0519"
-    },
-    {
-      "name": "Φαρμακείο Μαλιώτη Χρυσάνθη",
-      "address": "Γεώργιου Αβέρωφ 26",
-      "address_extra": "Βόρεια Φώτων FOUI, Πλησίον Λυκείου Αγίου Ιωάννη",
-      "municipality": "Λεμεσός",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35725567939",
-      "home_phone": "+35799461515",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0520"
-    },
-    {
-      "name": "Φαρμακείο Μάμιλου Ελένη",
-      "address": "Λεωφ. Γρίβα Διγενή 3Β, Μέγαρο Πανιγίδη",
-      "address_extra": "Έναντι Δικαστικού Μεγάρου, δίπλα από Βιβλιοπωλείο Κυριάκου",
-      "municipality": "Λεμεσός",
-      "district": "Λευκωσία",
-      "pharmacy_phone": "+35725368166",
-      "home_phone": "+35799581111",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
-      "source": "gov_private",
-      "id": "cy-pharm-0521"
+      "id": "cy-pharm-0473"
     },
     {
       "name": "Φαρμακείο Μάρκου Αγγέλα",
@@ -7362,6 +6690,678 @@
       "lng": 33.006325,
       "coord_source": "exact",
       "source": "gov_private",
+      "id": "cy-pharm-0474"
+    },
+    {
+      "name": "Φαρμακείο Λάμπη Μαρία",
+      "address": "Αρχ. Μακαρίου ΙΙΙ & Γρηγ. Αυξεντίου 2 Ακάμια Centre, κατ. 9",
+      "address_extra": "Ακάμια Centre",
+      "municipality": "Λάρνακα",
+      "district": "Λάρνακα",
+      "pharmacy_phone": "+35724626447",
+      "home_phone": "+35724361185",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0475"
+    },
+    {
+      "name": "Φαρμακείο Τισιένκο Βικτώρια",
+      "address": "Αρχ. Μακαρίου ΙΙΙ 31, Μενεού",
+      "address_extra": "0.0",
+      "municipality": "Μενεού",
+      "district": "Λάρνακα",
+      "pharmacy_phone": "+35724427788",
+      "home_phone": "+35799864884",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0476"
+    },
+    {
+      "name": "Φαρμακείο Νικολάου Κρίστια",
+      "address": "Τάσου Μιτσόπουλου (Πιαλε Πασσια) 15, Sandy Beach A, KAT. 4",
+      "address_extra": "Πλησίον Makou",
+      "municipality": "Λάρνακα",
+      "district": "Λάρνακα",
+      "pharmacy_phone": "+35724656554",
+      "home_phone": "+35799710617",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0477"
+    },
+    {
+      "name": "Φαρμακείο Ευλαβής Ανδρέας",
+      "address": "Γρηγ. Αυξεντίου και Νικ. Μυλωνά, γωνία",
+      "address_extra": "Μέγαρο Κάριδερς, φώτα Αμερικανικής Ακαδημίας",
+      "municipality": "Λάρνακα",
+      "district": "Λάρνακα",
+      "pharmacy_phone": "+35724651317",
+      "home_phone": "+35724662689",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0478"
+    },
+    {
+      "name": "Φαρμακείο Ζαχαρία Ζαχάρω",
+      "address": "Λεωφόρος 1ης Απριλίου 87, Αραδίππου",
+      "address_extra": "500m από Υπεραγορά Σπύρος",
+      "municipality": "Αραδίππου",
+      "district": "Λάρνακα",
+      "pharmacy_phone": "+35724322050",
+      "home_phone": "+35724322050",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0479"
+    },
+    {
+      "name": "Φαρμακείο Καίμης Κύπρος",
+      "address": "Αρχιεπισκόπου Μακαρίου ΙΙΙ 88",
+      "address_extra": "Έναντι PEUGEOT",
+      "municipality": "Λάρνακα",
+      "district": "Λάρνακα",
+      "pharmacy_phone": "+35724637044",
+      "home_phone": "+35724626339",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0480"
+    },
+    {
+      "name": "Φαρμακείο Γεωργίου Λευτέρης",
+      "address": "Λεωφ. Αγίων Αναργύρων 50",
+      "address_extra": "Πλησίον Τεχνικής Σχολής",
+      "municipality": "Λάρνακα",
+      "district": "Λάρνακα",
+      "pharmacy_phone": "+35724631390",
+      "home_phone": "+35799533388",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0481"
+    },
+    {
+      "name": "Φαρμακείο Ανδρέου Νίκη",
+      "address": "Γεωργίου Χριστοδουλίδη 5",
+      "address_extra": "Μεταξύ κυκλικού κόμβου Kleima και κυκλικου κόμβου νέου ΓΣΖ",
+      "municipality": "Λάρνακα",
+      "district": "Λάρνακα",
+      "pharmacy_phone": "+35724250900",
+      "home_phone": "+35794065505",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0482"
+    },
+    {
+      "name": "Φαρμακείο Κυριάκου Στυλιανού Στέλιος",
+      "address": "Αγίου Παύλου 101",
+      "address_extra": "Πλησίον Ιπποδρόμου",
+      "municipality": "Άγιος Δομέτιος",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722771122",
+      "home_phone": "+35722590272",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0483"
+    },
+    {
+      "name": "Φαρμακείο Παστέλλη Ελένη",
+      "address": "Αρχ. Μακαρίου ΙΙΙ 33 I & Θ",
+      "address_extra": "Δίπλα από το Coffee Island, απέναντι από CYTACOM SOLUTIONS και AELIOTIS",
+      "municipality": "Λατσιά",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722574573",
+      "home_phone": "+35799375857",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0484"
+    },
+    {
+      "name": "Φαρμακείο Μαλέα Ευδοκία",
+      "address": "Αγγέλου Τερζάκη 110, Κατ. 5",
+      "address_extra": "Πλησίον ΄Γ Δημοτικού Σχολειου Μακεδονίτισσας, Περιοχή Τύμβου",
+      "municipality": "Έγκωμη",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722315616",
+      "home_phone": "+35722315616",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0485"
+    },
+    {
+      "name": "Φαρμακείο Καλλιτσιώνη Μαρία",
+      "address": "Λεωφ. Δημήτρη Χρστόφια",
+      "address_extra": "Πρώην Λεωφ. Γερίου",
+      "municipality": "Γέρι",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722575226",
+      "home_phone": "+35722533447",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0486"
+    },
+    {
+      "name": "Φαρμακείο Πιέρα Ισσέγιεκ Ελένη",
+      "address": "Λεωφ. Νίκης 23 Β & Γ",
+      "address_extra": "Δίπλα από σταθμό βενζίνης ΕΚΟ",
+      "municipality": "Λευκωσία",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722490580",
+      "home_phone": "+35722499232",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0487"
+    },
+    {
+      "name": "Φαρμακείο Γεωργίου Ελένη",
+      "address": "Αγίου Παύλου 69",
+      "address_extra": "Κοντά στην εκκλησία Αγίου Παύλου, προς Άγιο Δομέτιο",
+      "municipality": "Λευκωσία",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722781766",
+      "home_phone": "+35722773868",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0488"
+    },
+    {
+      "name": "Φαρμακείο Παπαλλή Ελένη",
+      "address": "Λεωφ. Αγίου Ανδρέου 77",
+      "address_extra": "500 μ. από την Εκκλησία Παλλουριώτισσας",
+      "municipality": "Λευκωσία",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722430143",
+      "home_phone": "+35722782626",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0489"
+    },
+    {
+      "name": "Φαρμακείο Παπαδοπούλου Μαγδαληνή",
+      "address": "Πρίγκιπα Καρόλου 16",
+      "address_extra": "Δίπλα από το ξενοδοχείο ΑΣΤΥ",
+      "municipality": "Άγιος Δομέτιος",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722270770",
+      "home_phone": "+35722270770",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0490"
+    },
+    {
+      "name": "Φαρμακείο Πέτσα Άγγελος",
+      "address": "Λεωφόρος Τσερίου 150 Β&Γ",
+      "address_extra": "0.0",
+      "municipality": "Στρόβολος",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722590595",
+      "home_phone": "+35799562445",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0491"
+    },
+    {
+      "name": "Φαρμακείο Γκομπριάλ Ναμπίλ Γιάννης",
+      "address": "28ης Οκτωβρίου 28 Β&Γ",
+      "address_extra": "Έναντι Κινηματογράφου \"ΟΘΕΛΛΟΣ\"",
+      "municipality": "Έγκωμη",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722590447",
+      "home_phone": "+35722819910",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0492"
+    },
+    {
+      "name": "Φαρμακείο Κίτσα Μαρίνα",
+      "address": "Λεωφ. Κυρ. Μάτση 21Γ & Σάμου",
+      "address_extra": "Στα φώτα τροχαίας, Άγιοι Ομολογητές",
+      "municipality": "Λευκωσία",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722441780",
+      "home_phone": "+35722420506",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0493"
+    },
+    {
+      "name": "Φαρμακείο Κόκκινος Σταύρος",
+      "address": "Αρχ. Μακαρίου 21 Α&Β",
+      "address_extra": "Απέναντι ΄ZARA΄ στο κέντρο",
+      "municipality": "Λευκωσία",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722758900",
+      "home_phone": "+35722758900",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0494"
+    },
+    {
+      "name": "Φαρμακείο Κοκκίνου Ελένη",
+      "address": "Κυριάκου Μάτση 5 Γ&Δ",
+      "address_extra": "0.0",
+      "municipality": "Παλλουριώτισσα",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722522242",
+      "home_phone": "+35722522242",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0495"
+    },
+    {
+      "name": "Φαρμακείο Κουσίδης Γιώργος",
+      "address": "Λεωφόρο Αγίου Παύλου 30Α",
+      "address_extra": "300μ από δημοτικό σχολείο Αγ. Ανδρέα και ψαροταβέρνα Λατσί προς ιππόδρομο",
+      "municipality": "Λευκωσία",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722107057",
+      "home_phone": "+35796356292",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0496"
+    },
+    {
+      "name": "Φαρμακείο Τσαγκάρης Λούκας",
+      "address": "Γρίβα Διγενή 64 & Βύρωνος",
+      "address_extra": "Bridge House",
+      "municipality": "Λευκωσία",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722671531",
+      "home_phone": "+35722439014",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0497"
+    },
+    {
+      "name": "Φαρμακείο Μάστρου Ανδρούλα",
+      "address": "Πετράκη Γιάλλουρου 2Ε, Λιοπέτρι",
+      "address_extra": "Πλατεία Λιοπετριου, δίπλα από τα φώτα τροχαίας",
+      "municipality": "Λιοπέτρι",
+      "district": "Αμμόχωστος",
+      "pharmacy_phone": "+35723942028",
+      "home_phone": "+35799524643",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0498"
+    },
+    {
+      "name": "Φαρμακείο Λοΐζου Δέσποινα",
+      "address": "1ης Απριλίου 228 (ΦΩΤΙΑΝΑ COMPLEX)",
+      "address_extra": "0.0",
+      "municipality": "Παραλίμνι",
+      "district": "Αμμόχωστος",
+      "pharmacy_phone": "+35723250061",
+      "home_phone": "+35797553997",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0499"
+    },
+    {
+      "name": "Φαρμακείο Προκοπίου Άνδρη - Παναγιώτα",
+      "address": "Μακαρίου Γ', 36",
+      "address_extra": "0.0",
+      "municipality": "Δερύνεια",
+      "district": "Αμμόχωστος",
+      "pharmacy_phone": "+35723730725",
+      "home_phone": "+35723730725",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0500"
+    },
+    {
+      "name": "Φαρμακείο Μαυρόγιαννου - Νικολάου Άντρη",
+      "address": "Λεωφ. Γεωργίου Γουρουνά 216",
+      "address_extra": "Απέναντι από τη CYTA",
+      "municipality": "Παραλίμνι",
+      "district": "Αμμόχωστος",
+      "pharmacy_phone": "+35723828880",
+      "home_phone": "+35723829202",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0501"
+    },
+    {
+      "name": "Φαρμακείο Δασκαλάκη Μαρία",
+      "address": "Μακαρίου Γ' 34, Σωτήρα",
+      "address_extra": "Πλησίον Δημαρχείου Σωτήρας",
+      "municipality": "Σωτήρα",
+      "district": "Αμμόχωστος",
+      "pharmacy_phone": "+35723300740",
+      "home_phone": "+35799864749",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0502"
+    },
+    {
+      "name": "Φαρμακείο Μουρκάκης Απόστολος",
+      "address": "Κανάρη 6",
+      "address_extra": "Απέναντι από υπεραγορά MAS Βοσκού",
+      "municipality": "Σωτήρα",
+      "district": "Αμμόχωστος",
+      "pharmacy_phone": "+35723828831",
+      "home_phone": "+35799621962",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_oncall_list",
+      "id": "cy-pharm-0503"
+    },
+    {
+      "name": "Φαρμακείο Ανδρέου Άντρεα",
+      "address": "Αγίου Γενναδίου 58Β, Αρχάγγελος",
+      "address_extra": "",
+      "municipality": "Στρόβολος",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722000360",
+      "home_phone": "+35722000360",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0504"
+    },
+    {
+      "name": "Φαρμακείο Γεωργίου Γεώργιος",
+      "address": "Αρχ. Μακαρίου ΙΙΙ & Αθηνών 1",
+      "address_extra": "Πάροδος Αρχ. Μακαρίου",
+      "municipality": "Κάτω Δευτερά",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722455058",
+      "home_phone": "+35722624625",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0505"
+    },
+    {
+      "name": "Φαρμακείο Ζιντίλης Γιώργος",
+      "address": "Λεωφόρος Λευκωσίας 32",
+      "address_extra": "",
+      "municipality": "Περιστερώνα",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722061108",
+      "home_phone": "+35722061108",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0506"
+    },
+    {
+      "name": "Φαρμακείο Κουρουφέξη Φεβρωνία",
+      "address": "Πολυκάρπου Γιωρκάτζη αρ. 40",
+      "address_extra": "",
+      "municipality": "Παλαιχώρι",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722312488",
+      "home_phone": "+35722312488",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0507"
+    },
+    {
+      "name": "Φαρμακείο Μενελάου Γιάγκος",
+      "address": "Νικολάου Παπαγεωργίου 165, Κατ. Α",
+      "address_extra": "",
+      "municipality": "Κάτω Πύργος",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722000882",
+      "home_phone": "+35722000882",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0508"
+    },
+    {
+      "name": "Φαρμακείο Παπά Έλενα",
+      "address": "Παπ. Παπαγαθαγγέλου 5Γ",
+      "address_extra": "",
+      "municipality": "Αγία Βαρβάρα",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722527525",
+      "home_phone": "+35722522535",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0509"
+    },
+    {
+      "name": "Φαρμακείο Παπανδρέου Ανδριανή",
+      "address": "Νικολάου Παπαγεωργίου 144, Κατ. 3",
+      "address_extra": "",
+      "municipality": "Κάτω Πύργος",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35726220748",
+      "home_phone": "+35726220748",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0510"
+    },
+    {
+      "name": "Φαρμακείο Στεφανίδης Ανδρέας",
+      "address": "Λεωφ.1ης Απριλίου 4",
+      "address_extra": "",
+      "municipality": "Μοσφιλωτή",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722532277",
+      "home_phone": "+35722435901",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0511"
+    },
+    {
+      "name": "Φαρμακείο Φερεκύδης Αντώνης",
+      "address": "Λεωφ. Πουλίου & Καποτά 24",
+      "address_extra": "Έναντι Ψησταριάς \"Κομήτη\" Παλουριώτισσα",
+      "municipality": "Λευκωσία",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722431643",
+      "home_phone": "+35722438679",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0512"
+    },
+    {
+      "name": "Φαρμακείο Χριστοφή Παντελίτσα",
+      "address": "25ης Μαρτίου 62",
+      "address_extra": "",
+      "municipality": "Παλαιομέτοχο",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35722833786",
+      "home_phone": "+35722833786",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0513"
+    },
+    {
+      "name": "Φαρμακείο Αγαθοκλέους Όλγα",
+      "address": "Αγίας Φυλάξεως 267",
+      "address_extra": "300μ. Από το roundabout Αγ. Φύλας προς Αγία Φύλα απέναντι από το γυμναστήριο Μαχαλλεκίδη.",
+      "municipality": "Λεμεσός",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35725386221",
+      "home_phone": "+35725330209",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0514"
+    },
+    {
+      "name": "Φαρμακείο Αγγελόπουλος Τάκης",
+      "address": "Γρ.Αυξεντίου & Σπ. Κυπριανού 6",
+      "address_extra": "200μ από Δημ. Σχολείο Χαλκούτσας",
+      "municipality": "Μέσα Γειτονιά",
+      "district": "Λεμεσός",
+      "pharmacy_phone": "+35725751900",
+      "home_phone": "+35725328511",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0515"
+    },
+    {
+      "name": "Φαρμακείο Αθηνοδώρου Αθηνόδωρος",
+      "address": "Λεωφ. Γ. Νεοφύτου 49",
+      "address_extra": "Βόρεια ξενοδοχείου AJAX",
+      "municipality": "Μέσα Γειτονιά",
+      "district": "Λεμεσός",
+      "pharmacy_phone": "+35725583303",
+      "home_phone": "+35725382106",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0516"
+    },
+    {
+      "name": "Φαρμακείο Κιννή Άντρη",
+      "address": "Αγίας Παρασκευής 1",
+      "address_extra": "250m από τον κυκλικό κόμβο προς το χωριό της Γερμασόγειας",
+      "municipality": "Γερμασόγεια",
+      "district": "Λεμεσός",
+      "pharmacy_phone": "+35725324030",
+      "home_phone": "+35725329797",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0517"
+    },
+    {
+      "name": "Φαρμακείο Κούρτελλου Χρυστάλλα",
+      "address": "Σπύρ. Κυπριανού & Βασ. Κωνσταντίνου 84",
+      "address_extra": "Φώτα Σπύρου Κυπριανού & δρόμος Τσιρείου Δημοτικού",
+      "municipality": "Λεμεσός",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35725870288",
+      "home_phone": "+35725737455",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0518"
+    },
+    {
+      "name": "Φαρμακείο Κωνσταντίνου Στέλλα",
+      "address": "Αγίων Σαράντα 2, Αμαθούντα",
+      "address_extra": "",
+      "municipality": "Παρεκκλησιά",
+      "district": "Λεμεσός",
+      "pharmacy_phone": "+35725636320",
+      "home_phone": "+35725636320",
+      "lat": null,
+      "lng": null,
+      "coord_source": null,
+      "source": "gov_private",
+      "id": "cy-pharm-0519"
+    },
+    {
+      "name": "Φαρμακείο Λυσιώτης Βαγγέλης",
+      "address": "Σπύρου Κυπριανού 15",
+      "address_extra": "Δίπλα από Σκλαβενίτη Columbia",
+      "municipality": "Γερμασόγεια",
+      "district": "Λεμεσός",
+      "pharmacy_phone": "+35725311234",
+      "home_phone": "+35725811818",
+      "lat": 34.70168,
+      "lng": 33.076871,
+      "coord_source": "exact",
+      "source": "gov_private",
+      "id": "cy-pharm-0520"
+    },
+    {
+      "name": "Φαρμακείο Μαλιώτη Χρυσάνθη",
+      "address": "Γεώργιου Αβέρωφ 26",
+      "address_extra": "Βόρεια Φώτων FOUI, Πλησίον Λυκείου Αγίου Ιωάννη",
+      "municipality": "Λεμεσός",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35725567939",
+      "home_phone": "+35799461515",
+      "lat": 35.177923,
+      "lng": 33.346681,
+      "coord_source": "exact",
+      "source": "gov_private",
+      "id": "cy-pharm-0521"
+    },
+    {
+      "name": "Φαρμακείο Μάμιλου Ελένη",
+      "address": "Λεωφ. Γρίβα Διγενή 3Β, Μέγαρο Πανιγίδη",
+      "address_extra": "Έναντι Δικαστικού Μεγάρου, δίπλα από Βιβλιοπωλείο Κυριάκου",
+      "municipality": "Λεμεσός",
+      "district": "Λευκωσία",
+      "pharmacy_phone": "+35725368166",
+      "home_phone": "+35799581111",
+      "lat": 35.189393,
+      "lng": 33.374968,
+      "coord_source": "exact",
+      "source": "gov_private",
       "id": "cy-pharm-0522"
     },
     {
@@ -7372,9 +7372,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725399702",
       "home_phone": "+35796669191",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.682558,
+      "lng": 32.968142,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0523"
     },
@@ -7400,9 +7400,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725361626",
       "home_phone": "+35797685069",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.130568,
+      "lng": 33.197493,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0525"
     },
@@ -7414,9 +7414,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725314848",
       "home_phone": "+35799493603",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.696823,
+      "lng": 33.088282,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0526"
     },
@@ -7428,9 +7428,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725582626",
       "home_phone": "+35799815996",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.189098,
+      "lng": 33.374938,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0527"
     },
@@ -7442,9 +7442,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725560981",
       "home_phone": "+35725395085",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.669729,
+      "lng": 33.01241,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0528"
     },
@@ -7456,9 +7456,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725582914",
       "home_phone": "+35725336933",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.687502,
+      "lng": 33.066238,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0529"
     },
@@ -7470,9 +7470,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725338270",
       "home_phone": "+35725738636",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.703701,
+      "lng": 33.081902,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0530"
     },
@@ -7484,9 +7484,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725313311",
       "home_phone": "+35725313311",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.705509,
+      "lng": 33.084503,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0531"
     },
@@ -7498,9 +7498,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725320042",
       "home_phone": "+35725320042",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.685861,
+      "lng": 33.025059,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0532"
     },
@@ -7512,9 +7512,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725252757",
       "home_phone": "+35799078161",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.140471,
+      "lng": 33.374676,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0533"
     },
@@ -7526,9 +7526,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725222223",
       "home_phone": "+35797863108",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.684571,
+      "lng": 33.052665,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0534"
     },
@@ -7540,9 +7540,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725728798",
       "home_phone": "+35799490773",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.711055,
+      "lng": 33.059908,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0535"
     },
@@ -7554,9 +7554,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725364359",
       "home_phone": "+35799409006",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.682708,
+      "lng": 33.04759,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0536"
     },
@@ -7568,9 +7568,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725567567",
       "home_phone": "+35799814805",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.186608,
+      "lng": 33.378222,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0537"
     },
@@ -7582,9 +7582,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725394611",
       "home_phone": "+35725712886",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.676247,
+      "lng": 33.007487,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0538"
     },
@@ -7596,9 +7596,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725322237",
       "home_phone": "+35725105074",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.720293,
+      "lng": 33.091571,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0539"
     },
@@ -7610,9 +7610,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725320300",
       "home_phone": "+35797601061",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.18231,
+      "lng": 33.388564,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0540"
     },
@@ -7624,9 +7624,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725575777",
       "home_phone": "+35725257487",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.667395,
+      "lng": 33.025318,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0541"
     },
@@ -7638,9 +7638,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725382244",
       "home_phone": "+35725334866",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.145098,
+      "lng": 33.373883,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0542"
     },
@@ -7652,9 +7652,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725770930",
       "home_phone": "+35725811860",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.705894,
+      "lng": 33.025595,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0543"
     },
@@ -7666,9 +7666,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725879005",
       "home_phone": "+35725879005",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.122264,
+      "lng": 33.317519,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0544"
     },
@@ -7680,9 +7680,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725312091",
       "home_phone": "+35725322483",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.705007,
+      "lng": 33.083944,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0545"
     },
@@ -7694,9 +7694,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725736646",
       "home_phone": "+35725734005",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.140167,
+      "lng": 33.374961,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0546"
     },
@@ -7708,9 +7708,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725105282",
       "home_phone": "+35799826365",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.720293,
+      "lng": 33.091571,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0547"
     },
@@ -7722,9 +7722,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725735505",
       "home_phone": "+35725735505",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.6885,
+      "lng": 33.010236,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0548"
     },
@@ -7736,9 +7736,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725387216",
       "home_phone": "+35799826409",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.140167,
+      "lng": 33.374961,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0549"
     },
@@ -7750,9 +7750,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725255710",
       "home_phone": "+35799696390",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.151748,
+      "lng": 33.374706,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0550"
     },
@@ -7778,9 +7778,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725636131",
       "home_phone": "+35725636131",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.72978,
+      "lng": 33.131502,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0552"
     },
@@ -7792,9 +7792,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725316231",
       "home_phone": "+35725316231",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.114971,
+      "lng": 33.284671,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0553"
     },
@@ -7806,9 +7806,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725388938",
       "home_phone": "+35725731492",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.146344,
+      "lng": 33.374052,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0554"
     },
@@ -7820,9 +7820,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725714565",
       "home_phone": "+35725395814",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.701586,
+      "lng": 32.990797,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0555"
     },
@@ -7834,9 +7834,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725562444",
       "home_phone": "+35725562444",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.148214,
+      "lng": 33.407334,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0556"
     },
@@ -7848,9 +7848,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725580780",
       "home_phone": "+35799957861",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.158248,
+      "lng": 33.359056,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0557"
     },
@@ -7876,9 +7876,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725390354",
       "home_phone": "+35725388448",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.658061,
+      "lng": 33.000442,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0559"
     },
@@ -7890,9 +7890,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725567526",
       "home_phone": "+35725714469",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.671214,
+      "lng": 33.012008,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0560"
     },
@@ -7904,9 +7904,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725338363",
       "home_phone": "+35725346494",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.690464,
+      "lng": 33.027737,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0561"
     },
@@ -7918,9 +7918,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725575861",
       "home_phone": "+35725340982",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.155201,
+      "lng": 33.390351,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0562"
     },
@@ -7932,9 +7932,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725335220",
       "home_phone": "+35725387104",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.154698,
+      "lng": 33.392699,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0563"
     },
@@ -7946,9 +7946,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725522777",
       "home_phone": "+35799977171",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.145145,
+      "lng": 33.37389,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0564"
     },
@@ -7960,9 +7960,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725344040",
       "home_phone": "+35725727221",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.681087,
+      "lng": 33.045273,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0565"
     },
@@ -7974,9 +7974,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725362373",
       "home_phone": "+35796747241",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.170545,
+      "lng": 33.366866,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0566"
     },
@@ -7988,9 +7988,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725338831",
       "home_phone": "+35799305036",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.146861,
+      "lng": 33.37412,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0567"
     },
@@ -8002,9 +8002,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725374449",
       "home_phone": "+35725721781",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.146861,
+      "lng": 33.37412,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0568"
     },
@@ -8016,9 +8016,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725366340",
       "home_phone": "+35794040548",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.68043,
+      "lng": 33.006521,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0569"
     },
@@ -8030,9 +8030,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725564219",
       "home_phone": "+35725770448",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.67359,
+      "lng": 33.016846,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0570"
     },
@@ -8044,9 +8044,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725374924",
       "home_phone": "+35725723131",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.687488,
+      "lng": 33.054524,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0571"
     },
@@ -8058,9 +8058,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725662177",
       "home_phone": "+35725104316",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.11599,
+      "lng": 33.314575,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0572"
     },
@@ -8072,9 +8072,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725588346",
       "home_phone": "+35725318417",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.68619,
+      "lng": 33.057332,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0573"
     },
@@ -8086,9 +8086,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725364000",
       "home_phone": "+35725382333",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.687595,
+      "lng": 33.02486,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0574"
     },
@@ -8100,9 +8100,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725383120",
       "home_phone": "+35725735573",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.140535,
+      "lng": 33.374383,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0575"
     },
@@ -8128,9 +8128,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725366299",
       "home_phone": "+35799537774",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.151476,
+      "lng": 33.374657,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0577"
     },
@@ -8142,9 +8142,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725432240",
       "home_phone": "+35725432240",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.692253,
+      "lng": 33.06265,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0578"
     },
@@ -8156,9 +8156,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725715991",
       "home_phone": "+35725332047",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.680453,
+      "lng": 33.001871,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0579"
     },
@@ -8170,9 +8170,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725393935",
       "home_phone": "+35725212450",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.682128,
+      "lng": 32.969868,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0580"
     },
@@ -8198,9 +8198,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725336333",
       "home_phone": "+35799261579",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.702936,
+      "lng": 33.028081,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0582"
     },
@@ -8212,9 +8212,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725250984",
       "home_phone": "+35799762353",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.689675,
+      "lng": 33.031933,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0583"
     },
@@ -8226,9 +8226,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725333726",
       "home_phone": "+35725382177",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.685647,
+      "lng": 33.036657,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0584"
     },
@@ -8240,9 +8240,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725358477",
       "home_phone": "+35725390877",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.146861,
+      "lng": 33.37412,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0585"
     },
@@ -8254,9 +8254,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725386760",
       "home_phone": "+35725339436",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.120036,
+      "lng": 33.376727,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0586"
     },
@@ -8282,9 +8282,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725746522",
       "home_phone": "+35725341824",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.682347,
+      "lng": 33.047872,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0588"
     },
@@ -8310,9 +8310,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725952272",
       "home_phone": "+35725952272",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.699501,
+      "lng": 32.968233,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0590"
     },
@@ -8324,9 +8324,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725350829",
       "home_phone": "+35725715141",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.68193,
+      "lng": 33.040771,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0591"
     },
@@ -8338,9 +8338,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725954525",
       "home_phone": "+35799946295",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.691889,
+      "lng": 33.002424,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0592"
     },
@@ -8352,9 +8352,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725316537",
       "home_phone": "+35725321568",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.690359,
+      "lng": 33.074153,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0593"
     },
@@ -8366,9 +8366,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725384736",
       "home_phone": "+35799615091",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.697639,
+      "lng": 33.010022,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0594"
     },
@@ -8380,9 +8380,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725355624",
       "home_phone": "+35799692879",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.681246,
+      "lng": 33.0414,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0595"
     },
@@ -8394,9 +8394,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725585089",
       "home_phone": "+35725585089",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.673207,
+      "lng": 32.93961,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0596"
     },
@@ -8408,9 +8408,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725421555",
       "home_phone": "+35725421555",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.695756,
+      "lng": 33.055718,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0597"
     },
@@ -8422,9 +8422,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725334403",
       "home_phone": "+35725770275",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.151748,
+      "lng": 33.374706,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0598"
     },
@@ -8436,9 +8436,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725335455",
       "home_phone": "+35799037373",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.700347,
+      "lng": 33.033346,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0599"
     },
@@ -8450,9 +8450,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725660088",
       "home_phone": "+35797728613",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.682082,
+      "lng": 33.021583,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0600"
     },
@@ -8464,9 +8464,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725584040",
       "home_phone": "+35799580080",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.69558,
+      "lng": 33.067266,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0601"
     },
@@ -8478,9 +8478,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725738560",
       "home_phone": "+35725736349",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.693657,
+      "lng": 33.001208,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0602"
     },
@@ -8492,9 +8492,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725710330",
       "home_phone": "+35725770285",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.669518,
+      "lng": 33.004292,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0603"
     },
@@ -8506,9 +8506,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725333096",
       "home_phone": "+35725333096",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.680115,
+      "lng": 33.002558,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0604"
     },
@@ -8520,9 +8520,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725745444",
       "home_phone": "+35725321741",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.175106,
+      "lng": 33.366198,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0605"
     },
@@ -8534,9 +8534,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725311001",
       "home_phone": "+35799981387",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.693188,
+      "lng": 33.030381,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0606"
     },
@@ -8548,9 +8548,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725879006",
       "home_phone": "+35796560251",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.694578,
+      "lng": 33.081115,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0607"
     },
@@ -8562,9 +8562,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725870520",
       "home_phone": "+35725770084",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.142449,
+      "lng": 33.374184,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0608"
     },
@@ -8590,9 +8590,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725661101",
       "home_phone": "+35725561083",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.694496,
+      "lng": 33.023581,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0610"
     },
@@ -8604,9 +8604,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725374444",
       "home_phone": "+35799090920",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.130568,
+      "lng": 33.197493,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0611"
     },
@@ -8618,9 +8618,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725822838",
       "home_phone": "+35799200860",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.154698,
+      "lng": 33.392699,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0612"
     },
@@ -8632,9 +8632,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725725521",
       "home_phone": "+35725724501",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.699938,
+      "lng": 33.075341,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0613"
     },
@@ -8646,9 +8646,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725211458",
       "home_phone": "+35799392728",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.686495,
+      "lng": 33.054281,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0614"
     },
@@ -8660,9 +8660,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35725222800",
       "home_phone": "+35725399123",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.160907,
+      "lng": 33.356137,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0615"
     },
@@ -8674,9 +8674,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725349349",
       "home_phone": "+35799810820",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.684932,
+      "lng": 32.963622,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0616"
     },
@@ -8688,9 +8688,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35722320190",
       "home_phone": "+35722320190",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.171133,
+      "lng": 33.382633,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0617"
     },
@@ -8702,9 +8702,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724624928",
       "home_phone": "+35724622102",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.184216,
+      "lng": 33.387112,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0618"
     },
@@ -8716,9 +8716,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724400455",
       "home_phone": "+35724400455",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.867487,
+      "lng": 33.495046,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0619"
     },
@@ -8744,9 +8744,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724641515",
       "home_phone": "+35724641515",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.169431,
+      "lng": 33.37867,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0621"
     },
@@ -8758,9 +8758,9 @@
       "district": "Λάρνακα",
       "pharmacy_phone": "+35724815115",
       "home_phone": "+35724726078",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.977459,
+      "lng": 33.849704,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0622"
     },
@@ -8772,9 +8772,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724723958",
       "home_phone": "+35724638713",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.109708,
+      "lng": 33.429924,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0623"
     },
@@ -8786,9 +8786,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724102099",
       "home_phone": "+35724102099",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.143305,
+      "lng": 33.384886,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0624"
     },
@@ -8800,9 +8800,9 @@
       "district": "Λάρνακα",
       "pharmacy_phone": "+35724425133",
       "home_phone": "+35722210086",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.857161,
+      "lng": 33.597706,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0625"
     },
@@ -8814,9 +8814,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724721222",
       "home_phone": "+35724721489",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.161573,
+      "lng": 33.386398,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0626"
     },
@@ -8828,9 +8828,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724662044",
       "home_phone": "+35799032760",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.933372,
+      "lng": 33.61482,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0627"
     },
@@ -8842,9 +8842,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724433525",
       "home_phone": "+35724433277",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.17546,
+      "lng": 33.369129,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0628"
     },
@@ -8856,9 +8856,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724323272",
       "home_phone": "+35725729263",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.110131,
+      "lng": 33.310393,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0629"
     },
@@ -8870,9 +8870,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724721711",
       "home_phone": "+35724721198",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.06905,
+      "lng": 33.322884,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0630"
     },
@@ -8884,9 +8884,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724522400",
       "home_phone": "+35724522380",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.110822,
+      "lng": 33.300706,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0631"
     },
@@ -8898,9 +8898,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724400421",
       "home_phone": "+35724400421",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.162162,
+      "lng": 33.354556,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0632"
     },
@@ -8926,9 +8926,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724322270",
       "home_phone": "+35724322270",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.162296,
+      "lng": 33.3988,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0634"
     },
@@ -8940,9 +8940,9 @@
       "district": "Λάρνακα",
       "pharmacy_phone": "+35724725118",
       "home_phone": "+35724727827",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.978964,
+      "lng": 33.845116,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0635"
     },
@@ -8954,9 +8954,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724724677",
       "home_phone": "+35724724191",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.110253,
+      "lng": 33.429788,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0636"
     },
@@ -8968,9 +8968,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724523306",
       "home_phone": "+35724522541",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.057107,
+      "lng": 33.546726,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0637"
     },
@@ -9010,9 +9010,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724727721",
       "home_phone": "+35724727721",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.178774,
+      "lng": 33.337379,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0640"
     },
@@ -9024,9 +9024,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724720072",
       "home_phone": "+35799304357",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.164712,
+      "lng": 33.336991,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0641"
     },
@@ -9038,9 +9038,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724422227",
       "home_phone": "+35724422227",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.162688,
+      "lng": 33.363463,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0642"
     },
@@ -9052,9 +9052,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724658733",
       "home_phone": "+35724639836",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.184822,
+      "lng": 33.374187,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0643"
     },
@@ -9066,9 +9066,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35722531110",
       "home_phone": "+35722531110",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.130687,
+      "lng": 33.364719,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0644"
     },
@@ -9080,9 +9080,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35724725471",
       "home_phone": "+35724725471",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.011945,
+      "lng": 33.691726,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0645"
     },
@@ -9094,9 +9094,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726935290",
       "home_phone": "+35726819278",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.173699,
+      "lng": 33.395096,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0646"
     },
@@ -9108,9 +9108,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726910910",
       "home_phone": "+35726910910",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.814907,
+      "lng": 32.451174,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0647"
     },
@@ -9122,9 +9122,9 @@
       "district": "Πάφος",
       "pharmacy_phone": "+35726100103",
       "home_phone": "+35726621488",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.868919,
+      "lng": 32.377985,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0648"
     },
@@ -9136,9 +9136,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726633033",
       "home_phone": "+35726633271",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.068516,
+      "lng": 33.323372,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0649"
     },
@@ -9150,9 +9150,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726222460",
       "home_phone": "+35726222460",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.82031,
+      "lng": 32.410636,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0650"
     },
@@ -9164,9 +9164,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726818397",
       "home_phone": "+35799603197",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.175835,
+      "lng": 33.3846,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0651"
     },
@@ -9178,9 +9178,9 @@
       "district": "Πάφος",
       "pharmacy_phone": "+35726913223",
       "home_phone": "+35726913223",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.760307,
+      "lng": 32.455142,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0652"
     },
@@ -9192,9 +9192,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726939756",
       "home_phone": "+35726939756",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.108526,
+      "lng": 33.375723,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0653"
     },
@@ -9206,9 +9206,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726934184",
       "home_phone": "+35726934343",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.170168,
+      "lng": 33.363751,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0654"
     },
@@ -9220,9 +9220,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726938784",
       "home_phone": "+35726960642",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.181151,
+      "lng": 33.382759,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0655"
     },
@@ -9234,9 +9234,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726653999",
       "home_phone": "+35726652846",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.794109,
+      "lng": 32.436865,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0656"
     },
@@ -9248,9 +9248,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726600800",
       "home_phone": "+35726600800",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.997158,
+      "lng": 33.369964,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0657"
     },
@@ -9262,9 +9262,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726937747",
       "home_phone": "+35726932878",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.172894,
+      "lng": 33.39542,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0658"
     },
@@ -9276,9 +9276,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726828015",
       "home_phone": "+35726828015",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.186433,
+      "lng": 33.389721,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0659"
     },
@@ -9290,9 +9290,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726944070",
       "home_phone": "+35726933248",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.191407,
+      "lng": 33.383938,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0660"
     },
@@ -9304,9 +9304,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726422333",
       "home_phone": "+35726422333",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.155005,
+      "lng": 33.390224,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0661"
     },
@@ -9318,9 +9318,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726933568",
       "home_phone": "+35726934034",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.160509,
+      "lng": 33.372978,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0662"
     },
@@ -9332,9 +9332,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726222500",
       "home_phone": "+35726222500",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.112464,
+      "lng": 33.292722,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0663"
     },
@@ -9346,9 +9346,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726442685",
       "home_phone": "+35726442068",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.180995,
+      "lng": 33.380363,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0664"
     },
@@ -9360,9 +9360,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726949549",
       "home_phone": "+35726947500",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.786968,
+      "lng": 32.438866,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0665"
     },
@@ -9374,9 +9374,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726006363",
       "home_phone": "+35726006363",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.175964,
+      "lng": 33.384071,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0666"
     },
@@ -9402,9 +9402,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726822832",
       "home_phone": "+35726933527",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.773731,
+      "lng": 32.429044,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0668"
     },
@@ -9416,9 +9416,9 @@
       "district": "Πάφος",
       "pharmacy_phone": "+35726815526",
       "home_phone": "+35726933576",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.882718,
+      "lng": 32.38077,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0669"
     },
@@ -9430,9 +9430,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726934919",
       "home_phone": "+35726960190",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.181373,
+      "lng": 33.381806,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0670"
     },
@@ -9444,9 +9444,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726936136",
       "home_phone": "+35799923460",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.774795,
+      "lng": 32.427877,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0671"
     },
@@ -9458,9 +9458,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726952791",
       "home_phone": "+35726933653",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.756092,
+      "lng": 32.411246,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0672"
     },
@@ -9472,9 +9472,9 @@
       "district": "Λευκωσία",
       "pharmacy_phone": "+35726964526",
       "home_phone": "+35726941042",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.181151,
+      "lng": 33.382759,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0673"
     },
@@ -9486,9 +9486,9 @@
       "district": "Πάφος",
       "pharmacy_phone": "+35726623232",
       "home_phone": "+35726623232",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.87578,
+      "lng": 32.37962,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0674"
     },
@@ -9500,9 +9500,9 @@
       "district": "Πάφος",
       "pharmacy_phone": "+35726962226",
       "home_phone": "+35726913747",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.759971,
+      "lng": 32.453323,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0675"
     },
@@ -9528,9 +9528,9 @@
       "district": "Αμμόχωστος",
       "pharmacy_phone": "+35723832104",
       "home_phone": "+35723826115",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.038789,
+      "lng": 33.984404,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0677"
     },
@@ -9542,9 +9542,9 @@
       "district": "Αμμόχωστος",
       "pharmacy_phone": "+35723722358",
       "home_phone": "+35723722358",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.054056,
+      "lng": 34.007223,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0678"
     },
@@ -9584,9 +9584,9 @@
       "district": "Αμμόχωστος",
       "pharmacy_phone": "+35723721599",
       "home_phone": "+35723721599",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.990212,
+      "lng": 33.972015,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0681"
     },
@@ -9612,9 +9612,9 @@
       "district": "Αμμόχωστος",
       "pharmacy_phone": "+35723832082",
       "home_phone": "+35723730872",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.03852,
+      "lng": 33.98402,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0683"
     },
@@ -9640,9 +9640,9 @@
       "district": "Αμμόχωστος",
       "pharmacy_phone": "+35723722316",
       "home_phone": "+35723722316",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.988965,
+      "lng": 33.959188,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0685"
     },
@@ -9654,9 +9654,9 @@
       "district": "Αμμόχωστος",
       "pharmacy_phone": "+35723725560",
       "home_phone": "+35799955847",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.986906,
+      "lng": 34.006328,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0686"
     },
@@ -9668,9 +9668,9 @@
       "district": "Αμμόχωστος",
       "pharmacy_phone": "+35723820422",
       "home_phone": "+35723741942",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.067962,
+      "lng": 33.964469,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0687"
     },
@@ -9682,9 +9682,9 @@
       "district": "Αμμόχωστος",
       "pharmacy_phone": "+35723823333",
       "home_phone": "+35723823333",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.048751,
+      "lng": 34.015805,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0688"
     },
@@ -9696,9 +9696,9 @@
       "district": "Αμμόχωστος",
       "pharmacy_phone": "+35723723192",
       "home_phone": "+35723722696",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.985593,
+      "lng": 34.002566,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0689"
     },
@@ -9710,9 +9710,9 @@
       "district": "Αμμόχωστος",
       "pharmacy_phone": "+35723828800",
       "home_phone": "+35723828800",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.029692,
+      "lng": 34.040829,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0690"
     },
@@ -9724,9 +9724,9 @@
       "district": "Αμμόχωστος",
       "pharmacy_phone": "+35723724380",
       "home_phone": "+35723722911",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.989372,
+      "lng": 33.968745,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0691"
     },
@@ -9738,9 +9738,9 @@
       "district": "Αμμόχωστος",
       "pharmacy_phone": "+35723833844",
       "home_phone": "+35723829974",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 35.029734,
+      "lng": 34.03751,
+      "coord_source": "exact",
       "source": "gov_private",
       "id": "cy-pharm-0692"
     },
@@ -9752,9 +9752,9 @@
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725431454",
       "home_phone": "+35796143433",
-      "lat": null,
-      "lng": null,
-      "coord_source": null,
+      "lat": 34.685542,
+      "lng": 33.056761,
+      "coord_source": "exact",
       "source": "gov_oncall_list",
       "id": "cy-pharm-0693"
     }
