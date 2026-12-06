@@ -1,4 +1,5 @@
 import concurrent.futures
+import hashlib
 import io
 import json
 import math
@@ -20,12 +21,118 @@ CACHE_FILE = DATA_DIR / "geocode_cache.json"
 
 GOV_PAGE_URL = "https://www.gov.cy/moh-phs/documents/diimereyonta-farmakeia/"
 
+# Ασφαλείς συντεταγμένες εντός στεριάς για επαρχίες, δήμους και κοινότητες Κύπρου
 DISTRICT_CENTERS = {
     "Λευκωσία": (35.1667, 33.3667),
     "Λεμεσός": (34.6851, 33.0442),
-    "Λάρνακα": (34.9181, 33.6233),
-    "Πάφος": (34.7754, 32.4218),
-    "Αμμόχωστος": (35.0355, 33.9800),
+    "Λάρνακα": (34.9220, 33.6233),
+    "Πάφος": (34.7768, 32.4245),
+    "Αμμόχωστος": (35.0390, 33.9810),
+}
+
+CYPRUS_LOCALITIES = {
+    # Λευκωσία
+    "λευκωσια": (35.1667, 33.3667),
+    "στροβολος": (35.1430, 33.3470),
+    "εγκωμη": (35.1610, 33.3210),
+    "λακαταμεια": (35.1180, 33.3090),
+    "λακαταμια": (35.1180, 33.3090),
+    "αγλαντζια": (35.1500, 33.3940),
+    "αγιος δομετιος": (35.1740, 33.3370),
+    "λατσια": (35.1020, 33.3790),
+    "γερι": (35.1060, 33.4210),
+    "τσερι": (35.0730, 33.3230),
+    "δαλι": (35.0220, 33.4210),
+    "περα χωριο": (35.0130, 33.3920),
+    "νησου": (35.0150, 33.3860),
+    "λυμπια": (34.9990, 33.4610),
+    "κοκκινοτριμιθια": (35.1530, 33.2000),
+    "παλαιομετοχο": (35.1260, 33.1920),
+    "ακακι": (35.1340, 33.1280),
+    "περιστερωνα": (35.1310, 33.0780),
+    "αστρομεριτης": (35.1410, 33.0380),
+    "δευτερα": (35.0830, 33.2750),
+    "ψιμολοφου": (35.0630, 33.2620),
+    "ανθουπολη": (35.1300, 33.2850),
+    "κακοπετρια": (34.9890, 32.9040),
+    "ευρυχου": (35.0710, 32.9020),
+    "κλιρου": (35.0200, 33.1780),
+    "λυθροδοντας": (34.9510, 33.2970),
+    # Λεμεσός (όλα αυστηρά εντός στεριάς, βόρεια της ακτογραμμής)
+    "λεμεσος": (34.6880, 33.0400),
+    "μεσα γειτονια": (34.7020, 33.0470),
+    "αγιος αθανασιος": (34.7110, 33.0580),
+    "γερμασογεια": (34.7160, 33.0850),
+    "κατω πολεμιδια": (34.6920, 33.0050),
+    "πανω πολεμιδια": (34.7080, 32.9920),
+    "πολεμιδια": (34.6950, 33.0020),
+    "υψωνας": (34.6880, 32.9610),
+    "κολοσσι": (34.6680, 32.9340),
+    "επισκοπη": (34.6710, 32.9020),
+    "τραχωνι": (34.6560, 32.9610),
+    "παρεκκλησια": (34.7420, 33.1580),
+    "πυργος": (34.7410, 33.1830),
+    "μουτταγιακα": (34.7220, 33.1010),
+    "αγιος τυχων": (34.7260, 33.1400),
+    "ζακακι": (34.6590, 33.0030),
+    "αγια φυλα": (34.7210, 33.0200),
+    "παλωδια": (34.7450, 33.0040),
+    "τριμικλινη": (34.8470, 32.9120),
+    "πελενδρι": (34.8960, 32.9680),
+    "κυπερουντα": (34.9380, 32.9710),
+    "αγρος": (34.9180, 33.0200),
+    "πισσουρι": (34.6690, 32.7010),
+    "παχνα": (34.7790, 32.7940),
+    "ερυμη": (34.6780, 32.9190),
+    "ερημη": (34.6780, 32.9190),
+    # Λάρνακα
+    "λαρνακα": (34.9220, 33.6233),
+    "αραδιππου": (34.9520, 33.5910),
+    "οροκλινη": (34.9820, 33.6530),
+    "βοροκλινη": (34.9820, 33.6530),
+    "λιβαδια": (34.9500, 33.6300),
+    "δρομολαξια": (34.8760, 33.5870),
+    "μενεου": (34.8640, 33.5960),
+    "κιτι": (34.8480, 33.5730),
+    "περβολια": (34.8290, 33.5810),
+    "αθηαινου": (35.0620, 33.5410),
+    "λευκαρα": (34.8670, 33.3040),
+    "πανω λευκαρα": (34.8670, 33.3040),
+    "κατω λευκαρα": (34.8620, 33.3180),
+    "ξυλοφαγου": (34.9770, 33.8490),
+    "ξυλοτυμπου": (35.0170, 33.7420),
+    "ορμιδεια": (34.9920, 33.7760),
+    "κοφινου": (34.8250, 33.3920),
+    "αλυκη": (34.9000, 33.6150),
+    "ζυγι": (34.7280, 33.3370),
+    "μαζωτος": (34.8030, 33.4860),
+    "τερσεφανου": (34.8540, 33.5460),
+    "πυλα": (35.0120, 33.6910),
+    # Πάφος
+    "παφος": (34.7768, 32.4245),
+    "γεροσκηπου": (34.7600, 32.4520),
+    "χλωρακα": (34.8000, 32.4080),
+    "πεγεια": (34.8830, 32.3810),
+    "πολις χρυσοχους": (35.0360, 32.4260),
+    "πολη χρυσοχους": (35.0360, 32.4260),
+    "εμπα": (34.8080, 32.4240),
+    "ταλα": (34.8380, 32.4330),
+    "κισσονεργα": (34.8230, 32.4010),
+    "μεσογη": (34.8150, 32.4550),
+    "κουκλια": (34.7080, 32.5750),
+    "μανδρια": (34.7160, 32.5330),
+    "στρουμπι": (34.8880, 32.4790),
+    # Αμμόχωστος
+    "παραλιμνι": (35.0390, 33.9810),
+    "σωτηρα": (35.0270, 33.9500),
+    "δερυνεια": (35.0640, 33.9590),
+    "φρεναρος": (35.0410, 33.9220),
+    "αυγορου": (35.0360, 33.8390),
+    "λιοπετρι": (35.0090, 33.8920),
+    "αγια ναπα": (34.9890, 33.9990),
+    "πρωταρας": (35.0120, 34.0540),
+    "αχνα": (35.0550, 33.7840),
+    "δασακι αχνας": (35.0550, 33.7840),
 }
 
 CY_TZ = timezone(timedelta(hours=2))
@@ -78,10 +185,12 @@ def infer_district(lat: float | None, lon: float | None, raw_district: str = "",
     m_norm = norm_text(raw_muni)
     for key, val in [
         ("στροβολ", "Λευκωσία"), ("εγκωμ", "Λευκωσία"), ("λακαταμ", "Λευκωσία"), ("αγλαντζ", "Λευκωσία"), ("δαλ", "Λευκωσία"),
-        ("αγιος δομετι", "Λευκωσία"), ("λατσι", "Λευκωσία"), ("τσερ", "Λευκωσία"), ("λυμπ", "Λευκωσία"),
+        ("αγιος δομετι", "Λευκωσία"), ("λατσι", "Λευκωσία"), ("τσερ", "Λευκωσία"), ("λυμπ", "Λευκωσία"), ("γερι", "Λευκωσία"),
         ("μεσα γειτον", "Λεμεσός"), ("γερμασογ", "Λεμεσός"), ("πολεμιδ", "Λεμεσός"), ("αγιος αθανασ", "Λεμεσός"), ("υψων", "Λεμεσός"),
+        ("κολοσσ", "Λεμεσός"), ("επισκοπ", "Λεμεσός"), ("παρεκκλησ", "Λεμεσός"), ("τραχων", "Λεμεσός"),
         ("αραδιππ", "Λάρνακα"), ("οροκλιν", "Λάρνακα"), ("λιβαδ", "Λάρνακα"), ("αθηαιν", "Λάρνακα"), ("λευκαρ", "Λάρνακα"),
-        ("γεροσκηπ", "Πάφος"), ("χρυσοχ", "Πάφος"), ("χλωρακ", "Πάφος"), ("πεγει", "Πάφος"), ("πολις", "Πάφος"),
+        ("κιτι", "Λάρνακα"), ("δρομολαξ", "Λάρνακα"), ("ξυλοφαγ", "Λάρνακα"),
+        ("γεροσκηπ", "Πάφος"), ("χρυσοχ", "Πάφος"), ("χλωρακ", "Πάφος"), ("πεγει", "Πάφος"), ("πολις", "Πάφος"), ("εμπα", "Πάφος"),
         ("παραλιμν", "Αμμόχωστος"), ("σωτηρ", "Αμμόχωστος"), ("φρεναρ", "Αμμόχωστος"), ("δερυν", "Αμμόχωστος"), ("αγια ναπ", "Αμμόχωστος"),
     ]:
         if key in m_norm:
@@ -94,7 +203,7 @@ def infer_district(lat: float | None, lon: float | None, raw_district: str = "",
 
 
 def is_in_cyprus(lat: float, lon: float) -> bool:
-    return 34.45 <= lat <= 35.80 and 32.15 <= lon <= 34.75
+    return 34.55 <= lat <= 35.75 and 32.25 <= lon <= 34.65
 
 
 def fetch_bytes(url: str, data: bytes | None = None, headers: dict | None = None, timeout: int = 20) -> bytes:
@@ -326,6 +435,7 @@ def extract_pharmacies_from_rows(rows: list[list[str]], fallback_district: str =
             "home_phone": home_phone,
             "lat": None,
             "lng": None,
+            "coord_source": None,
             "source": "gov_private" if is_private_list else "gov_oncall_list"
         })
     return found
@@ -395,12 +505,34 @@ def query_photon(query_str: str):
     return None
 
 
+def lookup_locality_coords(muni: str, district: str, unique_seed: str) -> tuple[float, float]:
+    m_norm = norm_text(muni)
+    base = None
+    if m_norm:
+        if m_norm in CYPRUS_LOCALITIES:
+            base = CYPRUS_LOCALITIES[m_norm]
+        else:
+            for k, v in CYPRUS_LOCALITIES.items():
+                if k in m_norm or m_norm in k:
+                    base = v
+                    break
+    if base is None:
+        base = DISTRICT_CENTERS.get(district, (35.1667, 33.3667))
+
+    # Ελάχιστη ντετερμινιστική μετατόπιση (~80-150μ) ώστε να μην επικαλύπτονται ακριβώς τα pins
+    h = hashlib.md5(unique_seed.encode("utf-8")).hexdigest()
+    angle = (int(h[:6], 16) % 360) * (math.pi / 180.0)
+    radius = 0.0006 + ((int(h[6:10], 16) % 100) / 100.0) * 0.0010
+    return (round(base[0] + math.sin(angle) * radius, 6), round(base[1] + math.cos(angle) * radius, 6))
+
+
 def geocode_with_budget(items: list[dict], max_seconds: int = 75) -> list[dict]:
     cache = load_cache()
     queries_to_run: dict[str, str] = {}
 
     for item in items:
-        if item.get("lat") is not None and item.get("lng") is not None:
+        has_exact = item.get("lat") is not None and item.get("lng") is not None and item.get("coord_source") != "locality_fallback"
+        if has_exact:
             continue
         district = item.get("district") or "Λευκωσία"
         addr = (item.get("address") or "").strip()
@@ -411,15 +543,8 @@ def geocode_with_budget(items: list[dict], max_seconds: int = 75) -> list[dict]:
         if full_key and len(full_key) >= 6 and full_key not in cache:
             queries_to_run[full_key] = full_q
 
-        if muni or addr:
-            place = muni or addr
-            place_q = f"{place}, {district}, Cyprus"
-            place_key = norm_text(place_q)
-            if place_key and len(place_key) >= 6 and place_key not in cache:
-                queries_to_run[place_key] = place_q
-
     total_q = len(queries_to_run)
-    print(f"[info] Geocoding up to {total_q} uncached queries (budget: {max_seconds}s)...", flush=True)
+    print(f"[info] Geocoding up to {total_q} uncached street queries (budget: {max_seconds}s)...", flush=True)
 
     start_ts = time.monotonic()
     done_count = 0
@@ -447,28 +572,31 @@ def geocode_with_budget(items: list[dict], max_seconds: int = 75) -> list[dict]:
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 
-    geocoded_count = 0
-    locality_count = 0
+    exact_count = 0
+    fallback_count = 0
     for item in items:
-        if item.get("lat") is not None and item.get("lng") is not None:
+        has_exact = item.get("lat") is not None and item.get("lng") is not None and item.get("coord_source") != "locality_fallback"
+        if has_exact:
+            item["coord_source"] = item.get("coord_source") or "exact"
             continue
+
         district = item.get("district") or "Λευκωσία"
         addr = (item.get("address") or "").strip()
         muni = (item.get("municipality") or "").strip()
-
         full_key = norm_text(f"{addr}, {muni}, {district}, Cyprus".strip(" ,"))
-        place_key = norm_text(f"{muni or addr}, {district}, Cyprus")
 
         if cache.get(full_key):
             c = cache[full_key]
             item["lat"], item["lng"] = c["lat"], c["lng"]
-            geocoded_count += 1
-        elif cache.get(place_key):
-            c = cache[place_key]
-            item["lat"], item["lng"] = c["lat"], c["lng"]
-            locality_count += 1
+            item["coord_source"] = "exact"
+            exact_count += 1
+        else:
+            lat, lng = lookup_locality_coords(muni, district, f"{item.get('name', '')}|{addr}|{muni}")
+            item["lat"], item["lng"] = lat, lng
+            item["coord_source"] = "locality_fallback"
+            fallback_count += 1
 
-    print(f"[info] Applied coords -> exact/address: {geocoded_count}, locality: {locality_count}", flush=True)
+    print(f"[info] Coords applied -> new exact: {exact_count}, safe locality fallback: {fallback_count}", flush=True)
     save_cache(cache)
     return items
 
@@ -506,11 +634,18 @@ def deduplicate_pharmacies(candidates: list[dict]) -> list[dict]:
         if matched is None:
             merged.append(dict(cand))
         else:
-            for field in ["address", "address_extra", "municipality", "district", "pharmacy_phone", "home_phone", "lat", "lng"]:
+            for field in ["address", "address_extra", "municipality", "district", "pharmacy_phone", "home_phone"]:
                 val = cand.get(field)
                 if val is not None and str(val).strip() not in ("", "0", "None"):
                     if not matched.get(field) or str(matched.get(field)).strip() in ("", "0"):
                         matched[field] = val
+            # Προτίμηση σε ακριβείς συντεταγμένες έναντι fallback
+            if cand.get("lat") is not None and cand.get("lng") is not None:
+                if matched.get("lat") is None or matched.get("coord_source") == "locality_fallback":
+                    if cand.get("coord_source") != "locality_fallback":
+                        matched["lat"] = cand["lat"]
+                        matched["lng"] = cand["lng"]
+                        matched["coord_source"] = cand.get("coord_source") or "exact"
 
     for idx, p in enumerate(merged, start=1):
         p["id"] = f"cy-pharm-{idx:04d}"
@@ -522,6 +657,7 @@ def main() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     candidates: list[dict] = []
 
+    # 1. Φόρτωση υπαρχουσών ακριβών συντεταγμένων από pharmacies.json (εφημερίες)
     if ONCALL_FILE.exists():
         try:
             oncall_payload = json.loads(ONCALL_FILE.read_text(encoding="utf-8"))
@@ -530,10 +666,28 @@ def main() -> None:
                 row = dict(p)
                 row["district"] = infer_district(p.get("lat"), p.get("lng"), p.get("district", ""), p.get("municipality", ""))
                 row["source"] = row.get("source") or "oncall"
+                if row.get("lat") is not None and row.get("lng") is not None:
+                    row["coord_source"] = "exact"
                 candidates.append(row)
             print(f"[info] Loaded {len(oncall_items)} rows from {ONCALL_FILE.name}", flush=True)
         except Exception as exc:
             print(f"[warn] Could not read {ONCALL_FILE}: {exc}", flush=True)
+
+    # 2. Διατήρηση ήδη έγκυρων συντεταγμένων από το προηγούμενο all_pharmacies.json
+    if OUT_FILE.exists():
+        try:
+            prev_payload = json.loads(OUT_FILE.read_text(encoding="utf-8"))
+            prev_items = prev_payload.get("pharmacies", [])
+            kept = 0
+            for p in prev_items:
+                if p.get("lat") is not None and p.get("lng") is not None and p.get("coord_source") != "locality_fallback":
+                    row = dict(p)
+                    row["coord_source"] = "exact"
+                    candidates.append(row)
+                    kept += 1
+            print(f"[info] Preserved {kept} existing geocoded rows from {OUT_FILE.name}", flush=True)
+        except Exception as exc:
+            print(f"[warn] Could not read previous {OUT_FILE}: {exc}", flush=True)
 
     if SEED_FILE.exists():
         try:
@@ -548,6 +702,7 @@ def main() -> None:
         except Exception as exc:
             print(f"[warn] Could not read {SEED_FILE}: {exc}", flush=True)
 
+    # 3. Φόρτωση όλων των spreadsheets από gov.cy
     candidates.extend(fetch_gov_spreadsheets())
     unique_list = deduplicate_pharmacies(candidates)
     unique_list = geocode_with_budget(unique_list, max_seconds=75)
