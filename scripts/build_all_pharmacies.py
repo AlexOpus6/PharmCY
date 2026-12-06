@@ -21,7 +21,7 @@ CACHE_FILE = DATA_DIR / "geocode_cache.json"
 
 GOV_PAGE_URL = "https://www.gov.cy/moh-phs/documents/diimereyonta-farmakeia/"
 GOOGLE_MAPS_API_KEY = os.environ.get("GOOGLE_MAPS_API_KEY", "").strip()
-MAX_GOOGLE_REQUESTS = 850
+MAX_GOOGLE_REQUESTS = 400
 
 DISTRICT_CENTERS = {
     "Λευκωσία": (35.1667, 33.3667),
@@ -31,7 +31,23 @@ DISTRICT_CENTERS = {
     "Αμμόχωστος": (35.0390, 33.9810),
 }
 
-# Κέντρα κυριότερων δήμων / κοινοτήτων για έλεγχο εκτός περιοχής
+MUNI_TO_DISTRICT = [
+    ("στροβολ", "Λευκωσία"), ("εγκωμ", "Λευκωσία"), ("λακαταμ", "Λευκωσία"), ("αγλαντζ", "Λευκωσία"),
+    ("δαλ", "Λευκωσία"), ("αγιος δομετι", "Λευκωσία"), ("λατσι", "Λευκωσία"), ("τσερ", "Λευκωσία"),
+    ("λυμπ", "Λευκωσία"), ("γερι", "Λευκωσία"), ("κακοπετρι", "Λευκωσία"), ("παλαιοχωρ", "Λευκωσία"),
+    ("κατω πυργ", "Λευκωσία"), ("αστρομαριτ", "Λευκωσία"), ("πανω δευτερ", "Λευκωσία"),
+    ("μεσα γειτον", "Λεμεσός"), ("γερμασογ", "Λεμεσός"), ("πολεμιδ", "Λεμεσός"), ("αγιος αθανασ", "Λεμεσός"),
+    ("υψων", "Λεμεσός"), ("κολοσσ", "Λεμεσός"), ("επισκοπ", "Λεμεσός"), ("παρεκκλησ", "Λεμεσός"),
+    ("τραχων", "Λεμεσός"), ("παραμυθ", "Λεμεσός"), ("παλωδει", "Λεμεσός"), ("μονιατ", "Λεμεσός"),
+    ("αγιος τυχων", "Λεμεσός"), ("χαλκουτσ", "Λεμεσός"), ("αγιος νικολα", "Λεμεσός"),
+    ("αραδιππ", "Λάρνακα"), ("οροκλιν", "Λάρνακα"), ("λιβαδ", "Λάρνακα"), ("αθηαιν", "Λάρνακα"),
+    ("λευκαρ", "Λάρνακα"), ("κιτι", "Λάρνακα"), ("δρομολαξ", "Λάρνακα"), ("ξυλοφαγ", "Λάρνακα"),
+    ("γεροσκηπ", "Πάφος"), ("χρυσοχ", "Πάφος"), ("χλωρακ", "Πάφος"), ("πεγει", "Πάφος"),
+    ("πολις", "Πάφος"), ("εμπα", "Πάφος"),
+    ("παραλιμν", "Αμμόχωστος"), ("σωτηρ", "Αμμόχωστος"), ("φρεναρ", "Αμμόχωστος"),
+    ("δερυν", "Αμμόχωστος"), ("αγια ναπ", "Αμμόχωστος"), ("λιοπετρ", "Αμμόχωστος"),
+]
+
 MUNI_CENTERS = {
     "μεσα γειτον": (34.7000, 33.0480),
     "αγιος αθανασ": (34.7130, 33.0580),
@@ -105,6 +121,11 @@ def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 
 def infer_district(lat: float | None, lon: float | None, raw_district: str = "", raw_muni: str = "") -> str:
+    m_norm = norm_text(raw_muni)
+    for key, val in MUNI_TO_DISTRICT:
+        if key in m_norm:
+            return val
+
     d_norm = norm_text(raw_district)
     for key, val in [
         ("λευκωσι", "Λευκωσία"), ("nicosia", "Λευκωσία"),
@@ -114,20 +135,6 @@ def infer_district(lat: float | None, lon: float | None, raw_district: str = "",
         ("αμμοχωστ", "Αμμόχωστος"), ("famagusta", "Αμμόχωστος"), ("παραλιμν", "Αμμόχωστος"),
     ]:
         if key in d_norm:
-            return val
-
-    m_norm = norm_text(raw_muni)
-    for key, val in [
-        ("στροβολ", "Λευκωσία"), ("εγκωμ", "Λευκωσία"), ("λακαταμ", "Λευκωσία"), ("αγλαντζ", "Λευκωσία"), ("δαλ", "Λευκωσία"),
-        ("αγιος δομετι", "Λευκωσία"), ("λατσι", "Λευκωσία"), ("τσερ", "Λευκωσία"), ("λυμπ", "Λευκωσία"), ("γερι", "Λευκωσία"),
-        ("μεσα γειτον", "Λεμεσός"), ("γερμασογ", "Λεμεσός"), ("πολεμιδ", "Λεμεσός"), ("αγιος αθανασ", "Λεμεσός"), ("υψων", "Λεμεσός"),
-        ("κολοσσ", "Λεμεσός"), ("επισκοπ", "Λεμεσός"), ("παρεκκλησ", "Λεμεσός"), ("τραχων", "Λεμεσός"), ("παραμυθ", "Λεμεσός"), ("παλωδει", "Λεμεσός"),
-        ("αραδιππ", "Λάρνακα"), ("οροκλιν", "Λάρνακα"), ("λιβαδ", "Λάρνακα"), ("αθηαιν", "Λάρνακα"), ("λευκαρ", "Λάρνακα"),
-        ("κιτι", "Λάρνακα"), ("δρομολαξ", "Λάρνακα"), ("ξυλοφαγ", "Λάρνακα"),
-        ("γεροσκηπ", "Πάφος"), ("χρυσοχ", "Πάφος"), ("χλωρακ", "Πάφος"), ("πεγει", "Πάφος"), ("πολις", "Πάφος"), ("εμπα", "Πάφος"),
-        ("παραλιμν", "Αμμόχωστος"), ("σωτηρ", "Αμμόχωστος"), ("φρεναρ", "Αμμόχωστος"), ("δερυν", "Αμμόχωστος"), ("αγια ναπ", "Αμμόχωστος"),
-    ]:
-        if key in m_norm:
             return val
 
     if lat is not None and lon is not None:
@@ -153,14 +160,14 @@ def within_expected_area(lat: float, lon: float, district: str, muni: str) -> tu
     if muni_match:
         m_key, (m_lat, m_lon) = muni_match
         dist_km = haversine_km(lat, lon, m_lat, m_lon)
-        if dist_km > 6.5:
+        if dist_km > 14.0:
             return False, f"far_from_muni({m_key}:{dist_km:.1f}km)"
         return True, "ok"
 
     d_center = DISTRICT_CENTERS.get(district)
     if d_center:
         dist_km = haversine_km(lat, lon, d_center[0], d_center[1])
-        if dist_km > 28.0:
+        if dist_km > 45.0:
             return False, f"far_from_district({district}:{dist_km:.1f}km)"
     return True, "ok"
 
@@ -516,9 +523,12 @@ def query_google_geocode(query_str: str, district: str = "", muni: str = "", lab
 
 def geocode_with_google(items: list[dict]) -> list[dict]:
     cache = load_cache()
-    stale_google_keys = [k for k in cache.keys() if str(k).startswith("google:")]
-    for k in stale_google_keys:
-        del cache[k]
+    # Καθαρίζουμε μόνο null ή εκτός περιοχής cached εγγραφές Google
+    for k, val in list(cache.items()):
+        if str(k).startswith("google:") and isinstance(val, dict) and val.get("lat") is not None:
+            pass
+        elif str(k).startswith("google:"):
+            del cache[k]
 
     queries_to_run: dict[str, tuple[str, str, str, str]] = {}
 
@@ -528,11 +538,16 @@ def geocode_with_google(items: list[dict]) -> list[dict]:
         label = f"{item.get('name', '')} ({muni})"
         for q_str in build_google_queries(item):
             cache_key = "google:" + norm_text(q_str)
+            existing = cache.get(cache_key)
+            if existing and existing.get("lat") is not None:
+                ok_area, _ = within_expected_area(float(existing["lat"]), float(existing["lng"]), district, muni)
+                if ok_area:
+                    break
             if cache_key not in cache and len(queries_to_run) < MAX_GOOGLE_REQUESTS:
                 queries_to_run[cache_key] = (q_str, district, muni, label)
 
     total_q = len(queries_to_run)
-    print(f"[info] Geocoding {total_q} queries via Google Maps API (hard cap: {MAX_GOOGLE_REQUESTS})...", flush=True)
+    print(f"[info] Geocoding {total_q} missing queries via Google Maps API (hard cap: {MAX_GOOGLE_REQUESTS})...", flush=True)
 
     done_count = 0
     found_count = 0
@@ -562,12 +577,16 @@ def geocode_with_google(items: list[dict]) -> list[dict]:
     google_applied = 0
     missing_coords = 0
     for item in items:
+        district = (item.get("district") or "").strip()
+        muni = (item.get("municipality") or "").strip()
         matched_coords = None
         for q_str in build_google_queries(item):
             c = cache.get("google:" + norm_text(q_str))
             if c and c.get("lat") is not None and c.get("lng") is not None:
-                matched_coords = c
-                break
+                ok_area, _ = within_expected_area(float(c["lat"]), float(c["lng"]), district, muni)
+                if ok_area:
+                    matched_coords = c
+                    break
 
         if matched_coords:
             item["lat"], item["lng"] = matched_coords["lat"], matched_coords["lng"]
