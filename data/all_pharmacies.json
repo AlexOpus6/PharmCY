@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T07:26:54.655830+02:00",
+  "updated_at": "2027-01-01T07:27:31.076074+02:00",
   "count": 691,
   "pharmacies": [
     {
@@ -5041,15 +5041,15 @@
       "id": "cy-pharm-0356"
     },
     {
-      "name": "Φαρμακείο Μουρκάκης Απόστολος",
-      "address": "Κανάρη 6",
+      "name": "Φαρμακείο Κύζας Παναγιώτης",
+      "address": "Λεωφ. Αρχ. Μακαρίου ΙΙΙ 82",
       "address_extra": "Απέναντι από υπεραγορά MAS Βοσκού",
-      "municipality": "Σωτήρα",
+      "municipality": "Παραλίμνι",
       "district": "Αμμόχωστος",
-      "pharmacy_phone": "+35723828831",
+      "pharmacy_phone": "+35723823270",
       "home_phone": "+35799621962",
-      "lat": 35.027651,
-      "lng": 33.951337,
+      "lat": 35.039443,
+      "lng": 33.98169,
       "coord_source": "arcgis",
       "source": "gov_oncall_list",
       "id": "cy-pharm-0357"
@@ -7357,7 +7357,7 @@
       "municipality": "Γερμασόγεια",
       "district": "Λεμεσός",
       "pharmacy_phone": "+35725314848",
-      "home_phone": "+35799493603",
+      "home_phone": "+35725314848",
       "lat": 34.696978,
       "lng": 33.088329,
       "coord_source": "google_exact",
